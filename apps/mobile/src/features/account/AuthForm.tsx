@@ -12,7 +12,10 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  // Two separate consents: the Terms + Privacy Policy, and the explicit consent required by
+  // GDPR art. 9 to store data that may reveal religious beliefs. Neither is pre-ticked.
   const [consent, setConsent] = useState(false);
+  const [religiousConsent, setReligiousConsent] = useState(false);
   const [consentError, setConsentError] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const passwordRef = useRef<TextInputInstance>(null);
@@ -31,7 +34,7 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
   const formError = errorKey && !emailError && !passwordError ? t(`auth.errors.${errorKey}`) : null;
 
   const submit = () => {
-    if (mode === 'sign-up' && !consent) {
+    if (mode === 'sign-up' && (!consent || !religiousConsent)) {
       setConsentError(true);
       return;
     }
@@ -100,15 +103,42 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
           onSubmitEditing={submit}
         />
         {mode === 'sign-up' ? (
-          <Toggle
-            label={t('auth.consentTerms')}
-            description={consentError && !consent ? t('auth.consentRequired') : undefined}
-            value={consent}
-            onValueChange={(value) => {
-              setConsent(value);
-              setConsentError(false);
-            }}
-          />
+          <>
+            <Toggle
+              label={t('auth.consentTerms')}
+              description={consentError && !consent ? t('auth.consentRequired') : undefined}
+              value={consent}
+              onValueChange={(value) => {
+                setConsent(value);
+                setConsentError(false);
+              }}
+            />
+            <Toggle
+              label={t('auth.consentReligiousData')}
+              description={
+                consentError && !religiousConsent
+                  ? t('auth.consentReligiousDataRequired')
+                  : t('auth.consentReligiousDataHint')
+              }
+              value={religiousConsent}
+              onValueChange={(value) => {
+                setReligiousConsent(value);
+                setConsentError(false);
+              }}
+            />
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+              <Button
+                variant="ghost"
+                label={t('legal.readTerms')}
+                onPress={() => router.push('/legal/terms')}
+              />
+              <Button
+                variant="ghost"
+                label={t('legal.readPrivacy')}
+                onPress={() => router.push('/legal/privacy')}
+              />
+            </View>
+          </>
         ) : null}
       </View>
       <View style={{ gap: spacing.sm }}>

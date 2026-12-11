@@ -10,22 +10,33 @@ export interface ValidationIssue {
  * Checks that the parsed text is structurally sound. Errors abort the import.
  * Nothing here ever changes text: it only refuses to import suspicious data.
  */
-export function validateBook(book: ParsedBook): ValidationIssue[] {
+export function validateBook(
+  book: ParsedBook,
+  range?: { first: number; last: number },
+): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const info = getBook(book.code);
   if (!info)
     issues.push({ level: 'error', message: `${book.code}: not in the canonical catalogue` });
   if (book.chapters.length === 0)
     issues.push({ level: 'error', message: `${book.code}: no chapters` });
-  if (info && book.chapters.length !== info.chapters) {
+  const first = range?.first ?? 1;
+  const expected = range ? range.last - range.first + 1 : info?.chapters;
+  if (expected !== undefined && book.chapters.length !== expected) {
     issues.push({
       level: 'error',
-      message: `${book.code}: ${book.chapters.length} chapters, expected ${info.chapters}`,
+      message: `${book.code}: ${book.chapters.length} chapters, expected ${expected}`,
+    });
+  }
+  if (info && range && range.last > info.chapters) {
+    issues.push({
+      level: 'error',
+      message: `${book.code}: chapter ${range.last} beyond catalogue`,
     });
   }
   book.chapters.forEach((chapter, index) => {
     const at = `${book.code} ${chapter.chapter}`;
-    if (chapter.chapter !== index + 1)
+    if (chapter.chapter !== first + index)
       issues.push({ level: 'error', message: `${at}: chapters out of order` });
     if (chapter.verses.length === 0) issues.push({ level: 'error', message: `${at}: no verses` });
     let previous = 0;

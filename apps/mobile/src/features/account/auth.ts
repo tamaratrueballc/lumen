@@ -2,10 +2,8 @@ import { useEffect, useState } from 'react';
 import type { AuthError, Session } from '@supabase/supabase-js';
 import { useMutation } from '@tanstack/react-query';
 import { signInSchema, signUpSchema } from '@lumen/core';
+import { LEGAL_VERSIONS } from '@lumen/i18n';
 import { supabase } from '@/lib/supabase';
-
-/** Current legal document versions recorded with consent (see ops.app_configuration). */
-export const LEGAL_VERSIONS = { terms: 'draft-0', privacy_policy: 'draft-0' } as const;
 
 export type AuthErrorKey =
   | 'invalidEmail'

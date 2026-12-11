@@ -35,9 +35,12 @@ Dropped (not Bible text): footnotes and cross references (`\f \x \fe`), Strong's
 other word-level attributes, alternative verse numbers (`\va \vp`), parallel-passage
 references (`\r`). Whitespace is normalised. Footnotes may be imported in a later phase.
 
-Known, documented differences: in WEB Song of Songs, four speaker labels (`\sp`) that sit
-inside a verse are stored as the heading before the next verse (1:4, 5:1, 6:13, 8:5);
-`verify-text` reports exactly those four.
+Speaker labels (`\sp`) printed inside a verse (WEB Song of Songs 1:4, 5:1, 6:13, 8:5) stay in
+place, as eBible.org prints them, marked with the `speaker` span; between verses they become the
+heading of the next verse. `verify-text` reports BSB, WEB and KJV as 100 % identical.
+
+KJV includes the 1611 Apocrypha (80 books). Its "Rest of Esther" is numbered 10–16, which the
+`chapterRanges` setting in `src/sources.ts` allows.
 
 ## Publication rule
 

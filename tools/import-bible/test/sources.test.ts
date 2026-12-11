@@ -17,7 +17,7 @@ const EXPECTED = {
   },
   WEB: { verses: 38029, sample: ['JHN', 11, 35, 'Jesus wept.'] },
   KJV: {
-    verses: 31102,
+    verses: 36822, // 66 books + the 14 books of the 1611 Apocrypha
     sample: [
       'JHN',
       3,
@@ -36,6 +36,15 @@ describe.each(Object.values(SOURCES))('$code source', (source) => {
     expect(plan().verseCount).toBe(EXPECTED[source.code].verses);
   });
 
+  if (source.code === 'KJV') {
+    run('includes the Apocrypha with the Rest of Esther numbered 10–16', () => {
+      const books = plan().books;
+      expect(books).toHaveLength(80);
+      const esg = books.find((b) => b.code === 'ESG')!;
+      expect(esg.chapters.map((c) => c.chapter)).toEqual([10, 11, 12, 13, 14, 15, 16]);
+    });
+  }
+
   run('reproduces a known verse exactly', () => {
     const [code, chapter, verse, text] = EXPECTED[source.code].sample;
     const book = plan().books.find((b) => b.code === code)!;
@@ -48,10 +57,7 @@ describe.each(Object.values(SOURCES))('$code source', (source) => {
     () => {
       const result = crossCheck(plan().books, readVpl(new Uint8Array(readFileSync(vplPath))));
       expect(result.missingFromReference).toEqual([]);
-      // Only WEB Song of Songs speaker labels differ (editorial, placed as headings by us).
-      expect(result.different.map((d) => d.ref)).toEqual(
-        source.code === 'WEB' ? ['SNG 1:4', 'SNG 5:1', 'SNG 6:13', 'SNG 8:5'] : [],
-      );
+      expect(result.different.map((d) => d.ref)).toEqual([]);
     },
   );
 });

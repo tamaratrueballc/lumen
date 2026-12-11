@@ -23,7 +23,7 @@ export function planImport(source: BibleSource, files: Map<string, string>): Imp
     const book = parseUsfmBook(text);
     if (book.code !== code)
       issues.push({ level: 'error', message: `${code}: file declares ${book.code}` });
-    issues.push(...validateBook(book));
+    issues.push(...validateBook(book, source.chapterRanges?.[code]));
     books.push(book);
   }
   const errors = issues.filter((i) => i.level === 'error');

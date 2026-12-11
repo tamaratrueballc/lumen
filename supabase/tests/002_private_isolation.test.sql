@@ -9,12 +9,12 @@ insert into auth.users (id, email) values
   ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'b@example.test');
 insert into auth.users (id, email, raw_user_meta_data) values
   ('cccccccc-cccc-cccc-cccc-cccccccccccc', 'c@example.test',
-   '{"consents": {"terms": "draft-0", "privacy_policy": "draft-0", "evil": "x", "marketing_email": 42}}');
+   '{"consents": {"terms": "2026-12-11", "privacy_policy": "2026-12-11", "religious_data": "2026-12-11", "evil": "x", "marketing_email": 42}}');
 
 select is(
   (select array_agg(consent_type || '@' || document_version order by consent_type) from private.user_consents
     where user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'),
-  array['privacy_policy@draft-0', 'terms@draft-0'],
+  array['privacy_policy@2026-12-11', 'religious_data@2026-12-11', 'terms@2026-12-11'],
   'Consents given at sign-up are logged; unknown or malformed entries are ignored');
 select is((select count(*)::int from private.user_consents where user_id <> 'cccccccc-cccc-cccc-cccc-cccccccccccc'), 0,
   'No consent is recorded without the user giving it');

@@ -27,3 +27,5 @@ export function pickLocale(deviceLanguageTags: readonly string[]): SupportedLoca
   }
   return BASE_LOCALE;
 }
+
+export * from './legal';

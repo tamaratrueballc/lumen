@@ -15,6 +15,7 @@ const VPL_TO_USFM: Record<string, string> = {
   MAR: 'MRK',
   NAH: 'NAM',
   PHI: 'PHP',
+  PRA: 'S3Y',
   PRM: 'MAN',
   PSX: 'PS2',
   SOL: 'SNG',

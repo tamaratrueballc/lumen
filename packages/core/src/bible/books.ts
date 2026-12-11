@@ -393,7 +393,9 @@ export const BOOKS: readonly BookInfo[] = [
     name: 'Esther (Greek)',
     testament: 'DC',
     isDeuterocanonical: true,
-    chapters: 10,
+    // Highest chapter number used: WEB numbers the whole Greek Esther 1–10, while the KJV prints
+    // only the additions, numbered 10:4–16:24 as in the Vulgate.
+    chapters: 16,
     order: 42,
     aliases: ['Greek Esther', 'Add Esth', 'EsG', 'Esg'],
   },

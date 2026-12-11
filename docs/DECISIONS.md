@@ -83,38 +83,49 @@ Zustand persistido en AsyncStorage guarda traducción, tamaño, tema e idioma (s
 también). Al iniciar sesión gana la copia del servidor; después los cambios locales se suben
 con _debounce_. La sesión de Supabase se guarda en SecureStore (troceada).
 
-## D-11 · País de la tienda — **pendiente de aprobación**
+## D-11 · País de la tienda: módulo nativo propio (decidido 11/12/2026)
 
 `pickCountry(storefront, deviceRegion)` prefiere el país de la cuenta de la tienda y, si no hay,
-usa la región del dispositivo, indicando la fuente. El módulo nativo `LumenStoreCountry`
-**no está escrito**: no se puede compilar ni probar código nativo en este entorno.
-Plan: iOS `Storefront.current?.countryCode` (StoreKit 2, alfa‑3 → alfa‑2 con la tabla de
-`packages/core`), Android `BillingClient.getBillingConfigAsync().countryCode` (Play Billing).
-Alternativa: `Purchases.getStorefront()` de RevenueCat cuando se integre la suscripción.
-Mientras tanto se usa la región del dispositivo, que el usuario puede cambiar.
+usa la región del dispositivo, indicando la fuente. Se eligió un **módulo nativo local**
+(`apps/mobile/modules/store-country`, nombre nativo `LumenStoreCountry`) en vez de RevenueCat:
+no depende de un tercero ni de una cuenta, no envía datos fuera del dispositivo y está
+disponible ya, antes de la suscripción.
 
-## D-12 · País desconocido oculta las traducciones restringidas
+- iOS: StoreKit 2 `Storefront.current?.countryCode` (alfa‑3 → alfa‑2 con la tabla de `packages/core`).
+- Android: Play Billing 9.2.1 `getBillingConfigAsync().countryCode`. Cuando llegue RevenueCat,
+  que también usa Play Billing, Gradle unificará la versión.
+- En JS hay un tiempo límite de 4 s y cualquier error cuenta como «desconocido».
+  **Aún no compilado**: este entorno no tiene Xcode ni Android SDK. Hay que probarlo con un
+  _development build_ (`npx expo run:ios` / `run:android`). En Expo Go se usa la región del dispositivo.
+
+## D-12 · País desconocido oculta las traducciones restringidas (aprobado 11/12/2026)
 
 Si no se conoce el país, `isTranslationAvailable` oculta las traducciones con
-`excluded_countries` (hoy solo KJV). Es la opción conservadora frente a los derechos de la
-Corona. **Pendiente de aprobación** (alternativa: mostrarla y revisar al conocer el país).
+`excluded_countries` (hoy solo KJV). Es la opción conservadora frente a los derechos de la Corona.
 
-## D-13 · Canon por traducción — KJV sin apócrifos (**pendiente de aprobación**)
+## D-13 · Canon por traducción — KJV con apócrifos (aprobado 11/12/2026)
 
-BSB y KJV se importan con el canon protestante (66). WEB con 81 libros (protocanónicos +
-deuterocanónicos; Ester griega, Daniel griego, 1–2 Esdras, Oración de Manasés, Salmo 151…).
-La edición de eBible de la KJV incluye apócrifos de 1611; no se importan hasta decidirlo.
-`checkBookAvailability` avisa cuando un libro no existe en la traducción activa.
+BSB: canon protestante (66 libros). WEB: 81 libros (protocanónicos + deuterocanónicos; Ester
+griega, Daniel griego, 1–2 Esdras, Oración de Manasés, Salmo 151…). KJV: 66 libros + los 14 de los
+apócrifos de la edición de 1611 tal como los publica eBible.org (80 libros, 36 822 versículos);
+su `canon` pasa a `ecumenical` (= incluye deuterocanónicos/apócrifos; migración
+`20261211110000`). En la KJV «Ester (adiciones)» se numera 10:4–16:24 como en la Vulgata: el
+importador admite rangos de capítulos por edición (`chapterRanges`). La Carta de Jeremías es
+Baruc 6. `checkBookAvailability` avisa cuando un libro no existe en la traducción activa.
 
 ## D-14 · Fidelidad del texto bíblico
 
 Parser USFM propio (sin dependencias) que **falla ante cualquier marcador desconocido** en vez
 de adivinar. Se guarda texto + _spans_ (palabras de Jesús, añadidos del traductor, nombre
-divino) + encabezados, párrafos y poesía; se descartan notas, números Strong y referencias
-paralelas. Verificación automática contra el export VPL oficial de eBible: BSB 31 086/31 086 y
-KJV 31 102/31 102 idénticos; WEB 38 025/38 029 idénticos + 4 etiquetas de hablante del Cantar
-(ver `tools/import-bible/README.md`). **Pendiente de aprobación:** aceptar esas 4 diferencias
-de presentación o guardar las etiquetas dentro del versículo.
+divino, etiqueta de hablante) + encabezados, párrafos y poesía; se descartan notas, números
+Strong y referencias paralelas. Verificación automática contra el export VPL oficial de eBible:
+**BSB 31 086, WEB 38 029 y KJV 36 822 versículos idénticos (100 %)**.
+
+Etiquetas de hablante del Cantar (WEB), decidido 11/12/2026: cuando una etiqueta (`\sp`) aparece
+dentro de un versículo (1:4, 5:1, 6:13, 8:5) se conserva en su sitio, como la publica eBible,
+marcada con el span `speaker`; la app debe mostrarla como etiqueta (no como texto bíblico) y
+omitirla al copiar o leer en voz alta. Si la etiqueta está entre versículos, es el encabezado
+del versículo siguiente.
 
 ## D-15 · Correspondencias de versificación
 
@@ -145,3 +156,14 @@ PostHog/Vercel). Ninguna analítica en la app.
 `jest-expo` + Testing Library 14 (render asíncrono). Reanimated 4 no arranca bajo Jest (su mock
 necesita Worklets nativo), así que `jest.setup.js` sustituye la pequeña parte de la API que
 usamos; `lucide-react-native` se resuelve a su build CommonJS en Jest.
+
+## D-20 · Textos legales y consentimiento para datos religiosos (11/12/2026)
+
+Borradores de Términos y Política de privacidad (versión `2026-12-11`, en inglés) en
+`packages/i18n/src/legal/*.en.json`, legibles dentro de la app sin conexión (`/legal/terms`,
+`/legal/privacy`) y copiados a `docs/legal/` con `pnpm legal:md`. Pendientes de revisión legal y
+de completar los datos del titular.
+Como notas, subrayados y lectura pueden revelar creencias religiosas (categoría especial, RGPD
+art. 9), el alta pide un **segundo consentimiento explícito**, separado y sin marcar
+(`religious_data`), que se registra en `private.user_consents` (migración `20261211120000`).
+Sin cuenta no se guarda nada en el servidor.

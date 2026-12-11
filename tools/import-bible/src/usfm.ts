@@ -10,7 +10,11 @@
  * Unknown markers throw, so a source change can never silently corrupt the text.
  */
 
-export type SpanStyle = 'wj' | 'add' | 'nd';
+/**
+ * wj = words of Jesus, add = translator additions (KJV italics), nd = divine name,
+ * speaker = a speaker label printed inside the verse (WEB Song of Songs); not Scripture text.
+ */
+export type SpanStyle = 'wj' | 'add' | 'nd' | 'speaker';
 
 export interface Span {
   start: number;
@@ -271,6 +275,11 @@ export function parseUsfmBook(source: string): ParsedBook {
   // 'drop' = content deliberately discarded (parallel refs, intros); 'ignore' = no text expected here.
   let mode: 'ignore' | 'drop' | 'heading' | 'superscription' | 'verse' = 'ignore';
   let headingBuffer = '';
+  // A speaker label (\sp) seen while a verse is open. If that verse's text continues after it,
+  // the label is kept inside the verse at its position, as eBible.org prints it; if the next verse
+  // starts first, it stays a heading before that verse.
+  let speakerLabel: string | null = null;
+  let collectingSpeaker = false;
   let noteDepth = 0;
   let droppedDepth = 0;
   let inAttributes = false;
@@ -286,8 +295,10 @@ export function parseUsfmBook(source: string): ParsedBook {
           : text;
       } else {
         pendingHeadings.push(text);
+        if (collectingSpeaker) speakerLabel = text;
       }
     }
+    collectingSpeaker = false;
     headingBuffer = '';
   };
 
@@ -316,6 +327,16 @@ export function parseUsfmBook(source: string): ParsedBook {
         inAttributes = true;
       }
       if (mode === 'verse' && verse) {
+        if (speakerLabel && value.trim()) {
+          const index = pendingHeadings.lastIndexOf(speakerLabel);
+          if (index >= 0) pendingHeadings.splice(index, 1);
+          verse.builder.append(' ');
+          verse.builder.openSpan('speaker');
+          verse.builder.append(speakerLabel);
+          verse.builder.closeSpan('speaker');
+          verse.builder.append(' ');
+          speakerLabel = null;
+        }
         verse.builder.append(value);
         // Text after a paragraph marker belongs to this verse, so the break is not at the next verse.
         if (value.trim()) pendingParagraph = false;
@@ -341,6 +362,7 @@ export function parseUsfmBook(source: string): ParsedBook {
 
     if (token.kind === 'chapter') {
       endLine();
+      speakerLabel = null;
       finishVerse();
       chapter = { chapter: token.number, verses: [] };
       book.chapters.push(chapter);
@@ -351,6 +373,7 @@ export function parseUsfmBook(source: string): ParsedBook {
 
     if (token.kind === 'verse') {
       if (mode === 'heading' || mode === 'superscription') flushHeading();
+      speakerLabel = null;
       finishVerse();
       if (!chapter) throw new UsfmError('verse before any chapter', code, where());
       verse = {
@@ -426,6 +449,8 @@ export function parseUsfmBook(source: string): ParsedBook {
       } else {
         // Editorial headings; also \d inside a chapter (WEB Psalm 119 acrostic letters).
         mode = 'heading';
+        speakerLabel = null;
+        collectingSpeaker = name === 'sp' && verse !== null;
       }
       continue;
     }

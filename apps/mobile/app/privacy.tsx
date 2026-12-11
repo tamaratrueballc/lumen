@@ -1,9 +1,18 @@
 import { Alert, Share, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Download, Trash2 } from 'lucide-react-native';
+import { Download, FileText, Trash2 } from 'lucide-react-native';
 import { spacing } from '@lumen/ui-tokens';
-import { Banner, Button, Card, Screen, SkeletonGroup, StackHeader, Text } from '@/components';
+import {
+  Banner,
+  Button,
+  Card,
+  ListItem,
+  Screen,
+  SkeletonGroup,
+  StackHeader,
+  Text,
+} from '@/components';
 import { useSession } from '@/features/account/auth';
 import { useDeleteMyAccount, useExportMyData } from '@/features/account/data-rights';
 import { useIsOffline } from '@/lib/network';
@@ -85,6 +94,18 @@ export default function PrivacyScreen() {
           </Card>
         </View>
       )}
+      <Card>
+        <ListItem
+          icon={FileText}
+          title={t('legal.privacyTitle')}
+          onPress={() => router.push('/legal/privacy')}
+        />
+        <ListItem
+          icon={FileText}
+          title={t('legal.termsTitle')}
+          onPress={() => router.push('/legal/terms')}
+        />
+      </Card>
     </Screen>
   );
 }

@@ -1,0 +1,21 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.lumen'
+version = '0.1.0'
+
+android {
+  namespace "app.lumen.storecountry"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}
+
+dependencies {
+  implementation 'com.facebook.react:react-android'
+  // Google Play Billing: only used to read the Play account country (getBillingConfigAsync).
+  implementation 'com.android.billingclient:billing:9.2.1'
+}

@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
-select plan(22);
+select plan(23);
 
 -- Fixture: one verse of BSB, inserted by the (superuser) import tool.
 insert into content.bible_books (translation_id, book_code, name, canonical_order, chapter_count)
@@ -18,6 +18,8 @@ select is((select array_agg(code order by sort_order) from content.bible_transla
   'The three approved translations are registered');
 select is((select excluded_countries from content.bible_translations where code = 'KJV'), array['GB'],
   'KJV is excluded in GB (stored in the database)');
+select is((select array_agg(code order by sort_order) from content.bible_translations where canon = 'ecumenical'), array['WEB', 'KJV'],
+  'WEB and KJV (with Apocrypha) carry the broader canon');
 select is((select count(*)::int from content.content_licenses where status = 'pending'), 3,
   'Licences start pending until a person verifies them');
 

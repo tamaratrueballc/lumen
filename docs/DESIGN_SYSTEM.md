@@ -9,8 +9,8 @@ Implementación: **StyleSheet de React Native + tokens propios** (no NativeWind;
 
 ## Color
 
-Valores de la Fase 0 sin cambios. Las filas marcadas _derivado_ no estaban en el brief y
-**necesitan aprobación**.
+Valores de la Fase 0 sin cambios. Las filas marcadas _derivado_ no estaban en el brief; se
+calcularon para cumplir el contraste AA y fueron **aprobadas el 11/12/2026**.
 
 | Token            | Claro                | Oscuro               | Uso                                                       |
 | ---------------- | -------------------- | -------------------- | --------------------------------------------------------- |

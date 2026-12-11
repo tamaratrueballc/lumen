@@ -58,14 +58,25 @@ describe('parseUsfmBook', () => {
     });
   });
 
-  it('continues a verse after a mid-verse speaker label (WEB Song of Songs)', () => {
+  it('keeps a mid-verse speaker label in place, marked as a speaker span (WEB Song of Songs)', () => {
     const b = book(
       '\\c 1\n\\q1\n\\v 4 Take me away.\n\\sp Friends\n\\q1 We will be glad.\n\\q1\n\\v 5 I am dark.\n',
       'SNG',
     );
     const [v4, v5] = b.chapters[0]!.verses;
-    expect(v4!.text).toBe('Take me away. We will be glad.');
-    expect(v5).toMatchObject({ text: 'I am dark.', headingBefore: 'Friends' });
+    expect(v4!.text).toBe('Take me away. Friends We will be glad.');
+    expect(v4!.spans).toEqual([{ start: 14, end: 21, style: 'speaker' }]);
+    expect(v5!.headingBefore).toBeUndefined();
+  });
+
+  it('keeps a speaker label between verses as the heading of the next verse', () => {
+    const b = book(
+      '\\c 1\n\\q1\n\\v 4 Take me away.\n\\sp Beloved\n\\q1\n\\v 5 I am dark.\n',
+      'SNG',
+    );
+    const [v4, v5] = b.chapters[0]!.verses;
+    expect(v4).toMatchObject({ text: 'Take me away.', spans: [] });
+    expect(v5).toMatchObject({ text: 'I am dark.', headingBefore: 'Beloved' });
   });
 
   it('marks paragraph starts only when the paragraph begins at the verse', () => {
@@ -126,6 +137,22 @@ describe('validateBook', () => {
       'RUT: 1 chapters, expected 4',
       'RUT 1:1: leftover markup in text',
     ]);
+  });
+
+  it('accepts an edition-specific chapter range (KJV Rest of Esther 10–16)', () => {
+    const chapter = (n: number) => ({
+      chapter: n,
+      verses: [{ verse: 1, text: 'x', spans: [], paragraphStart: false, poetryLevel: 0 }],
+    });
+    const esg = {
+      code: 'ESG',
+      name: 'Esther (Greek)',
+      chapters: [10, 11, 12, 13, 14, 15, 16].map(chapter),
+    };
+    expect(validateBook(esg, { first: 10, last: 16 }).filter((i) => i.level === 'error')).toEqual(
+      [],
+    );
+    expect(validateBook(esg).some((i) => i.level === 'error')).toBe(true);
   });
 });
 

@@ -13,7 +13,30 @@ export interface BibleSource {
   /** eBible.org's own plain-text export of the same edition, used to cross-check our parser. */
   vplUrl: string;
   vplFile: string;
+  /**
+   * Books whose chapters in this edition are not numbered 1…N of the catalogue
+   * (e.g. KJV "Rest of Esther" runs 10–16). Validation expects exactly this range.
+   */
+  chapterRanges?: Partial<Record<string, { first: number; last: number }>>;
 }
+
+/** Apocrypha in the eBible.org KJV archive, in archive order. */
+export const KJV_APOCRYPHA = [
+  'TOB',
+  'JDT',
+  'ESG',
+  'WIS',
+  'SIR',
+  'BAR',
+  'S3Y',
+  'SUS',
+  'BEL',
+  '1MA',
+  '2MA',
+  '1ES',
+  'MAN',
+  '2ES',
+] as const;
 
 const ALL_DC = BOOKS.filter((b) => b.isDeuterocanonical).map((b) => b.code);
 
@@ -39,6 +62,7 @@ export const SOURCES: Record<BibleSource['code'], BibleSource> = {
     // WEB ships the full ecumenical set. The Additions to Daniel (S3Y, SUS, BEL) are not separate
     // books in WEB: they are included in context inside "Daniel (Greek)" (DAG).
     books: [...PROTESTANT_CANON, ...ALL_DC.filter((code) => !['S3Y', 'SUS', 'BEL'].includes(code))],
+    chapterRanges: { ESG: { first: 1, last: 10 } },
   },
   KJV: {
     code: 'KJV',
@@ -48,9 +72,10 @@ export const SOURCES: Record<BibleSource['code'], BibleSource> = {
     vplUrl: 'https://ebible.org/Scriptures/eng-kjv_vpl.zip',
     vplFile: 'eng-kjv_vpl.zip',
     licenseUrl: 'https://ebible.org/kjv/copr.htm',
-    // The eBible KJV archive also contains the 1611 Apocrypha. Phase 0 approved KJV without
-    // deuterocanonical books, so only the 66 books are imported (pending confirmation, see docs/DECISIONS.md).
-    books: PROTESTANT_CANON,
+    // The 66 books plus the Apocrypha printed in the 1611 edition, as eBible.org publishes them
+    // (approved 11/12/2026, docs/DECISIONS.md D-13). The Letter of Jeremiah is Baruch 6 here.
+    books: [...PROTESTANT_CANON, ...KJV_APOCRYPHA],
+    chapterRanges: { ESG: { first: 10, last: 16 } },
   },
 };
 

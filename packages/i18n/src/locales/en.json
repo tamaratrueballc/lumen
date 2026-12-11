@@ -79,6 +79,9 @@
     "notConfiguredBody": "This build is not connected to a server. You can keep using LUMEN without an account.",
     "consentTerms": "I agree to the Terms and the Privacy Policy.",
     "consentRequired": "Please accept the Terms and Privacy Policy to continue.",
+    "consentReligiousData": "I agree that LUMEN may store my notes, highlights and reading activity, which may reveal my religious beliefs.",
+    "consentReligiousDataHint": "Needed to keep them in your account. You can withdraw it at any time by deleting your account.",
+    "consentReligiousDataRequired": "Please give this consent to create an account, or keep using LUMEN without one.",
     "errors": {
       "invalidEmail": "Enter a valid email address.",
       "passwordTooShort": "Your password needs at least 10 characters.",
@@ -199,5 +202,16 @@
     "tabBar": "Main sections",
     "onboardingProgress": "Step {{current}} of {{total}}",
     "loadingContent": "Loading content"
+  },
+  "legal": {
+    "title": "Legal",
+    "termsTitle": "Terms of Use",
+    "privacyTitle": "Privacy Policy",
+    "readTerms": "Read the Terms",
+    "readPrivacy": "Read the Privacy Policy",
+    "versionLine": "Last updated {{updated}} · version {{version}}",
+    "bullet": "•",
+    "notFoundTitle": "Document not found",
+    "notFoundBody": "This legal document doesn't exist. Go back and choose Terms of Use or Privacy Policy."
   }
 }

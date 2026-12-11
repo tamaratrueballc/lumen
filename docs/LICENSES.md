@@ -19,7 +19,7 @@ Obligaciones prácticas:
 - WEB: no llamar «World English Bible» a un texto modificado. LUMEN no modifica el texto
   (verificado palabra por palabra contra el export VPL de eBible.org; ver `PROGRESS.md`).
 - KJV: no ofrecerla con cuenta de tienda del Reino Unido (`excluded_countries = {GB}`).
-- Los apócrifos de la KJV **no** se importan (pendiente de decisión; ver `DECISIONS.md` D-13).
+- La KJV incluye los apócrifos de la edición de 1611 (aprobado; ver `DECISIONS.md` D-13).
 
 Para pasar una licencia a `verified` una persona con nombre debe leerla:
 `pnpm bible:import verify-license --translation BSB --reviewer "Nombre Apellido" [--publish]`.

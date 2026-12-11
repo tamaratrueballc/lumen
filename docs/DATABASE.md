@@ -1,7 +1,7 @@
 # Base de datos
 
 PostgreSQL (Supabase). Migraciones en `supabase/migrations/`, versionadas y solo aditivas.
-Pruebas pgTAP en `supabase/tests/` (88 aserciones). Tipos TypeScript generados en
+Pruebas pgTAP en `supabase/tests/` (90 aserciones). Tipos TypeScript generados en
 `packages/types/src/database.ts`.
 
 ## Esquemas
@@ -33,7 +33,7 @@ Pruebas pgTAP en `supabase/tests/` (88 aserciones). Tipos TypeScript generados e
 **private** (todas con `user_id → auth.users on delete cascade`)
 
 - `profiles`, `user_settings` (traducción, tamaño de lectura 16–32, tema, idioma),
-  `user_consents` (solo inserción), `bible_bookmarks`, `bible_highlights` (oro/salvia/rosa/cielo),
+  `user_consents` (solo inserción; tipos `terms`, `privacy_policy`, `religious_data`, `marketing_email`), `bible_bookmarks`, `bible_highlights` (oro/salvia/rosa/cielo),
   `bible_notes` (≤ 10 000 caracteres), `reading_progress`.
 - Todo se guarda **por referencia** (`book_code`, capítulo, versículo), nunca por texto ni por
   traducción: cambiar de traducción conserva notas, subrayados y progreso.
@@ -42,7 +42,7 @@ Pruebas pgTAP en `supabase/tests/` (88 aserciones). Tipos TypeScript generados e
 **ops**
 
 - `app_configuration` — `auth.providers` (`{"email":true,"apple":false,"google":false}`),
-  `bible.default_translation` (`"BSB"`), `legal.document_versions` (`draft-0`).
+  `bible.default_translation` (`"BSB"`), `legal.document_versions` (`2026-12-11`).
 
 ## Reglas comprobadas por las pruebas
 

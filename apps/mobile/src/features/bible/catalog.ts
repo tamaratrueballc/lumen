@@ -28,7 +28,7 @@ export const LOCAL_TRANSLATIONS: readonly TranslationSummary[] = [
   {
     code: 'KJV',
     name: 'King James Version',
-    canon: 'protestant',
+    canon: 'ecumenical',
     isActive: true,
     excludedCountries: ['GB'],
   },
