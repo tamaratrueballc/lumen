@@ -1,11 +1,13 @@
-import { BookOpen, Headphones, Library, Sunrise, type LucideIcon } from 'lucide-react-native';
+import type { ArtworkVariant } from '@/components/Artwork';
 
+/** The four welcome screens: copy lives in i18n, each has its own illustration. */
 export const WELCOME_PAGES: readonly {
   key: 'read' | 'understand' | 'devotionals' | 'listen';
-  icon: LucideIcon;
+  artwork: ArtworkVariant;
+  illustration: 'none' | 'verseCard' | 'routineCard' | 'waveform';
 }[] = [
-  { key: 'read', icon: BookOpen },
-  { key: 'understand', icon: Library },
-  { key: 'devotionals', icon: Sunrise },
-  { key: 'listen', icon: Headphones },
+  { key: 'read', artwork: 'dawn', illustration: 'none' },
+  { key: 'understand', artwork: 'sand', illustration: 'verseCard' },
+  { key: 'devotionals', artwork: 'sand', illustration: 'routineCard' },
+  { key: 'listen', artwork: 'forest', illustration: 'waveform' },
 ];

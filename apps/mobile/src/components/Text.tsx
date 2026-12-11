@@ -29,7 +29,12 @@ export function Text({ variant = 'body', tone = 'primary', style, ...rest }: Tex
       allowFontScaling
       maxFontSizeMultiplier={MAX_FONT_SCALE}
       accessibilityRole={isHeading ? 'header' : undefined}
-      style={[typography[variant], { color }, style]}
+      style={[
+        typography[variant],
+        { color },
+        variant === 'eyebrow' ? { textTransform: 'uppercase' } : null,
+        style,
+      ]}
       {...rest}
     />
   );

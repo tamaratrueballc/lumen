@@ -8,7 +8,7 @@ export interface IconButtonProps extends Omit<PressableProps, 'children' | 'styl
   /** Required: icon-only buttons need a spoken label. */
   accessibilityLabel: string;
   onPress: NonNullable<PressableProps['onPress']>;
-  tone?: 'default' | 'brand';
+  tone?: 'default' | 'brand' | 'onDark';
 }
 
 export function IconButton({ icon: Icon, tone = 'default', disabled, ...rest }: IconButtonProps) {
@@ -30,7 +30,9 @@ export function IconButton({ icon: Icon, tone = 'default', disabled, ...rest }: 
       {...rest}
     >
       <Icon
-        color={tone === 'brand' ? colors.primary : colors.textPrimary}
+        color={
+          tone === 'brand' ? colors.primary : tone === 'onDark' ? '#FFFFFF' : colors.textPrimary
+        }
         size={iconTokens.size}
         strokeWidth={iconTokens.strokeWidth}
       />

@@ -54,11 +54,13 @@ e iconos ≥ 3.
 - Se cargan desde `@expo-google-fonts/*` importando solo esos 7 archivos.
 - Interfaz 17 px. Lectura bíblica 20 px por defecto, ajustable 16–32 en pasos de 2, interlineado
   1.6. Todas las variantes respetan el tamaño de texto del sistema (`allowFontScaling`).
-- Variantes: display, title, heading, body, bodyStrong, label, caption, editorial, quote.
+- Variantes: display, title, heading, body, bodyStrong, label, caption, eyebrow (etiqueta en
+  mayúsculas sobre un título), editorial, quote.
 
 ## Espacio, forma, movimiento, iconos
 
-- Espaciado 4 / 8 / 12 / 16 / 24 / 32 / 48 · radios 6 / 12 / 999.
+- Espaciado 4 / 8 / 12 / 16 / 24 / 32 / 48 · radios 12 (controles) / 16 (tarjetas) / 24 (hojas)
+  / 999 — formas suaves de la dirección visual aprobada el 11/12/2026.
 - Objetivo táctil mínimo 48×48 (`touchTarget`), también en iconos (hitSlop).
 - Animaciones 150 / 250 ms; **0 ms** cuando el sistema pide reducir movimiento
   (`ThemeProvider` usa `useReducedMotion`).
@@ -69,4 +71,22 @@ e iconos ≥ 3.
 Button, IconButton (etiqueta de accesibilidad obligatoria), Text (editorial y UI), VerseText,
 Card, ListItem, Sheet, SegmentedTabs («Tabs»), Chip, Toggle, TextField, Banner, Skeleton,
 EmptyState, ErrorState, ComingSoon, MiniPlayer (maqueta sin controles), SourceBadge, Screen,
-StackHeader. Todos admiten claro/oscuro vía `useTheme()` y obtienen sus textos de i18n.
+StackHeader, Tile (tarjeta de media anchura; sin `onPress` es solo informativa) y Artwork. Todos admiten claro/oscuro vía `useTheme()` y obtienen sus textos de i18n.
+
+## Dirección visual (aprobada el 11/12/2026)
+
+Basada en las maquetas de «App Biblia» que eligió la propietaria: fondo crema, verde bosque,
+títulos con serifa, tarjetas blancas redondeadas, y **degradados suaves en lugar de fotos**.
+
+- `Artwork` dibuja esos degradados con `react-native-svg` (ya instalado): variantes `dawn`,
+  `sand` (claras, para texto oscuro o sin texto) y `sage`, `earth`, `forest`, `night` (oscuras
+  abajo a la izquierda, para texto blanco ≥ 4.5:1). Es decorativo: oculto a lectores de pantalla.
+  No hay imágenes con licencia que verificar.
+- Bienvenida: ilustración arriba que se funde con el fondo, «LUMEN» en `eyebrow`, título
+  `display`, puntos de progreso, Continuar y Saltar.
+- Hoy: fecha y saludo, versículo del día sobre `forest` (con Compartir), tarjeta de devocional y
+  accesos a Biblia y Escuchar. Mi fe: perfil, rejilla de 4 `Tile`, «Mi momento diario» sin rachas.
+- Mini reproductor sobre `primary` con miniatura `sand`.
+- Iconos de pestañas: House, BookText, BookOpen, Headphones, Heart.
+- Lo que aún no existe sigue mostrándose como «Coming soon»: las maquetas usan datos de ejemplo
+  (nombre, contadores, canciones, precios) que **no** se han copiado a la app.

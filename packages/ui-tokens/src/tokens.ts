@@ -1,6 +1,7 @@
 export const spacing = { xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 48 } as const;
 
-export const radii = { control: 6, card: 12, pill: 999 } as const;
+/** Rounded, soft shapes (approved visual direction, 11/12/2026). */
+export const radii = { control: 12, card: 16, sheet: 24, pill: 999 } as const;
 
 /** Minimum touch target (dp/pt). */
 export const touchTarget = 48;
@@ -40,6 +41,13 @@ export const typography = {
   bodyStrong: { fontFamily: fontFamilies.sansSemiBold, fontSize: 17, lineHeight: 26 },
   label: { fontFamily: fontFamilies.sansMedium, fontSize: 15, lineHeight: 22 },
   caption: { fontFamily: fontFamilies.sans, fontSize: 14, lineHeight: 20 },
+  /** Small upper-case label above a title ("VERSE OF THE DAY"). */
+  eyebrow: {
+    fontFamily: fontFamilies.sansSemiBold,
+    fontSize: 14,
+    lineHeight: 20,
+    letterSpacing: 1,
+  },
   editorial: { fontFamily: fontFamilies.serif, fontSize: 19, lineHeight: 30 },
   quote: { fontFamily: fontFamilies.serifItalic, fontSize: 19, lineHeight: 30 },
 } as const satisfies Record<string, TextStyleToken>;

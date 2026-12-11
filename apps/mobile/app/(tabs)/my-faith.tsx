@@ -1,69 +1,128 @@
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { LogOut, NotebookPen, Settings, Shield, UserRound } from 'lucide-react-native';
+import {
+  Bookmark,
+  BookText,
+  LogOut,
+  Music,
+  NotebookPen,
+  Settings,
+  ShieldCheck,
+  UserRound,
+} from 'lucide-react-native';
 import { spacing } from '@lumen/ui-tokens';
-import { Card, EmptyState, ListItem, Screen, SkeletonGroup, Text } from '@/components';
+import {
+  Button,
+  Card,
+  IconButton,
+  ListItem,
+  Screen,
+  SkeletonGroup,
+  Text,
+  Tile,
+} from '@/components';
 import { signOut, useSession } from '@/features/account/auth';
 import { isBackendConfigured } from '@/lib/env';
+import { useTheme } from '@/theme/ThemeProvider';
 
 export default function MyFaith() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const { session, loading } = useSession();
-  return (
-    <Screen title={t('myFaith.title')}>
-      <Card>
-        <EmptyState
-          icon={NotebookPen}
-          eyebrow={t('common.comingSoon')}
-          title={t('myFaith.journalTitle')}
-          body={t('myFaith.journalBody')}
-        />
-      </Card>
+  const email = session?.user.email ?? '';
+  const soon = t('common.comingSoon');
 
-      <View style={{ gap: spacing.xs }}>
-        <Text variant="heading">{t('myFaith.account')}</Text>
-        <Card>
-          {loading ? (
-            <SkeletonGroup lines={2} label={t('a11y.loadingContent')} />
-          ) : session ? (
-            <>
-              <ListItem
-                icon={UserRound}
-                title={t('account.signedInAs', { email: session.user.email ?? '' })}
-              />
-              <ListItem icon={LogOut} title={t('account.signOut')} onPress={() => void signOut()} />
-            </>
-          ) : (
-            <>
-              <Text variant="bodyStrong">{t('account.guestTitle')}</Text>
-              <Text variant="caption" tone="secondary">
-                {t('account.guestBody')}
-              </Text>
-              {isBackendConfigured ? (
-                <ListItem
-                  icon={UserRound}
-                  title={t('account.signIn')}
-                  onPress={() => router.push('/auth/sign-in')}
-                />
-              ) : null}
-            </>
-          )}
-        </Card>
+  return (
+    <Screen>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Text variant="title">{t('myFaith.title')}</Text>
+        <IconButton
+          icon={Settings}
+          accessibilityLabel={t('myFaith.settings')}
+          onPress={() => router.push('/settings')}
+        />
       </View>
 
       <Card>
-        <ListItem
-          icon={Settings}
-          title={t('myFaith.settings')}
-          onPress={() => router.push('/settings')}
-        />
-        <ListItem
-          icon={Shield}
-          title={t('myFaith.privacy')}
-          onPress={() => router.push('/privacy')}
-        />
+        {loading ? (
+          <SkeletonGroup lines={2} label={t('a11y.loadingContent')} />
+        ) : (
+          <>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+              <View
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+                style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: 28,
+                  backgroundColor: colors.surfaceSecondary,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                {session && email ? (
+                  <Text variant="heading" tone="brand">
+                    {email.charAt(0).toUpperCase()}
+                  </Text>
+                ) : (
+                  <UserRound color={colors.primary} size={26} strokeWidth={1.75} />
+                )}
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text variant="bodyStrong" numberOfLines={1}>
+                  {session ? email : t('myFaith.guest')}
+                </Text>
+                <Text variant="caption" tone="secondary">
+                  {session ? t('myFaith.signedInSubtitle') : t('myFaith.guestSubtitle')}
+                </Text>
+              </View>
+            </View>
+            {session ? (
+              <ListItem icon={LogOut} title={t('account.signOut')} onPress={() => void signOut()} />
+            ) : isBackendConfigured ? (
+              <Button
+                label={t('account.signIn')}
+                variant="secondary"
+                onPress={() => router.push('/auth/sign-in')}
+              />
+            ) : null}
+          </>
+        )}
       </Card>
+
+      <View style={{ gap: spacing.sm }}>
+        <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+          <Tile icon={NotebookPen} title={t('myFaith.journal')} subtitle={soon} />
+          <Tile icon={Bookmark} title={t('myFaith.favorites')} subtitle={soon} />
+        </View>
+        <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+          <Tile icon={BookText} title={t('myFaith.notes')} subtitle={soon} />
+          <Tile icon={Music} title={t('myFaith.lists')} subtitle={soon} />
+        </View>
+      </View>
+
+      <View style={{ gap: spacing.xs }}>
+        <View>
+          <Text variant="heading">{t('myFaith.dailyMomentTitle')}</Text>
+          <Text variant="caption" tone="secondary">
+            {t('myFaith.dailyMomentSubtitle')}
+          </Text>
+        </View>
+        <Card>
+          <Text variant="eyebrow" tone="secondary">
+            {soon}
+          </Text>
+          <Text variant="body">{t('myFaith.dailyMomentBody')}</Text>
+        </Card>
+      </View>
+
+      <ListItem
+        icon={ShieldCheck}
+        title={t('myFaith.privacy')}
+        onPress={() => router.push('/privacy')}
+      />
     </Screen>
   );
 }

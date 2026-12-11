@@ -1,3 +1,4 @@
+export * from './Artwork';
 export * from './Banner';
 export * from './Button';
 export * from './Card';
@@ -18,3 +19,4 @@ export * from './TextField';
 export * from './Toggle';
 export * from './VerseText';
 export * from './StackHeader';
+export * from './Tile';

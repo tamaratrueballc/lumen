@@ -1,14 +1,7 @@
 import { View } from 'react-native';
 import { BottomTabBar, Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
-import {
-  BookOpen,
-  Headphones,
-  Heart,
-  Library,
-  Sunrise,
-  type LucideIcon,
-} from 'lucide-react-native';
+import { BookOpen, BookText, Headphones, Heart, House, type LucideIcon } from 'lucide-react-native';
 import { icon as iconTokens, typography } from '@lumen/ui-tokens';
 import { MiniPlayer } from '@/components';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -18,9 +11,9 @@ const TABS: readonly {
   labelKey: `tabs.${'today' | 'bible' | 'study' | 'listen' | 'myFaith'}`;
   icon: LucideIcon;
 }[] = [
-  { name: 'today', labelKey: 'tabs.today', icon: Sunrise },
-  { name: 'bible', labelKey: 'tabs.bible', icon: BookOpen },
-  { name: 'study', labelKey: 'tabs.study', icon: Library },
+  { name: 'today', labelKey: 'tabs.today', icon: House },
+  { name: 'bible', labelKey: 'tabs.bible', icon: BookText },
+  { name: 'study', labelKey: 'tabs.study', icon: BookOpen },
   { name: 'listen', labelKey: 'tabs.listen', icon: Headphones },
   { name: 'my-faith', labelKey: 'tabs.myFaith', icon: Heart },
 ];

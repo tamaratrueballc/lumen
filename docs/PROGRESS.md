@@ -54,4 +54,9 @@ religiosos (D-20).
 - `pnpm --filter @lumen/mobile preview:web` compila la app para navegador (D-21); publicada como
   artefacto privado «LUMEN app preview» para revisarla en el ordenador.
 
+### Nueva dirección visual (11/12/2026)
+
+- Pantallas de la Fase 1 adaptadas al estilo de las maquetas elegidas (D-22): bienvenida,
+  intereses, cuenta, Hoy, Estudiar, Escuchar, Mi fe, mini reproductor e iconos de pestañas.
+
 ## Próxima: Fase 2 — lector bíblico, búsqueda, favoritos (no iniciada; requiere aprobación)

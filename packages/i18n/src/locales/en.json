@@ -13,7 +13,8 @@
     "comingSoon": "Coming soon",
     "selected": "Selected",
     "notSelected": "Not selected",
-    "demo": "Demo"
+    "demo": "Demo",
+    "pair": "{{first}} · {{second}}"
   },
   "tabs": {
     "today": "Today",
@@ -52,15 +53,26 @@
         "devotionals": "Daily devotionals",
         "worship_music": "Worship music from the Psalms",
         "prayer": "Growing in prayer"
-      }
+      },
+      "privacyNote": "We never use these answers for advertising or share them with anyone."
     },
     "account": {
       "title": "Keep your notes safe",
       "body": "An account saves your highlights, notes and progress across devices. You can also start without one and decide later.",
       "createAccount": "Create an account",
       "signIn": "I already have an account",
-      "continueWithoutAccount": "Continue without an account",
+      "continueWithoutAccount": "Explore without an account",
       "privacyNote": "Your journal is private by default. We never sell your data or read what you write."
+    },
+    "alreadyHaveAccount": "I already have an account",
+    "illustration": {
+      "sourcesShown": "Sources shown",
+      "reviewedByPeople": "Reviewed by people",
+      "routineTitle": "My moment today",
+      "routineVerse": "Verse of the day",
+      "routinePsalm": "Read a Psalm",
+      "routineMusic": "Music for prayer · 10 min",
+      "routineReflection": "Write a reflection"
     }
   },
   "auth": {
@@ -95,9 +107,21 @@
   },
   "today": {
     "title": "Today",
-    "verseOfTheDay": "A verse for today",
+    "verseOfTheDay": "Verse of the day",
     "comingSoonTitle": "Your daily rhythm is coming soon",
-    "comingSoonBody": "Soon you'll find today's reading, devotional and a Psalm to listen to here."
+    "comingSoonBody": "Soon you'll find today's reading, devotional and a Psalm to listen to here.",
+    "greetingMorning": "Good morning",
+    "greetingAfternoon": "Good afternoon",
+    "greetingEvening": "Good evening",
+    "shareVerse": "Share this verse",
+    "devotionalEyebrow": "Devotionals",
+    "devotionalTitle": "Short daily devotionals",
+    "exploreTitle": "Explore",
+    "readTitle": "Read the Bible",
+    "readBody": "Choose your translation",
+    "listenTitle": "Psalms in music",
+    "quotedVerse": "“{{text}}”",
+    "shareMessage": "“{{text}}” — {{reference}}"
   },
   "bible": {
     "title": "Bible",
@@ -111,7 +135,14 @@
   "study": {
     "title": "Study",
     "comingSoonTitle": "Study is coming soon",
-    "comingSoonBody": "Explanations written and reviewed by people, with every source shown."
+    "comingSoonBody": "Explanations written and reviewed by people, with every source shown.",
+    "themesTitle": "Themes",
+    "themes": {
+      "peace": "Finding peace",
+      "trust": "Learning to trust",
+      "forgiveness": "Grace and forgiveness",
+      "rest": "Resting in God"
+    }
   },
   "listen": {
     "title": "Listen",
@@ -124,7 +155,17 @@
     "journalBody": "A private journal for your prayers and reflections is coming soon.",
     "settings": "Settings",
     "account": "Account",
-    "privacy": "Privacy and your data"
+    "privacy": "Privacy and your data",
+    "guest": "Guest",
+    "guestSubtitle": "Your settings stay on this device",
+    "signedInSubtitle": "Signed in",
+    "journal": "Journal",
+    "favorites": "Favorites",
+    "notes": "Notes",
+    "lists": "My lists",
+    "dailyMomentTitle": "My daily moment",
+    "dailyMomentSubtitle": "Optional. No streaks, no pressure.",
+    "dailyMomentBody": "Choose a few small things to do each day, at your own pace."
   },
   "account": {
     "guestTitle": "You're using LUMEN without an account",

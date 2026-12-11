@@ -177,3 +177,14 @@ con `react-native-web`, `react-dom` y `@expo/metro-runtime` (solo `devDependenci
 rutas asíncronas desactivadas en web) dentro de un marco de teléfono. Sirve solo para revisar:
 modo invitado, sin servidor ni audio, y las elecciones se guardan en ese navegador. No es una
 versión web del producto.
+
+## D-22 · Nueva dirección visual a partir de las maquetas (11/12/2026)
+
+La propietaria eligió el estilo de unas maquetas de 18 pantallas y pidió adaptarlo. Se mantienen
+la paleta, las fuentes y las 5 pestañas aprobadas; cambian radios (12/16/24), una variante de
+texto `eyebrow`, los iconos de pestañas y el diseño de bienvenida, intereses, cuenta, Hoy,
+Estudiar, Escuchar, Mi fe y el mini reproductor (detalle en `DESIGN_SYSTEM.md`). Los degradados
+se dibujan con `react-native-svg`, sin dependencias nuevas ni imágenes. **No se adoptaron** de
+las maquetas: la Reina-Valera 1909 (no está entre las traducciones aprobadas; posible traducción
+para la versión en español), el acceso con Apple/Google (fuera de la Fase 1 y requiere la cuenta
+de pago de Apple Developer) ni los datos de ejemplo.
