@@ -1,0 +1,147 @@
+# Registro de decisiones técnicas
+
+Formato: contexto → decisión → consecuencias. «Pendiente de aprobación» = necesita el visto
+bueno de la propietaria antes de la Fase 2.
+
+## D-01 · Versiones del stack (comprobadas en el registro npm el 11/12/2026)
+
+Expo SDK 58 (`expo ~58.1.2`), React Native 0.88.2, React 19.3, Expo Router 58, Reanimated 4.7
+
+- react-native-worklets 0.13, Gesture Handler 3.3, TanStack Query 5, Zustand 5, i18next 27 +
+  react-i18next 18, supabase-js 2.120, zod 4, Supabase CLI 3.6, Turborepo 2, pnpm 10, Node 22.
+
+* **TypeScript 6.0**, no 7: Expo 58 fija `typescript ~6.0`. Se revisará cuando Expo adopte TS 7.
+* **ESLint 9.39**, no 10: `eslint-config-expo` usa `eslint-plugin-react`, que aún no es
+  compatible con ESLint 10.
+* Supabase CLI 3 usa `config.jsonc` (no `config.toml`).
+
+## D-02 · Monorepo pnpm + Turborepo, `node-linker=hoisted`
+
+React Native y Metro funcionan con enlaces simbólicos, pero `hoisted` evita problemas conocidos
+con módulos nativos y autolinking. Los paquetes internos se consumen como TypeScript fuente
+(sin compilar), resuelto por Metro y por `moduleResolution: Bundler`.
+
+## D-03 · Expo Router con `expo-router/js-tabs`
+
+En Expo Router 58 `Tabs` desde `expo-router` está obsoleto en favor de pestañas nativas.
+Usamos las pestañas JS porque permiten una `tabBar` propia: el **MiniPlayer persistente va
+encima de `BottomTabBar`**, cosa que las pestañas nativas no permiten hoy.
+
+## D-04 · Estilos: StyleSheet + tokens propios (no NativeWind)
+
+Prueba aislada de NativeWind 4.2.7 (Tailwind 3.4) con Expo 58:
+
+- requiere `tailwind.config.js`, `global.css`, `babel.config.js` propio (jsxImportSource +
+  plugin), `withNativeWind` en Metro y un `.d.ts`;
+- con TS 6 falla `import './global.css'` (TS2882) hasta añadir declaraciones;
+- falló el bundle («Cannot find module 'babel-preset-expo'») hasta instalarlo explícitamente;
+- después el export iOS funcionó, pero el comportamiento en ejecución no se pudo verificar sin
+  simulador; NativeWind 5 (para Tailwind 4) solo está en RC.
+
+Decisión: **StyleSheet + `@lumen/ui-tokens` + `useTheme()`**. Menos dependencias y
+configuración, tipos estrictos en todos los estilos, tema claro/oscuro sin capa de
+compilación, y los mismos tokens servirán a la web. Coste: algo más de código por componente.
+
+## D-05 · i18n con instancia propia y regla de lint
+
+`i18next` + `react-i18next`, idioma base `en`; `es` existe vacío y no está habilitado
+(`ENABLED_LOCALES = ['en']`). Claves tipadas (augmentación de `CustomTypeOptions`).
+ESLint `react/jsx-no-literals` prohíbe texto literal en JSX y una prueba verifica que toda clave
+usada en `t('…')` existe en `en.json`.
+
+## D-06 · Pruebas de base de datos sin Docker
+
+El contenedor de desarrollo no tiene Docker, así que `supabase start` no era posible.
+Las migraciones se prueban en PostgreSQL 16 con pgTAP y un _shim_ mínimo de Supabase
+(`supabase/tests/local/supabase_shim.sql`: roles `anon/authenticated/service_role`,
+`auth.users`, `auth.uid()`). Las mismas pruebas deberían correr con `supabase test db`, **pero
+no se ha comprobado** en un stack Supabase real (PostgreSQL 17). Pendiente: ejecutarlas con
+Docker antes de usar un proyecto alojado.
+
+## D-07 · Esquemas expuestos por la API
+
+PostgREST expone `content`, `private` y `ops` (además de `public`, vacío). La seguridad está en
+RLS + privilegios: `content` y `ops` son de solo lectura para la app; `private` solo filas
+propias; `anon` no tiene ningún privilegio en `private`. Lo comprueban las pruebas 001–006.
+
+## D-08 · Consentimientos al registrarse
+
+Con confirmación de email activada no hay sesión tras el registro, así que el cliente no puede
+escribir en `private.user_consents`. Las versiones aceptadas viajan en los metadatos del alta y
+el trigger `handle_new_user` (SECURITY DEFINER, `search_path` fijo) crea perfil, ajustes y
+consentimientos validando el formato. La tabla es solo de inserción (sin update/delete).
+
+## D-09 · Exportación y eliminación de cuenta
+
+`private.export_my_data()` (SECURITY INVOKER: solo ve lo que RLS permite) devuelve JSON con
+todas las filas del usuario. `private.delete_my_account()` borra `auth.users` y todo cae en
+cascada. La app los ofrece en _My faith → Privacy_.
+
+## D-10 · Ajustes: local primero, servidor si hay sesión
+
+Zustand persistido en AsyncStorage guarda traducción, tamaño, tema e idioma (sin cuenta
+también). Al iniciar sesión gana la copia del servidor; después los cambios locales se suben
+con _debounce_. La sesión de Supabase se guarda en SecureStore (troceada).
+
+## D-11 · País de la tienda — **pendiente de aprobación**
+
+`pickCountry(storefront, deviceRegion)` prefiere el país de la cuenta de la tienda y, si no hay,
+usa la región del dispositivo, indicando la fuente. El módulo nativo `LumenStoreCountry`
+**no está escrito**: no se puede compilar ni probar código nativo en este entorno.
+Plan: iOS `Storefront.current?.countryCode` (StoreKit 2, alfa‑3 → alfa‑2 con la tabla de
+`packages/core`), Android `BillingClient.getBillingConfigAsync().countryCode` (Play Billing).
+Alternativa: `Purchases.getStorefront()` de RevenueCat cuando se integre la suscripción.
+Mientras tanto se usa la región del dispositivo, que el usuario puede cambiar.
+
+## D-12 · País desconocido oculta las traducciones restringidas
+
+Si no se conoce el país, `isTranslationAvailable` oculta las traducciones con
+`excluded_countries` (hoy solo KJV). Es la opción conservadora frente a los derechos de la
+Corona. **Pendiente de aprobación** (alternativa: mostrarla y revisar al conocer el país).
+
+## D-13 · Canon por traducción — KJV sin apócrifos (**pendiente de aprobación**)
+
+BSB y KJV se importan con el canon protestante (66). WEB con 81 libros (protocanónicos +
+deuterocanónicos; Ester griega, Daniel griego, 1–2 Esdras, Oración de Manasés, Salmo 151…).
+La edición de eBible de la KJV incluye apócrifos de 1611; no se importan hasta decidirlo.
+`checkBookAvailability` avisa cuando un libro no existe en la traducción activa.
+
+## D-14 · Fidelidad del texto bíblico
+
+Parser USFM propio (sin dependencias) que **falla ante cualquier marcador desconocido** en vez
+de adivinar. Se guarda texto + _spans_ (palabras de Jesús, añadidos del traductor, nombre
+divino) + encabezados, párrafos y poesía; se descartan notas, números Strong y referencias
+paralelas. Verificación automática contra el export VPL oficial de eBible: BSB 31 086/31 086 y
+KJV 31 102/31 102 idénticos; WEB 38 025/38 029 idénticos + 4 etiquetas de hablante del Cantar
+(ver `tools/import-bible/README.md`). **Pendiente de aprobación:** aceptar esas 4 diferencias
+de presentación o guardar las etiquetas dentro del versículo.
+
+## D-15 · Correspondencias de versificación
+
+`bible_verse_mappings` registra, frente a la KJV, versículos ausentes, extra o renumerados.
+BSB: 16; WEB: 10 (incluida la doxología de Romanos 16:25‑27, que WEB coloca en 14:24‑26 y hoy
+se registra como «absent/extra» y no como «renumbered»; mejora prevista en la Fase 2).
+
+## D-16 · Publicación bloqueada por licencia
+
+Las traducciones se importan con `is_active = false`. Un trigger impide activarlas si su
+licencia no está `verified`, y otro impide degradar una licencia con contenido publicado.
+`verify-license` exige `--reviewer "Nombre"`: la verificación la hace una persona.
+
+## D-17 · Proveedores de acceso
+
+Email con contraseña (mínimo 10 caracteres, confirmación por email). Apple y Google están
+configurados pero **desactivados** (`config.jsonc`, `ops.app_configuration`,
+`app.config.ts → extra.authProviders`) porque requieren cuentas de pago/desarrollador.
+Se puede usar toda la app sin cuenta.
+
+## D-18 · Telemetría desactivada en herramientas
+
+`supabase telemetry disable` y `turbo telemetry disable` (el CLI intentaba contactar con
+PostHog/Vercel). Ninguna analítica en la app.
+
+## D-19 · Pruebas de la app con Jest
+
+`jest-expo` + Testing Library 14 (render asíncrono). Reanimated 4 no arranca bajo Jest (su mock
+necesita Worklets nativo), así que `jest.setup.js` sustituye la pequeña parte de la API que
+usamos; `lucide-react-native` se resuelve a su build CommonJS en Jest.

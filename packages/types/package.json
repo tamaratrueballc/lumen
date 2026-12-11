@@ -1,0 +1,20 @@
+{
+  "name": "@lumen/types",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "supabase gen types --lang typescript --local --schema content,private,ops > src/database.ts && prettier --write src/database.ts",
+    "generate:url": "supabase gen types --lang typescript --remote=\"$DATABASE_URL\" --schema content,private,ops > src/database.ts && prettier --write src/database.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

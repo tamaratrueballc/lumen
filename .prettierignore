@@ -1,0 +1,13 @@
+pnpm-lock.yaml
+node_modules
+.turbo
+.expo
+dist
+coverage
+supabase/migrations
+supabase/tests
+supabase/seed
+tools/import-bible/sources
+tools/import-bible/out
+tools/import-bible/test/fixtures
+packages/types/src/database.ts

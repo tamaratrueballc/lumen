@@ -1,0 +1,25 @@
+{
+  "name": "@lumen/import-bible",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Imports the BSB, WEB and KJV from their official public-domain USFM sources, verbatim.",
+  "scripts": {
+    "import": "tsx src/cli.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lumen/core": "workspace:*",
+    "fflate": "^0.8.2",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.0",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

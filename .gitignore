@@ -1,0 +1,25 @@
+node_modules/
+.turbo/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+# Expo
+.expo/
+apps/mobile/ios/
+apps/mobile/android/
+apps/mobile/dist/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+# Supabase
+supabase/.branches
+supabase/.temp
+# Bible source downloads (fetched by tools/import-bible, never committed)
+tools/import-bible/sources/
+tools/import-bible/out/
+.DS_Store
