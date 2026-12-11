@@ -167,3 +167,13 @@ Como notas, subrayados y lectura pueden revelar creencias religiosas (categoría
 art. 9), el alta pide un **segundo consentimiento explícito**, separado y sin marcar
 (`religious_data`), que se registra en `private.user_consents` (migración `20261211120000`).
 Sin cuenta no se guarda nada en el servidor.
+
+## D-21 · Vista previa web para revisar la app en el ordenador (11/12/2026)
+
+A petición de la propietaria, la app se puede ver en un navegador. Se compila **el mismo código**
+con `react-native-web`, `react-dom` y `@expo/metro-runtime` (solo `devDependencies` de
+`apps/mobile`; no cambian iOS/Android) y `pnpm --filter @lumen/mobile preview:web` genera
+`apps/mobile/dist/web-preview/` (ignorado por git): un único bundle (`web.output: 'single'`,
+rutas asíncronas desactivadas en web) dentro de un marco de teléfono. Sirve solo para revisar:
+modo invitado, sin servidor ni audio, y las elecciones se guardan en ese navegador. No es una
+versión web del producto.

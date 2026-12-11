@@ -27,9 +27,10 @@ const config: ExpoConfig = {
     },
     predictiveBackGestureEnabled: false,
   },
-  web: { favicon: './assets/favicon.png' },
+  // Web is only used for the browser preview (scripts/build-web-preview.mjs): one bundle, no lazy chunks.
+  web: { favicon: './assets/favicon.png', output: 'single' },
   plugins: [
-    'expo-router',
+    ['expo-router', { asyncRoutes: { web: false, default: 'development' } }],
     'expo-localization',
     'expo-secure-store',
     'expo-web-browser',

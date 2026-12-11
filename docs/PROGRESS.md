@@ -49,4 +49,9 @@ país de la tienda (D-11) · colores derivados aprobados · etiquetas de hablant
 del versículo (D-14) · textos legales en borrador + consentimiento explícito para datos
 religiosos (D-20).
 
+### Vista previa web (11/12/2026)
+
+- `pnpm --filter @lumen/mobile preview:web` compila la app para navegador (D-21); publicada como
+  artefacto privado «LUMEN app preview» para revisarla en el ordenador.
+
 ## Próxima: Fase 2 — lector bíblico, búsqueda, favoritos (no iniciada; requiere aprobación)
