@@ -5,6 +5,7 @@
  *   pnpm bible:import verify-text --translation all        # cross-check against eBible.org's own export
  *   pnpm bible:import verify-license --translation BSB --reviewer "Full Name" [--publish]
  *   pnpm bible:import status
+ *   pnpm bible:import bundle [--allow-unverified]   # BSB + WEB text shipped inside the app
  *
  * DATABASE_URL defaults to the local Supabase database. Writes to non-local hosts need --allow-remote.
  */
@@ -22,6 +23,7 @@ import {
   verifyLicense,
   writeImport,
 } from './db';
+import { buildManifest, loadersSource, writeBundle } from './bundle';
 import { computeMappings, planImport } from './import';
 import { getSource, SOURCES, type BibleSource } from './sources';
 
@@ -34,6 +36,7 @@ const { positionals, values } = parseArgs({
     reviewer: { type: 'string' },
     publish: { type: 'boolean', default: false },
     'allow-remote': { type: 'boolean', default: false },
+    'allow-unverified': { type: 'boolean', default: false },
   },
 });
 
@@ -137,7 +140,48 @@ async function cmdStatus() {
   }
 }
 
+const MOBILE = join(import.meta.dirname, '..', '..', '..', 'apps', 'mobile');
+const BUNDLE_DIR = join(MOBILE, 'assets', 'bible');
+const LOADERS_FILE = join(MOBILE, 'src', 'features', 'bible', 'bundled.ts');
+
+/** Licence state per translation code, read from the database. */
+async function licenseStates(): Promise<Map<string, boolean>> {
+  const client = await connect(databaseUrl, values['allow-remote']);
+  try {
+    const rows = (await status(client)) as { code: string; license_status: string }[];
+    return new Map(rows.map((r) => [r.code, r.license_status === 'verified']));
+  } finally {
+    await client.end();
+  }
+}
+
+async function cmdBundle() {
+  const licenses = await licenseStates();
+  const manifests = [];
+  for (const source of Object.values(SOURCES).filter((s) => s.inApp)) {
+    const verified = licenses.get(source.code) ?? false;
+    if (!verified && !values['allow-unverified'])
+      throw new Error(
+        `${source.code}: licence not verified. Run verify-license first, or pass --allow-unverified for a development build.`,
+      );
+    const { archive, plan } = await loadPlan(source);
+    const manifest = buildManifest(plan, {
+      edition: await editionOf(archive),
+      sourceSha256: sha256(archive),
+      licenseVerified: verified,
+    });
+    const { dir, bytes } = await writeBundle(BUNDLE_DIR, plan, manifest);
+    manifests.push(manifest);
+    console.log(
+      `${source.code}: ${plan.books.length} books, ${plan.verseCount} verses, ${(bytes / 1e6).toFixed(1)} MB → ${dir}${verified ? '' : '  (licence NOT verified: development only)'}`,
+    );
+  }
+  await writeFile(LOADERS_FILE, loadersSource(manifests, '../../../assets/bible'));
+  console.log(`✓ ${LOADERS_FILE}`);
+}
+
 const commands: Record<string, () => Promise<void>> = {
+  bundle: cmdBundle,
   import: cmdImport,
   'verify-text': cmdVerifyText,
   'verify-license': cmdVerifyLicense,
@@ -146,7 +190,7 @@ const commands: Record<string, () => Promise<void>> = {
 
 const run = commands[command];
 if (!run) {
-  console.log('Usage: import | verify-text | verify-license | status   (see src/cli.ts)');
+  console.log('Usage: import | verify-text | verify-license | status | bundle   (see src/cli.ts)');
   process.exitCode = command === 'help' ? 0 : 1;
 } else {
   run().catch((error: unknown) => {

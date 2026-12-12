@@ -16,13 +16,13 @@ especial atención a personas de 50+ años.
 
 ## Pestañas
 
-| Pestaña  | Propósito                                         | Estado en Fase 1                                               |
-| -------- | ------------------------------------------------- | -------------------------------------------------------------- |
-| Today    | versículo y devocional del día, continuar lectura | versículo de ejemplo (BSB Sal 119:105) + «Coming soon»         |
-| Bible    | lector, búsqueda, favoritos                       | selector de traducción + «Coming soon» (lector en Fase 2)      |
-| Study    | explicaciones, introducciones a libros            | «Coming soon»                                                  |
-| Listen   | música de adoración de los Salmos                 | «Coming soon»; MiniPlayer de maqueta                           |
-| My faith | diario, notas, cuenta, ajustes, privacidad        | cuenta, ajustes y privacidad funcionales; diario «Coming soon» |
+| Pestaña  | Propósito                                         | Estado en Fase 1                                                   |
+| -------- | ------------------------------------------------- | ------------------------------------------------------------------ |
+| Today    | versículo y devocional del día, continuar lectura | versículo de ejemplo (BSB Sal 119:105) + «Coming soon»             |
+| Bible    | lector, búsqueda, favoritos                       | lector, búsqueda, subrayados y favoritos (Fase 2; texto en la app) |
+| Study    | explicaciones, introducciones a libros            | «Coming soon»                                                      |
+| Listen   | música de adoración de los Salmos                 | «Coming soon»; MiniPlayer de maqueta                               |
+| My faith | diario, notas, cuenta, ajustes, privacidad        | cuenta, ajustes y privacidad funcionales; diario «Coming soon»     |
 
 ## Traducciones
 

@@ -10,7 +10,13 @@ pnpm bible:import import --translation BSB --dry-run  # parse and validate only
 pnpm bible:import verify-text --translation all       # compare stored text with eBible's VPL
 pnpm bible:import status                              # counts, licence state, publication
 pnpm bible:import verify-license --translation BSB --reviewer "Full Name" [--publish]
+pnpm bible:bundle [--allow-unverified]                # text shipped inside the app (BSB, WEB)
 ```
+
+`bible:bundle` writes one JSON file per book to `apps/mobile/assets/bible/<code>/` plus
+`manifest.json`, and regenerates `apps/mobile/src/features/bible/bundled.ts`. It reads licence
+states from the database and refuses unverified licences unless `--allow-unverified` is given
+(development only). KJV is never bundled (UK Crown rights; see `docs/DECISIONS.md` D-23).
 
 `DATABASE_URL` defaults to the local Supabase stack (`127.0.0.1:54322`). Non-local hosts are
 refused unless `--allow-remote` is passed.

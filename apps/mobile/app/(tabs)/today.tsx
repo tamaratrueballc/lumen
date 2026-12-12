@@ -2,9 +2,11 @@ import { Share, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { BookText, Headphones, Share2 } from 'lucide-react-native';
+import { formatReference } from '@lumen/core';
 import { radii, spacing } from '@lumen/ui-tokens';
 import { Artwork, Card, IconButton, Screen, Text, Tile } from '@/components';
 import { SAMPLE_VERSE, SAMPLE_VERSE_REFERENCE } from '@/features/bible/sample-verse';
+import { useReaderStore } from '@/features/bible/reader-store';
 import { TranslationNotice } from '@/features/bible/TranslationNotice';
 
 const ON_ART = '#FFFFFF';
@@ -18,6 +20,13 @@ function greetingKey(hour: number) {
 
 export default function Today() {
   const { t, i18n } = useTranslation();
+  const position = useReaderStore((s) => s.position);
+  const hasRead = useReaderStore((s) => s.lastReadAt !== null);
+  const readingAt = formatReference({
+    book: position.book,
+    startChapter: position.chapter,
+    endChapter: position.chapter,
+  });
   const now = new Date();
   const date = now.toLocaleDateString(i18n.language, {
     weekday: 'long',
@@ -102,8 +111,8 @@ export default function Today() {
         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
           <Tile
             icon={BookText}
-            title={t('today.readTitle')}
-            subtitle={t('today.readBody')}
+            title={hasRead ? t('today.continueReading') : t('today.readTitle')}
+            subtitle={hasRead ? readingAt : t('today.startWith', { reference: readingAt })}
             onPress={() => router.push('/bible')}
           />
           <Tile

@@ -15,7 +15,8 @@
     "db:test": "bash supabase/scripts/test-local.sh",
     "db:erd": "node supabase/scripts/generate-erd.mjs",
     "legal:md": "node packages/i18n/scripts/legal-markdown.mjs",
-    "bible:import": "pnpm --filter @lumen/import-bible run import"
+    "bible:import": "pnpm --filter @lumen/import-bible run import",
+    "bible:bundle": "pnpm --filter @lumen/import-bible run import bundle"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

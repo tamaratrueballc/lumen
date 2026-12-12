@@ -47,6 +47,18 @@ e iconos ≥ 3.
 | error                   | 3.39 / 3.72 / 3.07    | 7.71 / 6.65 / 5.64    | ✘ en claro como texto → `errorText`   |
 | errorText               | 5.39 / 5.93 / 4.88    | igual que error       | AA ✔                                  |
 
+### Colores de subrayado (`highlightColors`)
+
+Fondos detrás del texto de lectura; el texto conserva `textPrimary` y su contraste se comprueba
+en `contrast.test.ts` (AA en claro y oscuro).
+
+| Nombre | Claro     | Oscuro    |
+| ------ | --------- | --------- |
+| gold   | `#F3E4BF` | `#4D4226` |
+| sage   | `#DCE7D8` | `#2E4636` |
+| rose   | `#EEDDEA` | `#47333F` |
+| sky    | `#DCE6F0` | `#2D3D4B` |
+
 ## Tipografía (OFL)
 
 - **Newsreader** (serif): títulos, versículos, citas. Pesos 400, 500, 600 + cursiva 400.

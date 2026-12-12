@@ -4,3 +4,7 @@ export * from './bible/canon';
 export * from './country/rules';
 export { ALPHA3_TO_ALPHA2 } from './country/iso3166';
 export * from './settings/schemas';
+export * from './bible/bundle-format';
+export * from './bible/navigation';
+export * from './bible/search';
+export * from './bible/highlights';

@@ -17,6 +17,7 @@ import { Newsreader_600SemiBold } from '@expo-google-fonts/newsreader/600SemiBol
 import { useEnforceTranslationCountryRule } from '@/features/bible/country-rule';
 import { useSession } from '@/features/account/auth';
 import { useSettingsSync } from '@/features/account/settings-sync';
+import { useAnnotationsSync } from '@/features/bible/annotations-sync';
 import { initI18n } from '@/lib/i18n';
 import { queryClient } from '@/lib/query-client';
 import { useSettingsHydrated } from '@/lib/settings-store';
@@ -30,6 +31,7 @@ function AppShell() {
   const hydrated = useSettingsHydrated();
   const { session } = useSession();
   useSettingsSync(session?.user.id ?? null);
+  useAnnotationsSync(session?.user.id ?? null);
   useEnforceTranslationCountryRule(hydrated);
   return (
     <>

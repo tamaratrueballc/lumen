@@ -188,3 +188,26 @@ se dibujan con `react-native-svg`, sin dependencias nuevas ni imágenes. **No se
 las maquetas: la Reina-Valera 1909 (no está entre las traducciones aprobadas; posible traducción
 para la versión en español), el acceso con Apple/Google (fuera de la Fase 1 y requiere la cuenta
 de pago de Apple Developer) ni los datos de ejemplo.
+
+## D-23 · Texto bíblico dentro de la app (Fase 2, opción A) (12/12/2026)
+
+La propietaria eligió la opción A: el lector funciona sin servidor y sin conexión.
+`pnpm bible:bundle` genera, desde las mismas fuentes USFM de eBible.org y **sin modificar el
+texto**, un JSON por libro en `apps/mobile/assets/bible/{bsb,web}` y un `manifest.json` con el
+SHA-256 de la fuente y el estado de la licencia; `src/features/bible/bundled.ts` (generado)
+carga cada libro solo cuando se abre. Una prueba compara lo incluido con la fuente, palabra por
+palabra.
+
+- **Solo BSB y WEB.** **KJV no se incluye**: por los derechos de la Corona en el Reino Unido,
+  una app descargada en una tienda británica llevaría el texto aunque estuviera oculto. Se
+  ofrecerá como descarga en una fase posterior. Hasta entonces aparece como «no disponible en
+  este dispositivo» y quien la tenga elegida lee la BSB con un aviso.
+- **Licencias:** `bible:bundle` se niega a incluir una traducción sin licencia `verified`, salvo
+  con `--allow-unverified` (usado ahora, en desarrollo). El manifiesto registra
+  `licenseStatus: "unverified"`. **Antes de publicar en las tiendas hay que verificar las
+  licencias y regenerar sin esa opción.**
+- Favoritos y subrayados (4 colores) se guardan **por referencia** en el dispositivo; con sesión
+  iniciada se sincronizan con `private.bible_bookmarks` / `bible_highlights` (gana el último
+  cambio; los borrados se guardan hasta sincronizarse).
+- Tamaño: unos 10 MB de texto; el bundle de Android pasa a 23 MB. Si el arranque se resiente,
+  se moverán los libros a archivos de recursos (`expo-asset`) sin cambiar el formato.

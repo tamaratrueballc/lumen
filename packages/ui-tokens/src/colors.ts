@@ -64,3 +64,12 @@ export const dark: ColorScheme = {
 
 export const colors = { light, dark } as const;
 export type ColorSchemeName = keyof typeof colors;
+
+/**
+ * Verse highlight backgrounds (keys match private.bible_highlights.color). Text stays
+ * textPrimary on top; tests check AA contrast in both schemes.
+ */
+export const highlightColors = {
+  light: { gold: '#F3E4BF', sage: '#DCE7D8', rose: '#EEDDEA', sky: '#DCE6F0' },
+  dark: { gold: '#4D4226', sage: '#2E4636', rose: '#47333F', sky: '#2D3D4B' },
+} as const;

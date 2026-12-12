@@ -33,6 +33,8 @@ describe('i18n keys', () => {
   });
 
   it.each([...keys])('"%s" exists in en.json', (key) => {
-    expect(has(en as Tree, key)).toBe(true);
+    // A plural key (i18next) is stored as key_one / key_other.
+    const plural = has(en as Tree, `${key}_one`) && has(en as Tree, `${key}_other`);
+    expect(has(en as Tree, key) || plural).toBe(true);
   });
 });

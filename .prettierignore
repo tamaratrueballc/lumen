@@ -11,3 +11,5 @@ tools/import-bible/sources
 tools/import-bible/out
 tools/import-bible/test/fixtures
 packages/types/src/database.ts
+apps/mobile/assets/bible/
+apps/mobile/src/features/bible/bundled.ts

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { colors, contrastRatio, readingTextStyle, type ColorScheme } from '../src';
+import { colors, contrastRatio, highlightColors, readingTextStyle, type ColorScheme } from '../src';
 
 const AA_TEXT = 4.5;
 const AA_NON_TEXT = 3;
@@ -41,5 +41,12 @@ describe('readingTextStyle', () => {
     expect(readingTextStyle(10).fontSize).toBe(16);
     expect(readingTextStyle(40).fontSize).toBe(32);
     expect(readingTextStyle(20)).toMatchObject({ fontSize: 20, lineHeight: 32 });
+  });
+});
+
+describe('verse highlight colours', () => {
+  it.each(['light', 'dark'] as const)('keep reading text at AA in %s mode', (name) => {
+    for (const bg of Object.values(highlightColors[name]))
+      expect(contrastRatio(colors[name].textPrimary, bg)).toBeGreaterThanOrEqual(AA_TEXT);
   });
 });

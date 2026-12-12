@@ -23,6 +23,7 @@ import {
   Tile,
 } from '@/components';
 import { signOut, useSession } from '@/features/account/auth';
+import { activeEntries, useAnnotationsStore } from '@/features/bible/annotations-store';
 import { isBackendConfigured } from '@/lib/env';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -32,6 +33,9 @@ export default function MyFaith() {
   const { session, loading } = useSession();
   const email = session?.user.email ?? '';
   const soon = t('common.comingSoon');
+  const savedCount = useAnnotationsStore(
+    (s) => activeEntries(s.favorites).length + activeEntries(s.highlights).length,
+  );
 
   return (
     <Screen>
@@ -95,7 +99,12 @@ export default function MyFaith() {
       <View style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
           <Tile icon={NotebookPen} title={t('myFaith.journal')} subtitle={soon} />
-          <Tile icon={Bookmark} title={t('myFaith.favorites')} subtitle={soon} />
+          <Tile
+            icon={Bookmark}
+            title={t('myFaith.favorites')}
+            subtitle={t('myFaith.savedCount', { count: savedCount })}
+            onPress={() => router.push('/favorites')}
+          />
         </View>
         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
           <Tile icon={BookText} title={t('myFaith.notes')} subtitle={soon} />

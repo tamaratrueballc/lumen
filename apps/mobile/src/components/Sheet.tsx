@@ -45,8 +45,8 @@ export function Sheet({ visible, onClose, title, children }: SheetProps) {
           accessibilityViewIsModal
           style={{
             backgroundColor: colors.background,
-            borderTopLeftRadius: radii.card,
-            borderTopRightRadius: radii.card,
+            borderTopLeftRadius: radii.sheet,
+            borderTopRightRadius: radii.sheet,
             paddingBottom: insets.bottom + spacing.md,
             maxHeight: '85%',
           }}

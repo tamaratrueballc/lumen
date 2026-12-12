@@ -18,6 +18,12 @@ export interface BibleSource {
    * (e.g. KJV "Rest of Esther" runs 10–16). Validation expects exactly this range.
    */
   chapterRanges?: Partial<Record<string, { first: number; last: number }>>;
+  /**
+   * Shipped inside the app binary. KJV is not: Crown rights apply in the UK, and an app
+   * downloaded from a UK store would carry the text even with KJV hidden. It will be a
+   * download that UK accounts never receive (docs/DECISIONS.md D-23).
+   */
+  inApp: boolean;
 }
 
 /** Apocrypha in the eBible.org KJV archive, in archive order. */
@@ -50,6 +56,7 @@ export const SOURCES: Record<BibleSource['code'], BibleSource> = {
     vplFile: 'engbsb_vpl.zip',
     licenseUrl: 'https://berean.bible/terms.htm',
     books: PROTESTANT_CANON,
+    inApp: true,
   },
   WEB: {
     code: 'WEB',
@@ -63,6 +70,7 @@ export const SOURCES: Record<BibleSource['code'], BibleSource> = {
     // books in WEB: they are included in context inside "Daniel (Greek)" (DAG).
     books: [...PROTESTANT_CANON, ...ALL_DC.filter((code) => !['S3Y', 'SUS', 'BEL'].includes(code))],
     chapterRanges: { ESG: { first: 1, last: 10 } },
+    inApp: true,
   },
   KJV: {
     code: 'KJV',
@@ -76,6 +84,7 @@ export const SOURCES: Record<BibleSource['code'], BibleSource> = {
     // (approved 11/12/2026, docs/DECISIONS.md D-13). The Letter of Jeremiah is Baruch 6 here.
     books: [...PROTESTANT_CANON, ...KJV_APOCRYPHA],
     chapterRanges: { ESG: { first: 10, last: 16 } },
+    inApp: false,
   },
 };
 

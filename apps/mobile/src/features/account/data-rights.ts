@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { useAnnotationsStore } from '@/features/bible/annotations-store';
 import { supabase } from '@/lib/supabase';
 
 /** GDPR export: everything the server stores about the signed-in user, as JSON text. */
@@ -21,6 +22,8 @@ export function useDeleteMyAccount() {
       const { error } = await supabase.schema('private').rpc('delete_my_account');
       if (error) throw error;
       await supabase.auth.signOut({ scope: 'local' });
+      // The account's favourites and highlights are gone on the server: remove the copy here too.
+      useAnnotationsStore.getState().clearAll();
     },
   });
 }

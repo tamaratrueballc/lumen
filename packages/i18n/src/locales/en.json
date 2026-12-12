@@ -121,16 +121,75 @@
     "readBody": "Choose your translation",
     "listenTitle": "Psalms in music",
     "quotedVerse": "“{{text}}”",
-    "shareMessage": "“{{text}}” — {{reference}}"
+    "shareMessage": "“{{text}}” — {{reference}}",
+    "continueReading": "Continue reading",
+    "startWith": "Start with {{reference}}"
   },
   "bible": {
     "title": "Bible",
-    "comingSoonTitle": "The Bible reader is coming soon",
-    "comingSoonBody": "Reading, search, highlights and bookmarks arrive in the next update.",
     "currentTranslation": "Current translation",
     "changeTranslation": "Change translation",
     "bookNotInTranslation": "{{book}} is not part of the {{translation}}. You can read it in: {{alternatives}}.",
-    "verseNumber": "{{verse}} "
+    "verseNumber": "{{verse}} ",
+    "verseA11y": "Verse {{verse}}: {{text}}",
+    "verseHint": "Opens options to highlight, save or share this verse",
+    "chooseBook": "Books",
+    "chooseBookHint": "Choose a book and chapter",
+    "testament": "Testament",
+    "testaments": {
+      "OT": "Old Testament",
+      "NT": "New Testament",
+      "DC": "Deuterocanon"
+    },
+    "chapterCount_one": "{{count}} chapter",
+    "chapterCount_other": "{{count}} chapters",
+    "showChapters": "Shows the chapters",
+    "chapterNumber": "{{chapter}}",
+    "chapterA11y": "{{book}} chapter {{chapter}}",
+    "translationButton": "Translation: {{code}}. Change translation",
+    "search": "Search",
+    "searchLabel": "Search the Bible",
+    "searchPlaceholder": "A word, a phrase, or John 3:16",
+    "searchScope": "Where to search",
+    "scopes": {
+      "all": "Whole Bible",
+      "OT": "Old Testament",
+      "NT": "New Testament"
+    },
+    "searchHelp": "Type at least two letters to search the {{code}}. You can also type a reference such as Psalm 23.",
+    "searching": "Searching",
+    "goTo": "Go to {{reference}}",
+    "noResultsTitle": "No verses found",
+    "noResultsBody": "Try another word or a shorter phrase. Searching the {{code}}.",
+    "resultsCount_one": "{{count}} verse in the {{code}}",
+    "resultsCount_other": "{{count}} verses in the {{code}}",
+    "resultsTruncated": "Showing the first {{count}} verses in the {{code}}. Add a word to narrow the search.",
+    "previousChapter": "Previous",
+    "nextChapter": "Next",
+    "highlight": "Highlight",
+    "highlightColors": {
+      "gold": "Gold",
+      "sage": "Green",
+      "rose": "Pink",
+      "sky": "Blue"
+    },
+    "removeHighlight": "Remove highlight",
+    "addFavorite": "Save to favorites",
+    "removeFavorite": "Remove from favorites",
+    "shareVerse": "Share verse",
+    "notOnDevice": "Download available in a later update",
+    "notOnDeviceTitle": "The {{code}} isn't on this device yet",
+    "notOnDeviceBody": "You chose the {{code}}. It will be available to download in a later update; until then you're reading the {{fallback}}.",
+    "notInTranslationTitle": "{{book}} isn't in the {{code}}",
+    "notInTranslationBody": "Different Bibles include different books. {{book}} is not part of this translation.",
+    "chapterNotInTranslationBody": "This chapter is numbered differently in this translation.",
+    "readInTranslation": "Read it in the {{code}}",
+    "goToChapter": "Go to {{reference}}",
+    "startAtGenesis": "Go to Genesis 1",
+    "sourceLine": {
+      "BSB": "Berean Standard Bible (BSB). Public domain.",
+      "WEB": "World English Bible (WEB). Public domain. “World English Bible” is a trademark of eBible.org."
+    }
   },
   "study": {
     "title": "Study",
@@ -165,7 +224,9 @@
     "lists": "My lists",
     "dailyMomentTitle": "My daily moment",
     "dailyMomentSubtitle": "Optional. No streaks, no pressure.",
-    "dailyMomentBody": "Choose a few small things to do each day, at your own pace."
+    "dailyMomentBody": "Choose a few small things to do each day, at your own pace.",
+    "savedCount_one": "{{count}} saved",
+    "savedCount_other": "{{count}} saved"
   },
   "account": {
     "guestTitle": "You're using LUMEN without an account",
@@ -254,5 +315,26 @@
     "bullet": "•",
     "notFoundTitle": "Document not found",
     "notFoundBody": "This legal document doesn't exist. Go back and choose Terms of Use or Privacy Policy."
+  },
+  "favorites": {
+    "title": "Favorites",
+    "tabFavorites": "Favorites",
+    "tabHighlights": "Highlights",
+    "empty": {
+      "favorites": {
+        "title": "No favorites yet",
+        "body": "In the Bible, tap a verse and choose “Save to favorites”."
+      },
+      "highlights": {
+        "title": "No highlights yet",
+        "body": "In the Bible, tap a verse and pick a colour to highlight it."
+      }
+    },
+    "remove": {
+      "favorites": "Remove from favorites",
+      "highlights": "Remove highlight"
+    },
+    "openHint": "Opens the verse in the Bible",
+    "notInTranslation": "This verse isn't in the {{code}}."
   }
 }

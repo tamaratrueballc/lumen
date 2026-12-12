@@ -60,3 +60,25 @@ religiosos (D-20).
   intereses, cuenta, Hoy, Estudiar, Escuchar, Mi fe, mini reproductor e iconos de pestañas.
 
 ## Próxima: Fase 2 — lector bíblico, búsqueda, favoritos (no iniciada; requiere aprobación)
+
+## Fase 2 — Lector de la Biblia, opción A (12/12/2026) — completada, pendiente de revisión
+
+- **Lector** (pestaña Bible): capítulo con títulos, párrafos y poesía tal como vienen en la
+  fuente; números de versículo; capítulo anterior/siguiente; selector de libro y capítulo;
+  selector de traducción; tamaño de lectura; línea de fuente y licencia.
+- **Acciones de versículo**: subrayar en 4 colores (dorado, verde, rosa, azul), quitar
+  subrayado, favorito y compartir.
+- **Búsqueda**: toda la Biblia / AT / NT, palabras completas por su inicio, resultados en
+  negrita; escribir una referencia («Psalm 23», «Jn 3:16») ofrece ir directamente.
+- **Mi fe → Favorites**: favoritos y subrayados guardados, con el texto de la traducción activa.
+- **Hoy**: «Continue reading» lleva al último capítulo leído.
+- Sincronización con la cuenta al iniciar sesión (código listo; ⚠ sin probar contra un servidor
+  real). Eliminar la cuenta borra también lo guardado en el dispositivo.
+- KJV no está en la app (D-23). Licencias aún sin verificar: incluido con `--allow-unverified`.
+
+| Comprobación          | Resultado                                                                 |
+| --------------------- | ------------------------------------------------------------------------- |
+| `pnpm check`          | 17/17 tareas en verde                                                     |
+| `pnpm test`           | 349 pruebas: core 79, ui-tokens 34, i18n 10, import-bible 30, mobile 196  |
+| `expo export` Android | OK (23 MB con el texto bíblico)                                           |
+| Vista previa web      | lector, acciones, búsqueda, libros, Hoy y favoritos revisados sin errores |
