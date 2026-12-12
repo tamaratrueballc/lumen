@@ -7,11 +7,11 @@ Un trigger impide publicar contenido cuya licencia no esté `verified`.
 
 ## Textos bíblicos
 
-| Código | Obra                  | Licencia                                                                                                                | Fuente oficial del texto                              | Página de licencia                       | Estado en BD                             |
-| ------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| BSB    | Berean Standard Bible | Dominio público (dedicada el 30/04/2023)                                                                                | eBible.org `engbsb_usfm.zip` (edición del 7 dic 2026) | https://berean.bible/terms.htm           | `pending` — pendiente de revisión humana |
-| WEB    | World English Bible   | Dominio público. «World English Bible» es marca de eBible.org: solo se puede usar el nombre para el texto sin modificar | eBible.org `eng-web_usfm.zip` (7 dic 2026)            | https://ebible.org/eng-web/copyright.htm | `pending`                                |
-| KJV    | King James Version    | Dominio público salvo en el Reino Unido (patente de letras de la Corona) → oculta para `GB`                             | eBible.org `eng-kjv_usfm.zip` (15 nov 2026)           | https://ebible.org/kjv/copr.htm          | `pending`                                |
+| Código | Obra                  | Licencia                                                                                                                | Fuente oficial del texto                              | Página de licencia                       | Estado en BD                  |
+| ------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------- | ----------------------------- |
+| BSB    | Berean Standard Bible | Dominio público (dedicada el 30/04/2023)                                                                                | eBible.org `engbsb_usfm.zip` (edición del 7 dic 2026) | https://berean.bible/terms.htm           | `verified` — Paul, 12/12/2026 |
+| WEB    | World English Bible   | Dominio público. «World English Bible» es marca de eBible.org: solo se puede usar el nombre para el texto sin modificar | eBible.org `eng-web_usfm.zip` (7 dic 2026)            | https://ebible.org/eng-web/copyright.htm | `verified` — Paul, 12/12/2026 |
+| KJV    | King James Version    | Dominio público salvo en el Reino Unido (patente de letras de la Corona) → oculta para `GB`                             | eBible.org `eng-kjv_usfm.zip` (15 nov 2026)           | https://ebible.org/kjv/copr.htm          | `verified` — Paul, 12/12/2026 |
 
 Obligaciones prácticas:
 
@@ -26,20 +26,20 @@ Para pasar una licencia a `verified` una persona con nombre debe leerla:
 
 ### Revisión asignada a Paul (12/12/2026)
 
-La propietaria ha designado a **Paul** para revisar las licencias. Las tres siguen en `pending`
-hasta que Paul confirme que ha leído cada página. Lista para Paul:
+La propietaria designó a **Paul** para revisar las licencias y el 12/12/2026 confirmó que
+están revisadas. Se registró con `verify-license --reviewer "Paul"` (sin apellido, por decisión de
+la propietaria) y el texto de la app se volvió a generar como verificado; el texto no cambió.
 
-- [ ] **BSB** — https://berean.bible/terms.htm: el texto está dedicado al dominio público
+- [x] **BSB** — https://berean.bible/terms.htm: el texto está dedicado al dominio público
       (desde el 30/04/2023) y se puede incluir en una app de pago sin permiso ni regalías.
-- [ ] **WEB** — https://ebible.org/eng-web/copyright.htm: el texto es de dominio público y el
+- [x] **WEB** — https://ebible.org/eng-web/copyright.htm: el texto es de dominio público y el
       nombre «World English Bible» solo se usa para el texto sin modificar.
-- [ ] **KJV** — https://ebible.org/kjv/copr.htm: dominio público fuera del Reino Unido; en el
+- [x] **KJV** — https://ebible.org/kjv/copr.htm: dominio público fuera del Reino Unido; en el
       Reino Unido la protege la patente de letras de la Corona. LUMEN la oculta para `GB` y no
       la incluye dentro de la app (D-23).
 
-Cuando confirme, se registra con
-`pnpm bible:import verify-license --translation <código> --reviewer "Paul <apellido>"` y se
-vuelve a generar el texto de la app sin `--allow-unverified`.
+Cuando exista la base de datos del servidor, hay que registrar lo mismo allí
+(`verify-license --translation <código> --reviewer "Paul" --publish`).
 
 ## Contenido de estudio
 
@@ -53,9 +53,13 @@ Ninguna canción entra en una versión de tienda sin que una persona haya compro
 los derechos (grabación y letra) y que la app puede reproducirla: `licence: verified`, con
 `licence_verified_by` y `licence_verified_at` en su archivo de `content/music/` (D-27).
 
-- **Canciones de «Echoes of the Psalms» (SUNO)**: pendiente. Hay que confirmar con qué plan se
-  generaron; las condiciones de SUNO dependen del plan en el momento de crear cada canción. Las
-  letras se basan en salmos de dominio público.
+- **Canciones de «Echoes of the Psalms» (SUNO)**: la propietaria las hace con el plan **SUNO
+  Premier** (confirmado el 12/12/2026). Los planes de pago de SUNO dan la propiedad y el uso
+  comercial de las canciones creadas **mientras la suscripción está activa**; las hechas con el
+  plan gratuito no lo tienen. No se pudieron leer las condiciones actuales de SUNO desde el
+  entorno de desarrollo: la propietaria las confirma. Cada canción se marca `licence: verified`
+  al añadirla, indicando que se hizo con Premier. Las letras se basan en salmos de dominio
+  público.
 - **DEMO · Test tone** (`content/demo/music/`): tono generado con ffmpeg por el equipo, sin
   música, voz ni obra de terceros. Solo para pruebas; nunca en la tienda.
 

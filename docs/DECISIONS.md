@@ -284,3 +284,8 @@ notas: primero en el dispositivo, y con sesión iniciada también en la cuenta.
   «Read Psalm N») y enlace desde el salmo en el lector. Reproducción en segundo plano y
   controles en la pantalla de bloqueo. **Sin permiso de micrófono.** No se registra qué escucha
   nadie.
+
+**Licencias confirmadas (12/12/2026).** La propietaria confirmó que las licencias de BSB, WEB y
+KJV están revisadas (revisor: Paul, sin apellido por decisión suya) y que sus canciones se hacen
+con SUNO Premier. Las traducciones quedan `verified` y el texto de la app se generó sin
+`--allow-unverified`. Cada canción real se marcará `licence: verified` al añadirla.

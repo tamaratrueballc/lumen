@@ -129,3 +129,5 @@ religiosos (D-20).
   pgTAP 102; `pnpm check` 20/20 en verde; `expo export` Android OK.
 - `release:check` falla, como debe: borradores en revisión, muestra DEMO de música, canciones sin
   licencia verificada y licencias bíblicas sin verificar.
+- **Licencias (12/12/2026)**: BSB, WEB y KJV verificadas (Paul). `release:check` ya solo falla
+  por los borradores en revisión y por la música (muestra DEMO, sin canciones reales todavía).

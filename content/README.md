@@ -93,7 +93,7 @@ audio: the-lord-is-my-shepherd.m4a
 duration: 5:42
 status: published
 rights_holder: Echoes of the Psalms
-licence_source: Hecha con SUNO, plan … (fecha); las condiciones permiten uso comercial
+licence_source: Hecha con SUNO Premier (suscripción activa al crearla), que da uso comercial
 licence: unverified
 # cuando alguien lo compruebe:
 # licence: verified
