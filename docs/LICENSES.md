@@ -24,6 +24,23 @@ Obligaciones prácticas:
 Para pasar una licencia a `verified` una persona con nombre debe leerla:
 `pnpm bible:import verify-license --translation BSB --reviewer "Nombre Apellido" [--publish]`.
 
+### Revisión asignada a Paul (12/12/2026)
+
+La propietaria ha designado a **Paul** para revisar las licencias. Las tres siguen en `pending`
+hasta que Paul confirme que ha leído cada página. Lista para Paul:
+
+- [ ] **BSB** — https://berean.bible/terms.htm: el texto está dedicado al dominio público
+      (desde el 30/04/2023) y se puede incluir en una app de pago sin permiso ni regalías.
+- [ ] **WEB** — https://ebible.org/eng-web/copyright.htm: el texto es de dominio público y el
+      nombre «World English Bible» solo se usa para el texto sin modificar.
+- [ ] **KJV** — https://ebible.org/kjv/copr.htm: dominio público fuera del Reino Unido; en el
+      Reino Unido la protege la patente de letras de la Corona. LUMEN la oculta para `GB` y no
+      la incluye dentro de la app (D-23).
+
+Cuando confirme, se registra con
+`pnpm bible:import verify-license --translation <código> --reviewer "Paul <apellido>"` y se
+vuelve a generar el texto de la app sin `--allow-unverified`.
+
 ## Fuentes tipográficas
 
 | Fuente                       | Licencia                  | Origen                                                     |
