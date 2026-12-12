@@ -24,6 +24,7 @@ import {
 } from '@/components';
 import { signOut, useSession } from '@/features/account/auth';
 import { activeEntries, useAnnotationsStore } from '@/features/bible/annotations-store';
+import { useNotesStore } from '@/features/bible/notes-store';
 import { isBackendConfigured } from '@/lib/env';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -36,6 +37,7 @@ export default function MyFaith() {
   const savedCount = useAnnotationsStore(
     (s) => activeEntries(s.favorites).length + activeEntries(s.highlights).length,
   );
+  const noteCount = useNotesStore((s) => activeEntries(s.notes).length);
 
   return (
     <Screen>
@@ -107,7 +109,12 @@ export default function MyFaith() {
           />
         </View>
         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-          <Tile icon={BookText} title={t('myFaith.notes')} subtitle={soon} />
+          <Tile
+            icon={BookText}
+            title={t('myFaith.notes')}
+            subtitle={t('myFaith.noteCount', { count: noteCount })}
+            onPress={() => router.push('/notes')}
+          />
           <Tile icon={Music} title={t('myFaith.lists')} subtitle={soon} />
         </View>
       </View>

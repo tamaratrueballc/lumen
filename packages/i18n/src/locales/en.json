@@ -190,7 +190,8 @@
     "sourceLine": {
       "BSB": "Berean Standard Bible (BSB). Public domain.",
       "WEB": "World English Bible (WEB). Public domain. “World English Bible” is a trademark of eBible.org."
-    }
+    },
+    "verseWithNoteA11y": "Verse {{verse}}, has your note: {{text}}"
   },
   "study": {
     "title": "Study",
@@ -244,7 +245,9 @@
     "dailyMomentSubtitle": "Optional. No streaks, no pressure.",
     "dailyMomentBody": "Choose a few small things to do each day, at your own pace.",
     "savedCount_one": "{{count}} saved",
-    "savedCount_other": "{{count}} saved"
+    "savedCount_other": "{{count}} saved",
+    "noteCount_one": "{{count}} note",
+    "noteCount_other": "{{count}} notes"
   },
   "account": {
     "guestTitle": "You're using LUMEN without an account",
@@ -367,5 +370,26 @@
     "notFoundTitle": "This text is not available",
     "notFoundBody": "It may have been removed or replaced in an update.",
     "backToStudy": "Back to Study"
+  },
+  "notes": {
+    "title": "My notes",
+    "titleFor": "Note on {{reference}}",
+    "label": "Your note",
+    "placeholder": "What does this verse say to you?",
+    "count": "{{count}} of {{max}} characters",
+    "privacyDevice": "Only you can see your notes. They are kept on this device. Create an account to keep them safe if you change phone.",
+    "privacySignedIn": "Only you can see your notes. They are kept on this device and in your private account — never shared or used for anything else.",
+    "save": "Save note",
+    "delete": "Delete note",
+    "confirmDelete": "Tap again to delete",
+    "add": "Add a private note",
+    "edit": "Edit your note",
+    "privateHint": "Only you can see it",
+    "emptyTitle": "No notes yet",
+    "emptyBody": "In the Bible, tap a verse and choose “Add a private note”.",
+    "openBible": "Open the Bible",
+    "openHint": "Opens the note",
+    "rowA11y": "{{reference}}, {{date}}: {{text}}",
+    "notFoundTitle": "This note can't be opened"
   }
 }

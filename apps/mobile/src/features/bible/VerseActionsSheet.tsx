@@ -1,7 +1,16 @@
 import { Pressable, Share, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
-import { BookOpen, Bookmark, BookmarkCheck, Check, Share2, X } from 'lucide-react-native';
+import {
+  BookOpen,
+  Bookmark,
+  BookmarkCheck,
+  Check,
+  NotebookPen,
+  PenLine,
+  Share2,
+  X,
+} from 'lucide-react-native';
 import {
   explanationsForVerse,
   formatReference,
@@ -14,6 +23,7 @@ import { ListItem, Sheet, Text } from '@/components';
 import { useTheme } from '@/theme/ThemeProvider';
 import { articleHref, EDITORIAL } from '@/features/study/content';
 import { useAnnotationsStore } from './annotations-store';
+import { useVerseNote } from './notes-store';
 
 export interface VerseActionsSheetProps {
   translation: string;
@@ -40,6 +50,7 @@ export function VerseActionsSheet({
   const highlight = useAnnotationsStore((s) =>
     s.highlights[key] && !s.highlights[key].deleted ? s.highlights[key].color : null,
   );
+  const note = useVerseNote(book, chapter, verse);
   const toggleFavorite = useAnnotationsStore((s) => s.toggleFavorite);
   const setHighlight = useAnnotationsStore((s) => s.setHighlight);
   if (verse === null) return null;
@@ -128,6 +139,18 @@ export function VerseActionsSheet({
             }
           />
         ) : null}
+        <ListItem
+          icon={note ? NotebookPen : PenLine}
+          title={note ? t('notes.edit') : t('notes.add')}
+          subtitle={note ? note.body.split('\n')[0]!.slice(0, 80) : t('notes.privateHint')}
+          onPress={() => {
+            onClose();
+            router.push({
+              pathname: '/note',
+              params: { book, chapter: String(chapter), verse: String(verse) },
+            });
+          }}
+        />
         {explanation ? (
           <ListItem
             icon={BookOpen}

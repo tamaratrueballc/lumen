@@ -16,6 +16,7 @@ import { radii, spacing, touchTarget } from '@lumen/ui-tokens';
 import { Banner, Button, EmptyState, IconButton, Sheet, Text } from '@/components';
 import { useAnnotationsStore } from '@/features/bible/annotations-store';
 import { ChapterText } from '@/features/bible/ChapterText';
+import { useNotesStore } from '@/features/bible/notes-store';
 import { ChapterStudy } from '@/features/study/ChapterStudy';
 import { ReadingSizeControl } from '@/features/bible/ReadingSizeControl';
 import { useReaderStore } from '@/features/bible/reader-store';
@@ -38,6 +39,7 @@ export default function Bible() {
   const clearFocus = useReaderStore((s) => s.clearFocus);
   const markRead = useReaderStore((s) => s.markRead);
   const highlights = useAnnotationsStore((s) => s.highlights);
+  const notes = useNotesStore((s) => s.notes);
   // The selection belongs to one chapter: changing chapter drops it without an effect.
   const [selection, setSelection] = useState<{ at: string; verse: number } | null>(null);
   // A verse reached from search or an explanation is underlined, without opening the panel.
@@ -181,6 +183,7 @@ export default function Bible() {
               book={position.book}
               chapter={chapter}
               highlights={highlights}
+              notes={notes}
               selectedVerse={selected ?? marked}
               onSelectVerse={setSelected}
               onVerseLayout={onVerseLayout}

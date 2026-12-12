@@ -42,6 +42,9 @@ export function TextField({ ref, label, hint, error, onFocus, onBlur, ...rest }:
           borderRadius: radii.control,
           paddingHorizontal: spacing.sm,
           backgroundColor: colors.surface,
+          ...(rest.multiline
+            ? { minHeight: 180, paddingVertical: spacing.sm, textAlignVertical: 'top' as const }
+            : null),
         }}
         {...rest}
       />

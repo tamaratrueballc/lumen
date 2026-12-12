@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { useNotesStore } from '@/features/bible/notes-store';
 import { useAnnotationsStore } from '@/features/bible/annotations-store';
 import { supabase } from '@/lib/supabase';
 
@@ -24,6 +25,7 @@ export function useDeleteMyAccount() {
       await supabase.auth.signOut({ scope: 'local' });
       // The account's favourites and highlights are gone on the server: remove the copy here too.
       useAnnotationsStore.getState().clearAll();
+      useNotesStore.getState().clearAll();
     },
   });
 }

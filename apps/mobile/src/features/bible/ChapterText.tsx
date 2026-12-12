@@ -8,6 +8,7 @@ import { useSettingsStore } from '@/lib/settings-store';
 import { useTheme } from '@/theme/ThemeProvider';
 
 const SPACE = ' ';
+const NOTE_MARK = ' ✎';
 
 /** A run of verses shown together: a prose paragraph, or one line of poetry. */
 interface Block {
@@ -43,6 +44,8 @@ export interface ChapterTextProps {
   book: string;
   chapter: BundledChapter;
   highlights: Record<string, { color: HighlightColor; deleted?: true }>;
+  /** Verses with a private note (keys from `verseKey`), shown with a small mark. */
+  notes?: Record<string, { deleted?: true }>;
   selectedVerse: number | null;
   onSelectVerse: (verse: number) => void;
   /** Reports where each verse's block starts, to scroll to a verse. */
@@ -56,6 +59,7 @@ export const ChapterText = memo(function ChapterText({
   book,
   chapter,
   highlights,
+  notes,
   selectedVerse,
   onSelectVerse,
   onVerseLayout,
@@ -103,7 +107,9 @@ export const ChapterText = memo(function ChapterText({
               ]}
             >
               {block.verses.map((v, i) => {
-                const mark = highlights[verseKey(book, chapter.n, v.n)];
+                const key = verseKey(book, chapter.n, v.n);
+                const mark = highlights[key];
+                const hasNote = !!notes?.[key] && !notes[key].deleted;
                 const selected = selectedVerse === v.n;
                 const number = v.e ? `${v.n}–${v.e}` : `${v.n}`;
                 return (
@@ -111,7 +117,11 @@ export const ChapterText = memo(function ChapterText({
                     {i > 0 ? SPACE : null}
                     <Text
                       accessibilityRole="link"
-                      accessibilityLabel={t('bible.verseA11y', { verse: number, text: v.t })}
+                      accessibilityLabel={
+                        hasNote
+                          ? t('bible.verseWithNoteA11y', { verse: number, text: v.t })
+                          : t('bible.verseA11y', { verse: number, text: v.t })
+                      }
                       accessibilityHint={t('bible.verseHint')}
                       onPress={() => onSelectVerse(v.n)}
                       style={[
@@ -132,6 +142,11 @@ export const ChapterText = memo(function ChapterText({
                         {t('bible.verseNumber', { verse: number })}
                       </Text>
                       <VerseWords verse={v} />
+                      {hasNote ? (
+                        <Text style={{ color: colors.primary }} importantForAccessibility="no">
+                          {NOTE_MARK}
+                        </Text>
+                      ) : null}
                     </Text>
                   </Fragment>
                 );
