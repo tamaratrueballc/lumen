@@ -110,16 +110,17 @@ describe('building', () => {
   const dir = tree({
     'explanations/real.md': doc(base, 'Text.'),
     'explanations/draft.md': doc({ ...base, status: 'draft' }, 'Text.'),
+    'explanations/waiting.md': doc({ ...base, status: 'in_review', drafted_with: 'ai' }, 'Text.'),
     'demo/explanations/sample.md': doc({ ...base, demo: 'true', title: 'DEMO — x' }, 'Text.'),
   });
 
-  it('includes published items only, and DEMO samples only outside production', () => {
+  it('production has published items only; development adds DEMO and drafts in review', () => {
     const dev = buildBundle(collect(dir, BIBLE), { production: false });
-    expect(dev.ok && dev.bundle.items.map((i) => i.id)).toEqual(['real', 'sample']);
-    expect(dev.ok && dev.bundle.includesDemo).toBe(true);
+    expect(dev.ok && dev.bundle.items.map((i) => i.id)).toEqual(['real', 'sample', 'waiting']);
+    expect(dev.ok && dev.bundle.includesDemo && dev.bundle.includesPending).toBe(true);
     const prod = buildBundle(collect(dir, BIBLE), { production: true });
     expect(prod.ok && prod.bundle.items.map((i) => i.id)).toEqual(['real']);
-    expect(prod.ok && prod.bundle.includesDemo).toBe(false);
+    expect(prod.ok && (prod.bundle.includesDemo || prod.bundle.includesPending)).toBe(false);
   });
 
   it('builds nothing while any file has a problem', () => {

@@ -50,6 +50,13 @@ export default function ArticleScreen() {
       {item.demo ? (
         <Banner tone="warning" title={t('article.demoTitle')} body={t('article.demoBody')} />
       ) : null}
+      {item.pending ? (
+        <Banner
+          tone="warning"
+          title={t('article.pendingTitle')}
+          body={t('article.pendingBody', { reviewer: item.reviewer })}
+        />
+      ) : null}
 
       <View style={{ gap: spacing.xs }}>
         <Text variant="eyebrow" tone="secondary">
@@ -59,10 +66,12 @@ export default function ArticleScreen() {
           {item.title}
         </Text>
         <Text variant="caption" tone="secondary">
-          {t('article.byline', { author: item.author })}
+          {item.aiDrafted ? t('article.aiDraft') : t('article.byline', { author: item.author })}
         </Text>
         <Text variant="caption" tone="secondary">
-          {t('article.reviewedBy', { reviewer: item.reviewer, date: reviewedOn })}
+          {item.pending
+            ? t('article.toBeReviewedBy', { reviewer: item.reviewer })
+            : t('article.reviewedBy', { reviewer: item.reviewer, date: reviewedOn })}
         </Text>
       </View>
 
@@ -93,7 +102,7 @@ export default function ArticleScreen() {
       ) : null}
 
       <Text variant="caption" tone="secondary">
-        {t('article.humanNote')}
+        {item.aiDrafted ? t('article.aiNote') : t('article.humanNote')}
       </Text>
     </Screen>
   );

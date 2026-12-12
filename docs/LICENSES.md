@@ -41,6 +41,12 @@ Cuando confirme, se registra con
 `pnpm bible:import verify-license --translation <código> --reviewer "Paul <apellido>"` y se
 vuelve a generar el texto de la app sin `--allow-unverified`.
 
+## Contenido de estudio
+
+Los textos de `content/` los redacta Claude como borrador durante el desarrollo (D-25) y los
+revisa Paul; pertenecen a LUMEN. Las citas bíblicas que incluyen son de la BSB o la WEB (dominio
+público) y se comprueban palabra por palabra.
+
 ## Fuentes tipográficas
 
 | Fuente                       | Licencia                  | Origen                                                     |

@@ -9,8 +9,10 @@ Lee también `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` y
 
 1. **Sin IA en la app.** Nada de chat con IA, respuestas generadas, llamadas a proveedores de
    IA (OpenAI, Anthropic, Google…), embeddings ni búsqueda semántica. **No instales SDKs de IA.**
-2. **Coste de IA: 0 $. Ninguna API de pago.** Explicaciones y devocionales los escriben personas
-   y se cargan como contenido.
+2. **Coste de IA: 0 $. Ninguna API de pago.** Explicaciones y devocionales se cargan como
+   contenido. Desde el 12/12/2026 (D-25, aprobado por la propietaria) Claude puede redactar
+   **borradores** durante el desarrollo (`drafted_with: ai`), pero **solo se publican cuando
+   Paul los revisa y aprueba**, y la app dice con claridad que se redactaron con ayuda de IA.
 3. **Inglés primero** (idioma base de interfaz y contenido); español después. i18n desde el
    principio: **ningún texto de interfaz va escrito directamente en los componentes**
    (ESLint `react/jsx-no-literals` lo impide; las claves viven en `packages/i18n/src/locales`).

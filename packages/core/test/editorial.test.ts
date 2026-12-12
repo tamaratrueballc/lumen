@@ -118,6 +118,17 @@ describe('a content file', () => {
     expect(parseEditorialFile('x', file(self)).ok).toBe(false);
   });
 
+  it('marks AI-assisted drafts and needs their reviewer named from the start', () => {
+    const ai = PUBLISHED.replace(
+      'status: published',
+      'status: in_review\ndrafted_with: ai',
+    ).replace(/reviewed_at: .*\n/, '');
+    const r = parseEditorialFile('x', file(ai));
+    expect(r.ok && r.item.aiDrafted && r.item.pending).toBe(true);
+    const unnamed = ai.replace(/reviewer: .*\n/, '');
+    expect(parseEditorialFile('x', file(unnamed)).ok).toBe(false);
+  });
+
   it('allows a draft without a reviewer', () => {
     const draft = PUBLISHED.replace('status: published', 'status: draft')
       .replace(/reviewer: .*\n/, '')

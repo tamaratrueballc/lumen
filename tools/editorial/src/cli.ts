@@ -43,9 +43,13 @@ if (command === 'check') {
   }
   mkdirSync(dirname(OUTPUT), { recursive: true });
   writeFileSync(OUTPUT, `${JSON.stringify(built.bundle)}\n`);
-  const { items, includesDemo } = built.bundle;
+  const { items, includesDemo, includesPending } = built.bundle;
+  const notes = [
+    includesDemo ? 'DEMO samples' : '',
+    includesPending ? `${items.filter((i) => i.pending).length} drafts waiting for review` : '',
+  ].filter(Boolean);
   console.log(
-    `${items.length} published items → ${OUTPUT}${includesDemo ? '  (includes DEMO samples: not for release)' : ''}`,
+    `${items.length} items → ${OUTPUT}${notes.length ? `  (includes ${notes.join(' and ')}: not for release)` : ''}`,
   );
 } else {
   console.error('Usage: editorial check | build [--production]');

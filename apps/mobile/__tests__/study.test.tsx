@@ -27,14 +27,16 @@ beforeEach(() => {
 });
 
 describe('content shipped in the app', () => {
-  it('contains only published, reviewed items, all clearly marked when DEMO', () => {
+  it('marks every DEMO sample and every draft still waiting for review', () => {
     expect(EDITORIAL.formatVersion).toBe(1);
     for (const item of EDITORIAL.items) {
       expect(item.reviewer).not.toBe('');
       expect(item.reviewer).not.toBe(item.author);
       if (item.demo) expect(item.title.startsWith('DEMO')).toBe(true);
+      if (!item.pending) expect(item.reviewedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
     expect(EDITORIAL.includesDemo).toBe(EDITORIAL.items.some((i) => i.demo));
+    expect(EDITORIAL.includesPending).toBe(EDITORIAL.items.some((i) => i.pending));
   });
 });
 
@@ -44,44 +46,41 @@ describe('Study tab', () => {
     expect(screen.getByRole('header', { name: 'Explanations' })).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Book introductions' })).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Devotionals' })).toBeOnTheScreen();
-    await fireEvent.press(
-      screen.getByRole('button', { name: 'DEMO — Sample explanation of Psalm 23' }),
-    );
-    expect(mockPush).toHaveBeenCalledWith('/article/demo-psalm-23');
+    await fireEvent.press(screen.getByRole('button', { name: 'The Lord is my shepherd' }));
+    expect(mockPush).toHaveBeenCalledWith('/article/psalm-23');
   });
 
   it('shows only themes that have something written', async () => {
     await renderWithProviders(<StudyScreen />);
     expect(screen.getByRole('button', { name: 'Finding peace' })).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Grace and forgiveness' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Grace and forgiveness' })).toBeOnTheScreen();
   });
 
   it('a theme lists its items, and an empty theme says so', async () => {
     mockParams = { key: 'rest' };
     await renderWithProviders(<ThemeScreen />);
-    expect(
-      screen.getByRole('button', { name: 'DEMO — Sample explanation of Psalm 23' }),
-    ).toBeOnTheScreen();
-    mockParams = { key: 'forgiveness' };
+    expect(screen.getByRole('button', { name: 'The Lord is my shepherd' })).toBeOnTheScreen();
+    mockParams = { key: 'joy' };
     await renderWithProviders(<ThemeScreen />);
     expect(screen.getByText('Nothing on this theme yet')).toBeOnTheScreen();
   });
 });
 
 describe('article screen', () => {
-  it('shows the text, who wrote and reviewed it, its sources and the DEMO warning', async () => {
-    mockParams = { id: 'demo-john-3-16-21' };
+  it('shows the text, how it was drafted, who reviews it, its sources and its draft status', async () => {
+    mockParams = { id: 'john-3-16-21' };
     await renderWithProviders(<ArticleScreen />);
-    expect(screen.getByText('DEMO — Sample explanation of John 3:16–21')).toBeOnTheScreen();
-    expect(screen.getByText('Written by DEMO Author')).toBeOnTheScreen();
-    expect(screen.getByText(/^Reviewed by DEMO Reviewer on /)).toBeOnTheScreen();
-    expect(screen.getByText('Sample text (DEMO)')).toBeOnTheScreen();
+    expect(screen.getByText('God so loved the world')).toBeOnTheScreen();
+    expect(screen.getByText('Drafted with AI assistance')).toBeOnTheScreen();
+    expect(screen.getByText('To be reviewed by Paul')).toBeOnTheScreen();
+    expect(screen.getByText('Draft waiting for review')).toBeOnTheScreen();
+    expect(screen.getByText(/The app itself never uses AI\./)).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Sources' })).toBeOnTheScreen();
     expect(screen.getByText('John 3:16, BSB')).toBeOnTheScreen();
   });
 
   it('opens the passage in the reader at its first verse', async () => {
-    mockParams = { id: 'demo-john-3-16-21' };
+    mockParams = { id: 'john-3-16-21' };
     await renderWithProviders(<ArticleScreen />);
     await fireEvent.press(screen.getByRole('button', { name: 'Read John 3:16–21' }));
     const reader = useReaderStore.getState();
@@ -113,7 +112,7 @@ describe('explanations from the reader', () => {
     );
     await fireEvent.press(screen.getByRole('button', { name: 'Read the explanation' }));
     expect(onClose).toHaveBeenCalled();
-    expect(mockPush).toHaveBeenCalledWith('/article/demo-psalm-23');
+    expect(mockPush).toHaveBeenCalledWith('/article/psalm-23');
   });
 
   it('shows no link for a verse without an explanation', async () => {
@@ -135,6 +134,6 @@ describe('sample data sanity', () => {
   it('every devotional date is a real calendar day', () => {
     for (const item of EDITORIAL.items)
       if (item.date) expect(localDateKey(new Date(`${item.date}T12:00:00`))).toBe(item.date);
-    expect(getEditorialItem('demo-john')?.kind).toBe('introduction');
+    expect(getEditorialItem('john')?.kind).toBe('introduction');
   });
 });

@@ -43,6 +43,7 @@ const metaSchema = z
     sources: z.array(z.string().min(3)).default([]),
     date: isoDate.optional(),
     demo: z.literal('true').optional(),
+    drafted_with: z.enum(['person', 'ai']).default('person'),
   })
   .strict();
 
@@ -245,6 +246,8 @@ export function parseEditorialFile(id: string, source: string): ParsedFile {
   if (meta.date && meta.kind !== 'devotional') errors.push('date: is only for devotionals');
   if (meta.kind !== 'devotional' && meta.sources.length === 0)
     errors.push('sources: list at least one work consulted');
+  if (meta.drafted_with === 'ai' && !meta.reviewer)
+    errors.push('reviewer: an AI-assisted draft must name the person who will review it');
   if (meta.status === 'published') {
     if (!meta.reviewer) errors.push('reviewer: is required to publish');
     if (!meta.reviewed_at) errors.push('reviewed_at: is required to publish');
@@ -272,6 +275,8 @@ export function parseEditorialFile(id: string, source: string): ParsedFile {
       themes: meta.themes,
       ...(meta.date ? { date: meta.date } : {}),
       ...(meta.demo ? { demo: true as const } : {}),
+      ...(meta.drafted_with === 'ai' ? { aiDrafted: true as const } : {}),
+      ...(meta.status === 'in_review' ? { pending: true as const } : {}),
       blocks: body.blocks,
     },
   };

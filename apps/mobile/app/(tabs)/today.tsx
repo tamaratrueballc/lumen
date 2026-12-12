@@ -22,8 +22,9 @@ function greetingKey(hour: number) {
 /** Today's devotional, or a quiet note when none has been published yet. */
 function DevotionalCard({ devotional }: { devotional: EditorialItem | undefined }) {
   const { t } = useTranslation();
-  const eyebrow = devotional?.demo
-    ? t('common.pair', { first: t('today.devotionalEyebrow'), second: t('study.demo') })
+  const tag = devotional?.demo ? t('study.demo') : devotional?.pending ? t('study.draft') : null;
+  const eyebrow = tag
+    ? t('common.pair', { first: t('today.devotionalEyebrow'), second: tag })
     : t('today.devotionalEyebrow');
   const card = (
     <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>

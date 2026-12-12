@@ -106,3 +106,13 @@ religiosos (D-20).
 | `pnpm release:check`  | falla, como debe: hay DEMO y licencias sin verificar                                  |
 | `expo export` Android | OK (23 MB)                                                                            |
 | Vista previa web      | Hoy, Study, tema, explicación y lector revisados sin errores                          |
+
+## Notas privadas y primeros borradores (12/12/2026)
+
+- **Notas privadas** en cualquier versículo (panel del versículo → «Add a private note»), marca
+  ✎ en el lector, lista «My notes» en Mi fe. Se guardan en el dispositivo y, con sesión
+  iniciada, en `private.bible_notes` (solo filas propias, RLS ya probado). Se incluyen en la
+  exportación de la cuenta y se borran al eliminarla.
+- **Contenido (D-25)**: 11 borradores redactados con IA, en revisión por Paul. Ninguno publicado.
+- Pruebas: 442 (core 96, ui-tokens 34, i18n 10, import-bible 30, editorial 7, mobile 265);
+  `pnpm check` 20/20 en verde.

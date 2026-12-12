@@ -1,8 +1,17 @@
 # Contenido de estudio — guía para autores y revisores
 
 Aquí viven las **explicaciones**, **introducciones a libros** y **devocionales** de LUMEN.
-Los escriben personas y los revisa una segunda persona antes de publicarse. **No se usa IA**
-para escribir, resumir ni traducir este contenido (ver `/CLAUDE.md`).
+Pueden escribirlos personas o redactarse como **borrador con ayuda de IA** (Claude, durante el
+desarrollo; `drafted_with: ai`). En los dos casos **una persona los revisa y aprueba** antes de
+publicarse: hoy, **Paul** (D-25). La app nunca usa IA.
+
+## Cómo revisa Paul
+
+1. Los borradores están en `status: in_review`. Se ven en la vista previa marcados «DRAFT» y con
+   el aviso «Draft waiting for review»; **nunca** entran en la versión de las tiendas.
+2. Paul lee cada texto en la vista previa (o aquí, en GitHub) y dice qué cambiar.
+3. Cuando lo aprueba: `status: published` y `reviewed_at: <fecha>`. Desde ese momento la app
+   muestra «Reviewed by Paul on …».
 
 Cada texto es un archivo Markdown. El nombre del archivo es su identificador: minúsculas,
 números y guiones (`john-3-16-21.md`). **No lo cambies una vez publicado.**
@@ -25,6 +34,7 @@ summary: One or two sentences shown in lists.
 passage: John 3:16-21 # introducciones: «book: John» en su lugar
 author: Nombre Apellido
 reviewer: Otra Persona # obligatorio para publicar; distinto del autor
+drafted_with: person # person | ai (borrador redactado con ayuda de IA)
 reviewed_at: 2026-12-12 # obligatorio para publicar
 status: draft # draft | in_review | published
 themes: [trust, peace] # peace, trust, forgiveness, rest
@@ -51,8 +61,9 @@ Reglas que comprueba la herramienta:
 - **Citas bíblicas**: si la línea de cita termina en `, BSB` o `, WEB`, el texto citado se
   compara **palabra por palabra** con la traducción incluida en la app. Se puede citar parte de
   un versículo, pero no cambiar una palabra. La KJV no se puede citar así (no está en la app).
-- Solo lo que está en `published` entra en la app; para publicar hacen falta revisor (otra
-  persona) y fecha de revisión.
+- En la versión de las tiendas solo entra lo `published`, con revisor (otra persona) y fecha de
+  revisión. La vista previa de desarrollo también muestra lo que está `in_review`, marcado.
+- Un borrador con `drafted_with: ai` debe nombrar desde el principio a quien lo revisará.
 - Un devocional con `date` se muestra ese día; los que no tienen fecha se turnan, uno por día.
 
 ## Comandos

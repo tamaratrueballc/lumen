@@ -229,3 +229,20 @@ validadas con `parseReference`, estado de revisión) y la opción A de la Fase 2
 - Las tablas de contenido en la base de datos y `tools/ingest-knowledge` quedan para cuando
   haya servidor; el formato de archivo es la fuente de verdad.
 - `formatReference` escribe «Psalm 23» para un solo salmo y «Psalms 1–3» para varios.
+
+## D-25 · Borradores redactados con IA y revisados por Paul (12/12/2026)
+
+La propietaria eligió que Claude redacte el contenido de estudio y que **Paul** lo revise. Cambia
+la regla 2 de `CLAUDE.md` con su aprobación expresa. No cambia la regla 1: **la app no usa IA**;
+los textos se redactan durante el desarrollo, sin coste ni API, y se cargan como contenido.
+
+- Cada texto dice cómo se redactó (`drafted_with: ai`) y la app lo muestra: «Drafted with AI
+  assistance», «To be reviewed by Paul» / «Reviewed by Paul on …», y una nota al pie. Se
+  cambiaron las frases que prometían «escrito por personas, nunca por una máquina».
+- Los borradores quedan en `in_review`: se ven en la vista previa (marcados «DRAFT») para que
+  Paul los lea, pero `content:build --production` los excluye y `release:check` falla si están.
+- Las fuentes de un borrador de IA son los pasajes bíblicos en los que se apoya; no se citan
+  comentarios que no se hayan consultado de verdad.
+- Primera tanda: introducción a Juan, explicaciones de Juan 3:16–21, Salmo 23 y Mateo 6:25–34, y
+  7 devocionales (una semana). Las muestras DEMO se retiraron. Antes de escribir más, Paul
+  valida el tono y el enfoque.

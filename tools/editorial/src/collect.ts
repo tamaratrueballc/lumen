@@ -85,8 +85,9 @@ export function collect(contentDir: string, bibleDir: string): FileResult[] {
 }
 
 /**
- * What goes into the app: published items only. A production build never includes
- * DEMO samples; any file with errors stops the build.
+ * What goes into the app. Production: published items only, never DEMO samples.
+ * Development also includes drafts waiting for review (`in_review`), marked as such,
+ * so the reviewer can read them in the app. Any file with errors stops the build.
  */
 export function buildBundle(
   results: readonly FileResult[],
@@ -94,12 +95,19 @@ export function buildBundle(
 ): { ok: true; bundle: EditorialBundle } | { ok: false; errors: string[] } {
   const errors = results.flatMap((r) => r.errors.map((e) => `${r.path}: ${e}`));
   if (errors.length) return { ok: false, errors };
+  const shown = (r: FileResult) =>
+    production ? r.status === 'published' && !r.item?.demo : r.status !== 'draft';
   const items = results
-    .filter((r) => r.status === 'published' && r.item && !(production && r.item.demo))
+    .filter((r) => r.item && shown(r))
     .map((r) => r.item!)
     .sort((a, b) => a.id.localeCompare(b.id));
   return {
     ok: true,
-    bundle: { formatVersion: 1, includesDemo: items.some((i) => i.demo), items },
+    bundle: {
+      formatVersion: 1,
+      includesDemo: items.some((i) => i.demo),
+      includesPending: items.some((i) => i.pending),
+      items,
+    },
   };
 }

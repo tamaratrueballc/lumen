@@ -49,6 +49,10 @@ export interface EditorialItem {
   date?: string;
   /** Sample content for development. Never in a production build. */
   demo?: true;
+  /** Drafted with AI assistance during development, then reviewed by a person (D-25). */
+  aiDrafted?: true;
+  /** Still waiting for review (`in_review`): shown in development builds only. */
+  pending?: true;
   blocks: EditorialBlock[];
 }
 
@@ -56,5 +60,7 @@ export interface EditorialBundle {
   formatVersion: 1;
   /** True when DEMO samples are included: such a bundle must never be released. */
   includesDemo: boolean;
+  /** True when drafts waiting for review are included: never released either. */
+  includesPending: boolean;
   items: EditorialItem[];
 }

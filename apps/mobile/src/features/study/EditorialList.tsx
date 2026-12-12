@@ -22,7 +22,9 @@ export function useItemSubtitle() {
       item.kind === 'introduction'
         ? t('study.wholeBook', { book: getBook(item.passage.book)?.name ?? item.passage.book })
         : formatReference(item.passage);
-    return item.demo ? t('common.pair', { first: t('study.demo'), second: passage }) : passage;
+    if (item.demo) return t('common.pair', { first: t('study.demo'), second: passage });
+    if (item.pending) return t('common.pair', { first: t('study.draft'), second: passage });
+    return passage;
   };
 }
 

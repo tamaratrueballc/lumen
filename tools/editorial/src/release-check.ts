@@ -12,9 +12,14 @@ const problems: string[] = [];
 
 const content = JSON.parse(readFileSync(join(ASSETS, 'content/editorial.json'), 'utf8')) as {
   includesDemo: boolean;
+  includesPending?: boolean;
 };
 if (content.includesDemo)
   problems.push('Study content includes DEMO samples: run pnpm content:build --production');
+if (content.includesPending)
+  problems.push(
+    'Study content includes drafts waiting for review: run pnpm content:build --production',
+  );
 
 for (const code of readdirSync(join(ASSETS, 'bible'))) {
   const manifest = JSON.parse(
@@ -31,4 +36,6 @@ if (problems.length) {
   for (const p of problems) console.error(`  ✘ ${p}`);
   process.exit(1);
 }
-console.log('✔ No DEMO content and every bundled translation has a verified licence.');
+console.log(
+  '✔ No DEMO content, no unreviewed drafts, and every bundled translation has a verified licence.',
+);
