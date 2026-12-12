@@ -25,6 +25,7 @@ import {
 import { signOut, useSession } from '@/features/account/auth';
 import { activeEntries, useAnnotationsStore } from '@/features/bible/annotations-store';
 import { useNotesStore } from '@/features/bible/notes-store';
+import { journalList, useJournalStore } from '@/features/journal/journal-store';
 import { isBackendConfigured } from '@/lib/env';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -38,6 +39,7 @@ export default function MyFaith() {
     (s) => activeEntries(s.favorites).length + activeEntries(s.highlights).length,
   );
   const noteCount = useNotesStore((s) => activeEntries(s.notes).length);
+  const entryCount = useJournalStore((s) => journalList(s.entries).length);
 
   return (
     <Screen>
@@ -100,7 +102,12 @@ export default function MyFaith() {
 
       <View style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-          <Tile icon={NotebookPen} title={t('myFaith.journal')} subtitle={soon} />
+          <Tile
+            icon={NotebookPen}
+            title={t('myFaith.journal')}
+            subtitle={t('myFaith.entryCount', { count: entryCount })}
+            onPress={() => router.push('/journal')}
+          />
           <Tile
             icon={Bookmark}
             title={t('myFaith.favorites')}

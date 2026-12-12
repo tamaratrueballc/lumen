@@ -10,17 +10,20 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { buildBundle, collect } from './collect';
+import { buildMusicBundle, collectMusic, writeMusic } from './music';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const CONTENT = join(ROOT, 'content');
-export const OUTPUT = join(ROOT, 'apps/mobile/assets/content/editorial.json');
+const APP = join(ROOT, 'apps/mobile');
+export const OUTPUT = join(APP, 'assets/content/editorial.json');
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: { production: { type: 'boolean', default: false } },
 });
 const command = positionals[0];
-const results = collect(CONTENT, join(ROOT, 'apps/mobile/assets/bible'));
+const results = collect(CONTENT, join(APP, 'assets/bible'));
+const music = collectMusic(CONTENT);
 
 if (command === 'check') {
   let failed = 0;
@@ -32,7 +35,19 @@ if (command === 'check') {
     for (const e of r.errors) console.log(`    ${e}`);
     if (r.errors.length) failed++;
   }
-  console.log(`\n${results.length} files, ${failed} with problems.`);
+  for (const r of music) {
+    const label = [
+      r.status ?? 'invalid',
+      r.track?.demo ? 'DEMO' : '',
+      r.track?.unverified ? 'licence not verified' : '',
+    ]
+      .filter(Boolean)
+      .join(', ');
+    console.log(`${r.errors.length ? '✘' : '✔'} ${r.path} (${label})`);
+    for (const e of r.errors) console.log(`    ${e}`);
+    if (r.errors.length) failed++;
+  }
+  console.log(`\n${results.length + music.length} files, ${failed} with problems.`);
   process.exit(failed ? 1 : 0);
 } else if (command === 'build') {
   const built = buildBundle(results, { production: values.production });
@@ -41,7 +56,22 @@ if (command === 'check') {
     console.error('\nNothing was built. Fix the files above (pnpm content:check).');
     process.exit(1);
   }
+  const builtMusic = buildMusicBundle(music, { production: values.production });
+  if (!builtMusic.ok) {
+    for (const e of builtMusic.errors) console.error(e);
+    console.error('\nNothing was built. Fix the files above (pnpm content:check).');
+    process.exit(1);
+  }
   mkdirSync(dirname(OUTPUT), { recursive: true });
+  writeMusic(APP, builtMusic.bundle, builtMusic.audio);
+  const { tracks } = builtMusic.bundle;
+  const musicNotes = [
+    builtMusic.bundle.includesDemo ? 'DEMO samples' : '',
+    builtMusic.bundle.includesUnverified ? 'recordings whose licence is not verified' : '',
+  ].filter(Boolean);
+  console.log(
+    `${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'} → apps/mobile/assets/music${musicNotes.length ? `  (includes ${musicNotes.join(' and ')}: not for release)` : ''}`,
+  );
   writeFileSync(OUTPUT, `${JSON.stringify(built.bundle)}\n`);
   const { items, includesDemo, includesPending } = built.bundle;
   const notes = [

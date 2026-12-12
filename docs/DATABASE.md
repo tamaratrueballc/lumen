@@ -230,6 +230,16 @@ erDiagram
     timestamptz created_at
     timestamptz updated_at
   }
+  private__journal_entries {
+    uuid id PK
+    uuid user_id FK
+    text client_id
+    text title
+    text body
+    date entry_date
+    timestamptz created_at
+    timestamptz updated_at
+  }
   content__content_licenses ||--o{ content__bible_translations : "license_id"
   content__bible_translations ||--o{ content__bible_books : "translation_id"
   content__canonical_books ||--o{ content__bible_books : "book_code"
@@ -252,6 +262,7 @@ erDiagram
   content__canonical_books ||--o{ private__bible_notes : "book_code"
   auth__users ||--o{ private__reading_progress : "user_id"
   content__canonical_books ||--o{ private__reading_progress : "book_code"
+  auth__users ||--o{ private__journal_entries : "user_id"
 ```
 
 <!-- erd:end -->

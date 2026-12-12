@@ -8,7 +8,6 @@ export * from './EmptyState';
 export * from './ErrorState';
 export * from './IconButton';
 export * from './ListItem';
-export * from './MiniPlayer';
 export * from './Screen';
 export * from './SegmentedTabs';
 export * from './Sheet';

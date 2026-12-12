@@ -225,13 +225,20 @@
   },
   "listen": {
     "title": "Listen",
-    "comingSoonTitle": "Listening is coming soon",
-    "comingSoonBody": "Worship music based on the Psalms will be available here."
+    "intro": "Worship songs that sing the Psalms. They are inside the app, so they play without a connection.",
+    "emptyTitle": "Songs are on their way",
+    "emptyBody": "Worship music based on the Psalms will appear here soon.",
+    "demoBadge": "DEMO",
+    "unverifiedBadge": "Licence not checked",
+    "rowA11y": "{{title}}, {{artist}}. {{passage}}, {{duration}}",
+    "openHint": "Plays the song and opens the player",
+    "nowPlaying": "Now playing",
+    "songsForPsalm": "Songs from this psalm",
+    "notForReleaseTitle": "Test songs",
+    "notForReleaseBody": "DEMO samples and songs whose licence nobody has checked yet are never in the store version."
   },
   "myFaith": {
     "title": "My faith",
-    "journalTitle": "Journal",
-    "journalBody": "A private journal for your prayers and reflections is coming soon.",
     "settings": "Settings",
     "account": "Account",
     "privacy": "Privacy and your data",
@@ -248,7 +255,9 @@
     "savedCount_one": "{{count}} saved",
     "savedCount_other": "{{count}} saved",
     "noteCount_one": "{{count}} note",
-    "noteCount_other": "{{count}} notes"
+    "noteCount_other": "{{count}} notes",
+    "entryCount_one": "{{count}} entry",
+    "entryCount_other": "{{count}} entries"
   },
   "account": {
     "guestTitle": "You're using LUMEN without an account",
@@ -301,8 +310,12 @@
   "miniPlayer": {
     "label": "Audio player",
     "nothingPlaying": "Nothing playing",
-    "comingSoon": "Audio arrives in a later update",
-    "play": "Play"
+    "chooseSong": "Choose a song in Listen",
+    "play": "Play",
+    "pause": "Pause",
+    "openPlayer": "Opens the player",
+    "openListen": "Opens Listen",
+    "nowPlayingA11y": "Now playing: {{title}}, {{artist}}"
   },
   "sources": {
     "publicDomain": "Public domain",
@@ -398,5 +411,46 @@
     "openHint": "Opens the note",
     "rowA11y": "{{reference}}, {{date}}: {{text}}",
     "notFoundTitle": "This note can't be opened"
+  },
+  "journal": {
+    "title": "My journal",
+    "intro": "A private place for your prayers, thanks and thoughts.",
+    "newEntry": "New entry",
+    "editTitle": "Journal entry",
+    "titleLabel": "Title (optional)",
+    "titlePlaceholder": "A few words",
+    "bodyLabel": "What is on your heart?",
+    "bodyPlaceholder": "Write a prayer, a thanks, or what God is teaching you.",
+    "count": "{{count}} of {{max}} characters",
+    "privacyDevice": "Only you can read your journal. It is kept on this device. Create an account to keep it safe if you change phone.",
+    "privacySignedIn": "Only you can read your journal. It is kept on this device and in your private account — never shared, read by anyone, or used for anything else.",
+    "save": "Save entry",
+    "delete": "Delete entry",
+    "confirmDelete": "Tap again to delete",
+    "emptyTitle": "Your journal is empty",
+    "emptyBody": "Start with one line: something you are grateful for today.",
+    "untitled": "Untitled",
+    "openHint": "Opens the entry",
+    "rowA11y": "{{date}}, {{title}}: {{text}}",
+    "notFoundTitle": "This entry can't be found"
+  },
+  "player": {
+    "title": "Now playing",
+    "play": "Play",
+    "pause": "Pause",
+    "back": "Back {{seconds}} seconds",
+    "forward": "Forward {{seconds}} seconds",
+    "progressA11y": "Song position",
+    "progressValue": "{{position}} of {{duration}}",
+    "loading": "Loading the song…",
+    "readPsalm": "Read {{reference}}",
+    "lyrics": "Lyrics",
+    "noLyrics": "The words for this song will be added soon.",
+    "demoTitle": "DEMO sample",
+    "demoBody": "A plain test tone to try the player. It is never in the store version.",
+    "unverifiedTitle": "Licence not checked yet",
+    "unverifiedBody": "This song stays out of the store version until someone confirms the app may play it.",
+    "notFoundTitle": "This song is not available",
+    "backToListen": "Back to Listen"
   }
 }

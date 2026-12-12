@@ -1,27 +1,111 @@
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { radii, spacing } from '@lumen/ui-tokens';
-import { Artwork, Screen, Text } from '@/components';
+import { Music } from 'lucide-react-native';
+import { formatDuration, formatReference, type MusicTrack } from '@lumen/core';
+import { radii, spacing, touchTarget } from '@lumen/ui-tokens';
+import { Artwork, Banner, EmptyState, Screen, Text } from '@/components';
+import { MUSIC } from '@/features/listen/music';
+import { playTrack, usePlayerStore } from '@/features/listen/player';
+import { useTheme } from '@/theme/ThemeProvider';
 
+/** Psalm songs bundled with the app. */
 export default function Listen() {
   const { t } = useTranslation();
+  const { tracks, includesDemo, includesUnverified } = MUSIC;
+
   return (
     <Screen title={t('listen.title')}>
-      <Artwork variant="night" hills={false} radius={radii.card + 4} style={{ minHeight: 220 }}>
-        <View
-          style={{ flex: 1, justifyContent: 'flex-end', padding: spacing.lg, gap: spacing.xxs }}
-        >
-          <Text variant="eyebrow" style={{ color: 'rgba(255, 255, 255, 0.88)' }}>
-            {t('common.comingSoon')}
-          </Text>
-          <Text variant="title" style={{ color: '#FFFFFF' }}>
-            {t('listen.comingSoonTitle')}
-          </Text>
-          <Text variant="body" style={{ color: 'rgba(255, 255, 255, 0.88)' }}>
-            {t('listen.comingSoonBody')}
+      <Artwork variant="night" hills={false} radius={radii.card + 4} style={{ minHeight: 160 }}>
+        <View style={{ flex: 1, justifyContent: 'flex-end', padding: spacing.lg }}>
+          <Text variant="body" style={{ color: 'rgba(255, 255, 255, 0.92)' }}>
+            {t('listen.intro')}
           </Text>
         </View>
       </Artwork>
+
+      {includesDemo || includesUnverified ? (
+        <Banner
+          tone="warning"
+          title={t('listen.notForReleaseTitle')}
+          body={t('listen.notForReleaseBody')}
+        />
+      ) : null}
+
+      {tracks.length === 0 ? (
+        <EmptyState icon={Music} title={t('listen.emptyTitle')} body={t('listen.emptyBody')} />
+      ) : (
+        <View>
+          {tracks.map((track, i) => (
+            <TrackRow key={track.id} track={track} first={i === 0} />
+          ))}
+        </View>
+      )}
     </Screen>
+  );
+}
+
+function TrackRow({ track, first }: { track: MusicTrack; first: boolean }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const current = usePlayerStore((s) => s.trackId === track.id);
+  const passage = formatReference(track.passage);
+  const duration = formatDuration(track.duration);
+  const badge = track.demo
+    ? t('listen.demoBadge')
+    : track.unverified
+      ? t('listen.unverifiedBadge')
+      : null;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={[
+        current ? t('listen.nowPlaying') : '',
+        t('listen.rowA11y', { title: track.title, artist: track.artist, passage, duration }),
+        badge ?? '',
+      ]
+        .filter(Boolean)
+        .join('. ')}
+      accessibilityHint={t('listen.openHint')}
+      onPress={() => {
+        playTrack(track);
+        router.push('/player');
+      }}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.sm,
+        minHeight: touchTarget,
+        paddingVertical: spacing.sm,
+        borderTopWidth: first ? 0 : 1,
+        borderTopColor: colors.border,
+        opacity: pressed ? 0.7 : 1,
+      })}
+    >
+      <Artwork
+        variant="dawn"
+        hills={false}
+        radius={radii.control}
+        style={{ width: 56, height: 56 }}
+      />
+      <View style={{ flex: 1, gap: 2 }}>
+        {current ? (
+          <Text variant="eyebrow" tone="brand">
+            {t('listen.nowPlaying')}
+          </Text>
+        ) : null}
+        <Text variant="bodyStrong" numberOfLines={2}>
+          {track.title}
+        </Text>
+        <Text variant="caption" tone="secondary" numberOfLines={1}>
+          {t('common.pair', { first: passage, second: duration })}
+        </Text>
+        {badge ? (
+          <Text variant="label" tone="secondary">
+            {badge}
+          </Text>
+        ) : null}
+      </View>
+    </Pressable>
   );
 }

@@ -3,7 +3,7 @@ import { BottomTabBar, Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, BookText, Headphones, Heart, House, type LucideIcon } from 'lucide-react-native';
 import { icon as iconTokens, typography } from '@lumen/ui-tokens';
-import { MiniPlayer } from '@/components';
+import { MiniPlayer } from '@/features/listen/MiniPlayer';
 import { useTheme } from '@/theme/ThemeProvider';
 
 const TABS: readonly {

@@ -19,6 +19,7 @@ import { useSession } from '@/features/account/auth';
 import { useSettingsSync } from '@/features/account/settings-sync';
 import { useAnnotationsSync } from '@/features/bible/annotations-sync';
 import { useNotesSync } from '@/features/bible/notes-sync';
+import { useJournalSync } from '@/features/journal/journal-sync';
 import { initI18n } from '@/lib/i18n';
 import { queryClient } from '@/lib/query-client';
 import { useSettingsHydrated } from '@/lib/settings-store';
@@ -34,6 +35,7 @@ function AppShell() {
   useSettingsSync(session?.user.id ?? null);
   useAnnotationsSync(session?.user.id ?? null);
   useNotesSync(session?.user.id ?? null);
+  useJournalSync(session?.user.id ?? null);
   useEnforceTranslationCountryRule(hydrated);
   return (
     <>

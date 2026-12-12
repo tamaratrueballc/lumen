@@ -21,8 +21,8 @@ especial atención a personas de 50+ años.
 | Today    | versículo y devocional del día, continuar lectura | versículo de ejemplo + devocional del día (Fase 3; contenido DEMO) |
 | Bible    | lector, búsqueda, favoritos                       | lector, búsqueda, subrayados y favoritos (Fase 2; texto en la app) |
 | Study    | explicaciones, introducciones a libros            | temas, introducciones, explicaciones y devocionales (Fase 3; DEMO) |
-| Listen   | música de adoración de los Salmos                 | «Coming soon»; MiniPlayer de maqueta                               |
-| My faith | diario, notas, cuenta, ajustes, privacidad        | cuenta, ajustes y privacidad funcionales; diario «Coming soon»     |
+| Listen   | música de adoración de los Salmos                 | lista, reproductor y mini‑reproductor (D-27; solo muestra DEMO)    |
+| My faith | diario, notas, cuenta, ajustes, privacidad        | diario, notas, favoritos, cuenta, ajustes y privacidad (D-26)      |
 
 ## Traducciones
 

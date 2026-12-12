@@ -1,0 +1,138 @@
+import { spawnSync } from 'node:child_process';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { basename, join } from 'node:path';
+import { parseMusicFile, type MusicBundle, type MusicTrack } from '@lumen/core';
+
+export interface MusicFileResult {
+  path: string;
+  track?: MusicTrack;
+  status?: 'draft' | 'published';
+  /** Absolute path of the audio file. */
+  audioPath?: string;
+  errors: string[];
+}
+
+function filesIn(dir: string, ext: string): string[] {
+  try {
+    return readdirSync(dir)
+      .filter((n) => n.endsWith(ext) && n !== 'README.md')
+      .map((n) => join(dir, n));
+  } catch {
+    return [];
+  }
+}
+
+/** Length of an audio file in seconds, if ffprobe is installed. */
+function probeSeconds(path: string): number | null {
+  const r = spawnSync(
+    'ffprobe',
+    ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+    { encoding: 'utf8' },
+  );
+  if (r.error || r.status !== 0) return null;
+  const n = Number(r.stdout.trim());
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Reads `content/music/*.md` (and DEMO samples in `content/demo/music/`), each with its
+ * audio in the `audio/` folder beside it.
+ */
+export function collectMusic(contentDir: string): MusicFileResult[] {
+  const places = [
+    { dir: join(contentDir, 'music'), demo: false },
+    { dir: join(contentDir, 'demo', 'music'), demo: true },
+  ];
+  const results: MusicFileResult[] = places.flatMap(({ dir, demo }) =>
+    filesIn(dir, '.md').map((path) => {
+      const rel = path.slice(contentDir.length + 1);
+      const r = parseMusicFile(basename(path, '.md'), readFileSync(path, 'utf8'));
+      if (!r.ok) return { path: rel, errors: r.errors };
+      const errors: string[] = [];
+      if (demo && !r.track.demo) errors.push('files in content/demo/music/ must say demo: true');
+      if (!demo && r.track.demo) errors.push('demo: true is only allowed in content/demo/music/');
+      const audioPath = join(dir, 'audio', r.track.audio);
+      if (!existsSync(audioPath))
+        errors.push(`audio file not found: ${r.track.audio} (put it in ${join(dir, 'audio')})`);
+      else {
+        const seconds = probeSeconds(audioPath);
+        if (seconds !== null && Math.abs(seconds - r.track.duration) > 2)
+          errors.push(
+            `duration says ${r.track.duration} s but the audio lasts ${Math.round(seconds)} s`,
+          );
+      }
+      return { path: rel, track: r.track, status: r.status, audioPath, errors };
+    }),
+  );
+  const seen = new Map<string, string>();
+  const audio = new Map<string, string>();
+  for (const r of results) {
+    if (!r.track) continue;
+    const other = seen.get(r.track.id);
+    if (other) r.errors.push(`id "${r.track.id}" is also used by ${other}`);
+    else seen.set(r.track.id, r.path);
+    const sameAudio = audio.get(r.track.audio);
+    if (sameAudio) r.errors.push(`audio ${r.track.audio} is also used by ${sameAudio}`);
+    else audio.set(r.track.audio, r.path);
+  }
+  return results.sort((a, b) => a.path.localeCompare(b.path));
+}
+
+/**
+ * What the app plays. Production: published tracks whose licence a person verified, never
+ * DEMO samples. Development also includes unverified recordings and DEMO samples, marked.
+ */
+export function buildMusicBundle(
+  results: readonly MusicFileResult[],
+  { production }: { production: boolean },
+): { ok: true; bundle: MusicBundle; audio: Map<string, string> } | { ok: false; errors: string[] } {
+  const errors = results.flatMap((r) => r.errors.map((e) => `${r.path}: ${e}`));
+  if (errors.length) return { ok: false, errors };
+  const shown = results.filter(
+    (r) =>
+      r.track &&
+      r.status === 'published' &&
+      (!production || (!r.track.demo && !r.track.unverified)),
+  );
+  const tracks = shown.map((r) => r.track!).sort((a, b) => a.title.localeCompare(b.title));
+  return {
+    ok: true,
+    bundle: {
+      formatVersion: 1,
+      includesDemo: tracks.some((t) => t.demo),
+      includesUnverified: tracks.some((t) => t.unverified),
+      tracks,
+    },
+    audio: new Map(shown.map((r) => [r.track!.audio, r.audioPath!])),
+  };
+}
+
+/** Writes the list, copies the audio the app needs (and only that), and the require map Metro needs. */
+export function writeMusic(appDir: string, bundle: MusicBundle, audio: Map<string, string>): void {
+  const assetDir = join(appDir, 'assets/music');
+  rmSync(assetDir, { recursive: true, force: true });
+  mkdirSync(assetDir, { recursive: true });
+  for (const [name, from] of audio) copyFileSync(from, join(assetDir, name));
+  writeFileSync(join(appDir, 'assets/content/music.json'), `${JSON.stringify(bundle)}\n`);
+  const lines = [...audio.keys()]
+    .sort()
+    .map((name) => `  '${name}': require('../../../assets/music/${name}'),`);
+  writeFileSync(
+    join(appDir, 'src/features/listen/audio-files.ts'),
+    [
+      '// Generated by pnpm content:build — do not edit. Metro needs a static require per file.',
+      'export const AUDIO_FILES: Record<string, number> = {',
+      ...lines,
+      '};',
+      '',
+    ].join('\n'),
+  );
+}

@@ -22,3 +22,27 @@ jest.mock('react-native-reanimated', () => {
     cancelAnimation: () => {},
   };
 });
+// expo-audio is native; tests drive a small fake player that records what was asked of it.
+jest.mock('expo-audio', () => {
+  const player = {
+    replace: jest.fn(),
+    play: jest.fn(),
+    pause: jest.fn(),
+    seekTo: jest.fn(() => Promise.resolve()),
+    setActiveForLockScreen: jest.fn(),
+  };
+  const status = {
+    playing: false,
+    isLoaded: true,
+    currentTime: 0,
+    duration: 36,
+    didJustFinish: false,
+  };
+  return {
+    __mockPlayer: player,
+    __mockStatus: status,
+    createAudioPlayer: () => player,
+    setAudioModeAsync: jest.fn(() => Promise.resolve()),
+    useAudioPlayerStatus: () => ({ ...status }),
+  };
+});

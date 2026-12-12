@@ -21,6 +21,17 @@ if (content.includesPending)
     'Study content includes drafts waiting for review: run pnpm content:build --production',
   );
 
+const music = JSON.parse(readFileSync(join(ASSETS, 'content/music.json'), 'utf8')) as {
+  includesDemo: boolean;
+  includesUnverified: boolean;
+};
+if (music.includesDemo)
+  problems.push('Music includes DEMO samples: run pnpm content:build --production');
+if (music.includesUnverified)
+  problems.push(
+    'Music includes recordings whose licence nobody has verified: verify them (licence: verified), then run pnpm content:build --production',
+  );
+
 for (const code of readdirSync(join(ASSETS, 'bible'))) {
   const manifest = JSON.parse(
     readFileSync(join(ASSETS, 'bible', code, 'manifest.json'), 'utf8'),
@@ -37,5 +48,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  '✔ No DEMO content, no unreviewed drafts, and every bundled translation has a verified licence.',
+  '✔ No DEMO content, no unreviewed drafts, and every recording and bundled translation has a verified licence.',
 );

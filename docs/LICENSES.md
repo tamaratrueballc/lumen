@@ -47,6 +47,18 @@ Los textos de `content/` los redacta Claude como borrador durante el desarrollo 
 revisa Paul; pertenecen a LUMEN. Las citas bíblicas que incluyen son de la BSB o la WEB (dominio
 público) y se comprueban palabra por palabra.
 
+## Música
+
+Ninguna canción entra en una versión de tienda sin que una persona haya comprobado quién tiene
+los derechos (grabación y letra) y que la app puede reproducirla: `licence: verified`, con
+`licence_verified_by` y `licence_verified_at` en su archivo de `content/music/` (D-27).
+
+- **Canciones de «Echoes of the Psalms» (SUNO)**: pendiente. Hay que confirmar con qué plan se
+  generaron; las condiciones de SUNO dependen del plan en el momento de crear cada canción. Las
+  letras se basan en salmos de dominio público.
+- **DEMO · Test tone** (`content/demo/music/`): tono generado con ffmpeg por el equipo, sin
+  música, voz ni obra de terceros. Solo para pruebas; nunca en la tienda.
+
 ## Fuentes tipográficas
 
 | Fuente                       | Licencia                  | Origen                                                     |
@@ -68,6 +80,6 @@ archivos de fuente con otra app o web, conservar el aviso OFL.
 
 Todas con licencias permisivas: Expo 58 y React Native 0.88 (MIT), React (MIT), Expo Router
 (MIT), Reanimated / Gesture Handler (MIT), TanStack Query (MIT), Zustand (MIT), i18next y
-react-i18next (MIT), supabase-js (MIT), zod (MIT), fflate (MIT), pg (MIT), Turborepo (MIT),
+react-i18next (MIT), expo-audio (MIT), supabase-js (MIT), zod (MIT), fflate (MIT), pg (MIT), Turborepo (MIT),
 Vitest / Jest (MIT), ESLint (MIT), Prettier (MIT), Supabase CLI (MIT).
 Ningún SDK de IA ni de analítica está instalado.

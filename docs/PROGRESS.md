@@ -116,3 +116,16 @@ religiosos (D-20).
 - **Contenido (D-25)**: 11 borradores redactados con IA, en revisión por Paul. Ninguno publicado.
 - Pruebas: 442 (core 96, ui-tokens 34, i18n 10, import-bible 30, editorial 7, mobile 265);
   `pnpm check` 20/20 en verde.
+
+## Diario privado y pestaña Listen (12/12/2026)
+
+- **Diario (D-26)**: Mi fe → Journal. Entradas con título opcional, por día, la más reciente
+  primero; borrar pide confirmación. En el dispositivo y, con sesión, en
+  `private.journal_entries` (RLS probado, exportación y borrado de cuenta incluidos).
+- **Listen (D-27)**: lista de canciones, reproductor completo, mini‑reproductor real y «Songs
+  from this psalm» bajo el salmo en el lector. Solo hay una muestra **DEMO** (tono de prueba):
+  las canciones reales esperan la verificación de la licencia de SUNO.
+- Pruebas: 516 (core 100, ui-tokens 34, i18n 10, import-bible 30, editorial 10, mobile 332);
+  pgTAP 102; `pnpm check` 20/20 en verde; `expo export` Android OK.
+- `release:check` falla, como debe: borradores en revisión, muestra DEMO de música, canciones sin
+  licencia verificada y licencias bíblicas sin verificar.

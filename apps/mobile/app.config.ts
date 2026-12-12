@@ -34,6 +34,11 @@ const config: ExpoConfig = {
     'expo-localization',
     'expo-secure-store',
     'expo-web-browser',
+    // Playback only: no microphone permission is asked for, on either platform.
+    [
+      'expo-audio',
+      { microphonePermission: false, recordAudioAndroid: false, enableBackgroundPlayback: true },
+    ],
     [
       'expo-splash-screen',
       {

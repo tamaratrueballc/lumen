@@ -43,7 +43,12 @@ function markdownFiles(dir: string): string[] {
  * and a devotional date is used once.
  */
 export function collect(contentDir: string, bibleDir: string): FileResult[] {
-  const results: FileResult[] = markdownFiles(contentDir).map((path) => {
+  const isMusic = (rel: string[]) =>
+    rel[0] === 'music' || (rel[0] === 'demo' && rel[1] === 'music');
+  const files = markdownFiles(contentDir).filter(
+    (path) => !isMusic(relative(contentDir, path).split(sep)),
+  );
+  const results: FileResult[] = files.map((path) => {
     const rel = relative(contentDir, path).split(sep);
     const inDemo = rel[0] === 'demo';
     const folder = inDemo ? rel[1] : rel[0];

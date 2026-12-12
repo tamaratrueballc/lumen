@@ -252,3 +252,35 @@ la firma de Paul. Dice solo lo que ha ocurrido: «Waiting for Paul’s review»,
 approved by Paul · fecha» o «Edited and approved by Paul · fecha» (campo `review`). En los
 borradores de IA se mantiene una línea breve que lo indica; no se presenta a Paul como autor de
 un texto que no escribió.
+
+## D-26 · Diario privado (12/12/2026)
+
+Escritura libre, sin versículo (las notas por versículo siguen aparte). Mismo patrón que las
+notas: primero en el dispositivo, y con sesión iniciada también en la cuenta.
+
+- Tabla `private.journal_entries` (migración aditiva `20261212100000`): título opcional (≤ 120),
+  texto (≤ 20 000), día de la entrada, y un `client_id` que crea el dispositivo, único por usuario,
+  para que un reintento de subida no duplique una entrada. RLS de filas propias, probado en
+  `supabase/tests/007_journal.test.sql`; `anon` no tiene acceso.
+- Entra en la exportación de la cuenta (`journal`) y se borra al eliminarla (en cascada en el
+  servidor, y también en el dispositivo).
+- Nunca se usa para analítica, búsqueda ni nada más; la pantalla lo dice.
+
+## D-27 · Listen: música incluida en la app y licencia verificada por una persona (12/12/2026)
+
+- Cada canción es un archivo en `content/music/` (título, artista, salmo, duración, titular de
+  los derechos, de dónde sale el permiso, letra) con su audio en `content/music/audio/`. Lo
+  comprueba y construye `pnpm content:check` / `content:build`, como el contenido de estudio.
+- El audio va **dentro de la app** (funciona sin conexión, sin servidor ni CDN de pago). Si el
+  catálogo crece, se pasará a descarga desde almacenamiento gratuito; se decidirá entonces.
+- **Ninguna canción llega a la tienda sin `licence: verified`**, con quién lo verificó y cuándo.
+  `content:build --production` excluye las no verificadas y las DEMO; `release:check` falla si
+  quedan. Las canciones de la propietaria (canal «Echoes of the Psalms», hechas con SUNO)
+  esperan a que se confirme qué plan se usó y que permite uso comercial en una app.
+- Mientras tanto hay **una muestra DEMO**: un tono de prueba generado con ffmpeg (sin música ni
+  voz), para probar el reproductor.
+- Reproductor con `expo-audio` (SDK 58): un único reproductor para toda la app, mini‑reproductor
+  sobre las pestañas, pantalla completa (±15 s, barra ajustable con lector de pantalla, letra,
+  «Read Psalm N») y enlace desde el salmo en el lector. Reproducción en segundo plano y
+  controles en la pantalla de bloqueo. **Sin permiso de micrófono.** No se registra qué escucha
+  nadie.

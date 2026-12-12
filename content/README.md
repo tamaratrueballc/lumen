@@ -78,3 +78,39 @@ pnpm content:build                # construye lo publicado en la app (con las mu
 pnpm content:build --production   # lo mismo sin DEMO: para las versiones de las tiendas
 pnpm release:check                # falla si la app lleva DEMO o licencias sin verificar
 ```
+
+## Música (`content/music/`)
+
+Cada canción es un archivo `.md` en `content/music/` y su audio (`.m4a`, `.mp3` o `.aac`) en
+`content/music/audio/`. El nombre del archivo es su id (`el-senor-es-mi-pastor.md`).
+
+```markdown
+---
+title: The Lord Is My Shepherd
+artist: Echoes of the Psalms
+passage: Psalm 23
+audio: the-lord-is-my-shepherd.m4a
+duration: 5:42
+status: published
+rights_holder: Echoes of the Psalms
+licence_source: Hecha con SUNO, plan … (fecha); las condiciones permiten uso comercial
+licence: unverified
+# cuando alguien lo compruebe:
+# licence: verified
+# licence_verified_by: Paul …
+# licence_verified_at: 2026-12-20
+---
+
+[Verse 1]
+The Lord is my shepherd,
+I shall not want.
+
+[Chorus]
+…
+```
+
+- La letra son líneas normales; una línea en blanco separa partes y `[Chorus]` arriba de una
+  parte le pone nombre. Puede quedar vacía.
+- `duration` se comprueba con el audio (si `ffprobe` está instalado).
+- Sin `licence: verified` la canción se ve en la vista previa («Licence not checked»), pero
+  **nunca entra en la tienda** (`pnpm release:check`).
