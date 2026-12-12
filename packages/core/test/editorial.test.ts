@@ -105,6 +105,10 @@ describe('a content file', () => {
       endVerse: 21,
     });
     expect(r.item.reviewer).toBe('Rui Reviewer');
+    expect(r.item.review).toBe('approved');
+    const edited = parseEditorialFile('x', file(PUBLISHED + '\nreview: edited'));
+    expect(edited.ok && edited.item.review).toBe('edited');
+    expect(parseEditorialFile('x', file(PUBLISHED + '\nreview: maybe')).ok).toBe(false);
     expect(r.status).toBe('published');
   });
 
@@ -184,6 +188,7 @@ const item = (over: Partial<EditorialItem>): EditorialItem => ({
   author: 'A',
   reviewer: 'R',
   reviewedAt: '2026-12-01',
+  review: 'approved',
   sources: [],
   themes: [],
   blocks: [],

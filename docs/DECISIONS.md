@@ -246,3 +246,9 @@ los textos se redactan durante el desarrollo, sin coste ni API, y se cargan como
 - Primera tanda: introducción a Juan, explicaciones de Juan 3:16–21, Salmo 23 y Mateo 6:25–34, y
   7 devocionales (una semana). Las muestras DEMO se retiraron. Antes de escribir más, Paul
   valida el tono y el enfoque.
+
+**Firma del revisor (12/12/2026).** A petición de la propietaria, debajo de cada texto aparece
+la firma de Paul. Dice solo lo que ha ocurrido: «Waiting for Paul’s review», «Reviewed and
+approved by Paul · fecha» o «Edited and approved by Paul · fecha» (campo `review`). En los
+borradores de IA se mantiene una línea breve que lo indica; no se presenta a Paul como autor de
+un texto que no escribió.

@@ -42,6 +42,8 @@ export interface EditorialItem {
   reviewer: string;
   /** ISO date of the review (YYYY-MM-DD). */
   reviewedAt: string;
+  /** What the reviewer did: approved the text as it was, or edited it before approving. */
+  review: 'approved' | 'edited';
   /** Works consulted, as written by the author. Shown under the text. */
   sources: string[];
   themes: EditorialTheme[];

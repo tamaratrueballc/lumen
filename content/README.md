@@ -10,8 +10,11 @@ publicarse: hoy, **Paul** (D-25). La app nunca usa IA.
 1. Los borradores están en `status: in_review`. Se ven en la vista previa marcados «DRAFT» y con
    el aviso «Draft waiting for review»; **nunca** entran en la versión de las tiendas.
 2. Paul lee cada texto en la vista previa (o aquí, en GitHub) y dice qué cambiar.
-3. Cuando lo aprueba: `status: published` y `reviewed_at: <fecha>`. Desde ese momento la app
-   muestra «Reviewed by Paul on …».
+3. Cuando lo aprueba: `status: published`, `reviewed_at: <fecha>` y `review: approved` (lo
+   aprobó tal cual) o `review: edited` (lo modificó antes de aprobarlo).
+4. Debajo de cada texto la app muestra una firma que siempre dice lo que pasó:
+   «Waiting for Paul’s review» → «Reviewed and approved by Paul · fecha» o «Edited and approved by
+   Paul · fecha». En los borradores de IA añade «First draft prepared with AI assistance».
 
 Cada texto es un archivo Markdown. El nombre del archivo es su identificador: minúsculas,
 números y guiones (`john-3-16-21.md`). **No lo cambies una vez publicado.**
@@ -35,6 +38,7 @@ passage: John 3:16-21 # introducciones: «book: John» en su lugar
 author: Nombre Apellido
 reviewer: Otra Persona # obligatorio para publicar; distinto del autor
 drafted_with: person # person | ai (borrador redactado con ayuda de IA)
+review: approved # approved | edited (lo que hizo el revisor al aprobarlo)
 reviewed_at: 2026-12-12 # obligatorio para publicar
 status: draft # draft | in_review | published
 themes: [trust, peace] # peace, trust, forgiveness, rest

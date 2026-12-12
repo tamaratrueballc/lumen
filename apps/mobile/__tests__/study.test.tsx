@@ -6,6 +6,7 @@ import ThemeScreen from '../app/theme/[key]';
 import { useReaderStore } from '@/features/bible/reader-store';
 import { VerseActionsSheet } from '@/features/bible/VerseActionsSheet';
 import { EDITORIAL, getEditorialItem } from '@/features/study/content';
+import { ReviewSignature } from '@/features/study/ReviewSignature';
 import { renderWithProviders } from '../test-utils/render';
 
 const mockPush = jest.fn();
@@ -71,10 +72,9 @@ describe('article screen', () => {
     mockParams = { id: 'john-3-16-21' };
     await renderWithProviders(<ArticleScreen />);
     expect(screen.getByText('God so loved the world')).toBeOnTheScreen();
-    expect(screen.getByText('Drafted with AI assistance')).toBeOnTheScreen();
-    expect(screen.getByText('To be reviewed by Paul')).toBeOnTheScreen();
+    expect(screen.getByText('Waiting for Paul’s review')).toBeOnTheScreen();
+    expect(screen.getByText(/^First draft prepared with AI assistance\./)).toBeOnTheScreen();
     expect(screen.getByText('Draft waiting for review')).toBeOnTheScreen();
-    expect(screen.getByText(/The app itself never uses AI\./)).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Sources' })).toBeOnTheScreen();
     expect(screen.getByText('John 3:16, BSB')).toBeOnTheScreen();
   });
@@ -135,5 +135,21 @@ describe('sample data sanity', () => {
     for (const item of EDITORIAL.items)
       if (item.date) expect(localDateKey(new Date(`${item.date}T12:00:00`))).toBe(item.date);
     expect(getEditorialItem('john')?.kind).toBe('introduction');
+  });
+});
+
+describe('review signature', () => {
+  const base = getEditorialItem('psalm-23')!;
+  it('says what the reviewer did, with the date', async () => {
+    await renderWithProviders(
+      <ReviewSignature item={{ ...base, pending: undefined, reviewedAt: '2026-12-14' }} />,
+    );
+    expect(screen.getByText('Reviewed and approved by Paul · December 14, 2026')).toBeOnTheScreen();
+    await renderWithProviders(
+      <ReviewSignature
+        item={{ ...base, pending: undefined, reviewedAt: '2026-12-14', review: 'edited' }}
+      />,
+    );
+    expect(screen.getByText('Edited and approved by Paul · December 14, 2026')).toBeOnTheScreen();
   });
 });

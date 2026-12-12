@@ -360,22 +360,23 @@
     "notInTranslation": "This verse isn't in the {{code}}."
   },
   "article": {
-    "byline": "Written by {{author}}",
-    "reviewedBy": "Reviewed by {{reviewer}} on {{date}}",
     "readPassage": "Read {{reference}}",
     "startBook": "Start reading this book",
     "sources": "Sources",
-    "humanNote": "Written and reviewed by people. LUMEN never generates explanations or devotionals with AI.",
     "demoTitle": "Sample text (DEMO)",
     "demoBody": "This text only shows the layout. It is not a real explanation and will not be in the published app.",
     "notFoundTitle": "This text is not available",
     "notFoundBody": "It may have been removed or replaced in an update.",
     "backToStudy": "Back to Study",
-    "aiDraft": "Drafted with AI assistance",
-    "toBeReviewedBy": "To be reviewed by {{reviewer}}",
     "pendingTitle": "Draft waiting for review",
     "pendingBody": "{{reviewer}} has not reviewed this text yet. It will only be published once it is approved.",
-    "aiNote": "This text was drafted with AI assistance while LUMEN was being made, then reviewed and approved by a person. The app itself never uses AI."
+    "signature": {
+      "pending": "Waiting for {{reviewer}}’s review",
+      "approved": "Reviewed and approved by {{reviewer}} · {{date}}",
+      "edited": "Edited and approved by {{reviewer}} · {{date}}",
+      "aiOrigin": "First draft prepared with AI assistance. The app itself never uses AI.",
+      "writtenBy": "Written by {{author}}."
+    }
   },
   "notes": {
     "title": "My notes",

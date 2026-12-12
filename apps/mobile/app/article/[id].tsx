@@ -9,10 +9,11 @@ import { useReaderStore } from '@/features/bible/reader-store';
 import { getEditorialItem } from '@/features/study/content';
 import { EditorialBody } from '@/features/study/EditorialBody';
 import { useItemSubtitle } from '@/features/study/EditorialList';
+import { ReviewSignature } from '@/features/study/ReviewSignature';
 
 /** One explanation, book introduction or devotional, with who wrote and reviewed it. */
 export default function ArticleScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const goTo = useReaderStore((s) => s.goTo);
   const subtitle = useItemSubtitle();
@@ -33,11 +34,6 @@ export default function ArticleScreen() {
   }
 
   const passage = formatReference(item.passage);
-  const reviewedOn = new Date(`${item.reviewedAt}T12:00:00Z`).toLocaleDateString(i18n.language, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
   const readPassage = () => {
     goTo({ book: item.passage.book, chapter: item.passage.startChapter }, item.passage.startVerse);
     router.navigate('/bible');
@@ -65,14 +61,6 @@ export default function ArticleScreen() {
         <Text variant="title" accessibilityLanguage="en">
           {item.title}
         </Text>
-        <Text variant="caption" tone="secondary">
-          {item.aiDrafted ? t('article.aiDraft') : t('article.byline', { author: item.author })}
-        </Text>
-        <Text variant="caption" tone="secondary">
-          {item.pending
-            ? t('article.toBeReviewedBy', { reviewer: item.reviewer })
-            : t('article.reviewedBy', { reviewer: item.reviewer, date: reviewedOn })}
-        </Text>
       </View>
 
       <Button
@@ -88,6 +76,8 @@ export default function ArticleScreen() {
 
       <EditorialBody blocks={item.blocks} />
 
+      <ReviewSignature item={item} />
+
       {item.sources.length ? (
         <View style={{ gap: spacing.xs }}>
           <Text variant="heading" accessibilityRole="header">
@@ -100,10 +90,6 @@ export default function ArticleScreen() {
           ))}
         </View>
       ) : null}
-
-      <Text variant="caption" tone="secondary">
-        {item.aiDrafted ? t('article.aiNote') : t('article.humanNote')}
-      </Text>
     </Screen>
   );
 }
