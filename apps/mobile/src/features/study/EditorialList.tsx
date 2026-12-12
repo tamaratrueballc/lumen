@@ -1,0 +1,56 @@
+import { View } from 'react-native';
+import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { BookOpen, Library, Sunrise, type LucideIcon } from 'lucide-react-native';
+import { formatReference, getBook, type EditorialItem, type EditorialKind } from '@lumen/core';
+import { spacing } from '@lumen/ui-tokens';
+import { ListItem } from '@/components';
+import { useTheme } from '@/theme/ThemeProvider';
+import { articleHref } from './content';
+
+export const KIND_ICONS: Record<EditorialKind, LucideIcon> = {
+  explanation: BookOpen,
+  introduction: Library,
+  devotional: Sunrise,
+};
+
+/** "DEMO · John 3:16–21" for samples, the passage alone otherwise. */
+export function useItemSubtitle() {
+  const { t } = useTranslation();
+  return (item: EditorialItem) => {
+    const passage =
+      item.kind === 'introduction'
+        ? t('study.wholeBook', { book: getBook(item.passage.book)?.name ?? item.passage.book })
+        : formatReference(item.passage);
+    return item.demo ? t('common.pair', { first: t('study.demo'), second: passage }) : passage;
+  };
+}
+
+/** A list of explanations, introductions or devotionals, each opening its article. */
+export function EditorialList({ items }: { items: readonly EditorialItem[] }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const subtitle = useItemSubtitle();
+  return (
+    <View>
+      {items.map((item, i) => (
+        <View
+          key={item.id}
+          style={{
+            borderTopWidth: i === 0 ? 0 : 1,
+            borderTopColor: colors.border,
+            paddingVertical: spacing.xxs,
+          }}
+        >
+          <ListItem
+            icon={KIND_ICONS[item.kind]}
+            title={item.title}
+            subtitle={subtitle(item)}
+            accessibilityHint={t('study.openHint')}
+            onPress={() => router.push(articleHref(item.id))}
+          />
+        </View>
+      ))}
+    </View>
+  );
+}

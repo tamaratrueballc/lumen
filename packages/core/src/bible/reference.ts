@@ -156,7 +156,9 @@ export function parseReferences(input: string): ParseResult[] {
 
 /** Formats a reference in English: "John 3:16–18", "1 Corinthians 13", "Romans 8:38–9:2". */
 export function formatReference(ref: BibleReference, bookName?: string): string {
-  const name = bookName ?? getBook(ref.book)?.name ?? ref.book;
+  // English usage: "Psalm 23" for one psalm, "Psalms 1–3" for several.
+  const singlePsalm = ref.book === 'PSA' && ref.startChapter === ref.endChapter;
+  const name = bookName ?? (singlePsalm ? 'Psalm' : (getBook(ref.book)?.name ?? ref.book));
   const dash = '–';
   const start =
     ref.startVerse === undefined ? `${ref.startChapter}` : `${ref.startChapter}:${ref.startVerse}`;

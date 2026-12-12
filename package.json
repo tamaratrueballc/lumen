@@ -16,7 +16,10 @@
     "db:erd": "node supabase/scripts/generate-erd.mjs",
     "legal:md": "node packages/i18n/scripts/legal-markdown.mjs",
     "bible:import": "pnpm --filter @lumen/import-bible run import",
-    "bible:bundle": "pnpm --filter @lumen/import-bible run import bundle"
+    "bible:bundle": "pnpm --filter @lumen/import-bible run import bundle",
+    "content:check": "pnpm --filter @lumen/editorial run editorial check",
+    "content:build": "pnpm --filter @lumen/editorial run editorial build",
+    "release:check": "pnpm --filter @lumen/editorial run release-check"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

@@ -109,13 +109,11 @@
     "title": "Today",
     "verseOfTheDay": "Verse of the day",
     "comingSoonTitle": "Your daily rhythm is coming soon",
-    "comingSoonBody": "Soon you'll find today's reading, devotional and a Psalm to listen to here.",
     "greetingMorning": "Good morning",
     "greetingAfternoon": "Good afternoon",
     "greetingEvening": "Good evening",
     "shareVerse": "Share this verse",
-    "devotionalEyebrow": "Devotionals",
-    "devotionalTitle": "Short daily devotionals",
+    "devotionalEyebrow": "Today's devotional",
     "exploreTitle": "Explore",
     "readTitle": "Read the Bible",
     "readBody": "Choose your translation",
@@ -123,7 +121,10 @@
     "quotedVerse": "“{{text}}”",
     "shareMessage": "“{{text}}” — {{reference}}",
     "continueReading": "Continue reading",
-    "startWith": "Start with {{reference}}"
+    "startWith": "Start with {{reference}}",
+    "noDevotionalTitle": "Short daily devotionals",
+    "noDevotionalBody": "Today's devotional will appear here as soon as the first ones are published.",
+    "devotionalHint": "Opens today's devotional"
   },
   "bible": {
     "title": "Bible",
@@ -193,14 +194,31 @@
   },
   "study": {
     "title": "Study",
-    "comingSoonTitle": "Study is coming soon",
-    "comingSoonBody": "Explanations written and reviewed by people, with every source shown.",
     "themesTitle": "Themes",
     "themes": {
       "peace": "Finding peace",
       "trust": "Learning to trust",
       "forgiveness": "Grace and forgiveness",
       "rest": "Resting in God"
+    },
+    "intro": "Explanations and devotionals written by people and reviewed by a second person before they are published.",
+    "emptyTitle": "Study material is on its way",
+    "emptyBody": "Explanations, book introductions and devotionals will appear here as soon as they have been written and reviewed.",
+    "themeHint": "Shows everything written on this theme",
+    "themeEmptyTitle": "Nothing on this theme yet",
+    "themeEmptyBody": "Explanations and devotionals on this theme will appear here once they are published.",
+    "introductionsTitle": "Book introductions",
+    "explanationsTitle": "Explanations",
+    "devotionalsTitle": "Devotionals",
+    "chapterTitle": "Study this chapter",
+    "readExplanation": "Read the explanation",
+    "openHint": "Opens the full text",
+    "demo": "DEMO",
+    "wholeBook": "The book of {{book}}",
+    "kinds": {
+      "explanation": "Explanation",
+      "introduction": "Book introduction",
+      "devotional": "Devotional"
     }
   },
   "listen": {
@@ -336,5 +354,18 @@
     },
     "openHint": "Opens the verse in the Bible",
     "notInTranslation": "This verse isn't in the {{code}}."
+  },
+  "article": {
+    "byline": "Written by {{author}}",
+    "reviewedBy": "Reviewed by {{reviewer}} on {{date}}",
+    "readPassage": "Read {{reference}}",
+    "startBook": "Start reading this book",
+    "sources": "Sources",
+    "humanNote": "Written and reviewed by people. LUMEN never generates explanations or devotionals with AI.",
+    "demoTitle": "Sample text (DEMO)",
+    "demoBody": "This text only shows the layout. It is not a real explanation and will not be in the published app.",
+    "notFoundTitle": "This text is not available",
+    "notFoundBody": "It may have been removed or replaced in an update.",
+    "backToStudy": "Back to Study"
   }
 }

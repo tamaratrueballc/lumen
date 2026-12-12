@@ -1,0 +1,23 @@
+{
+  "name": "@lumen/editorial",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks the human-written study content in content/ and builds it into the app. No AI.",
+  "scripts": {
+    "editorial": "tsx src/cli.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "release-check": "tsx src/release-check.ts"
+  },
+  "dependencies": {
+    "@lumen/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

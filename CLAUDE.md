@@ -73,6 +73,9 @@ pnpm lint && pnpm typecheck && pnpm test   # o: pnpm check (incluye prettier)
 pnpm db:test                               # pgTAP + RLS (PostgreSQL local con pgTAP)
 pnpm db:erd                                # regenera el diagrama de docs/DATABASE.md
 pnpm bible:import import --translation all
+pnpm bible:bundle [--allow-unverified]     # texto bíblico dentro de la app (BSB, WEB)
+pnpm content:check && pnpm content:build   # contenido de estudio (content/README.md)
+pnpm release:check                         # antes de una versión de tienda: sin DEMO ni licencias sin verificar
 pnpm --filter @lumen/mobile start          # Expo
 ```
 

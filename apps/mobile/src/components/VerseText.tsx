@@ -9,7 +9,7 @@ export interface VerseTextProps {
   text: string;
   /** Verse number, shown as a small superscript-style marker. */
   verse?: number;
-  /** Formatted reference shown under the text ("Psalms 119:105"). */
+  /** Formatted reference shown under the text ("Psalm 119:105"). */
   reference?: string;
   /** Override the user's reading size (e.g. for the settings preview). */
   fontSize?: number;

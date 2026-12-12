@@ -96,7 +96,8 @@ describe('formatReference', () => {
   it.each([
     ['John 3:16-18', 'John 3:16–18'],
     ['1 Cor 13', '1 Corinthians 13'],
-    ['Ps 23:1', 'Psalms 23:1'],
+    ['Ps 23:1', 'Psalm 23:1'],
+    ['Psalms 23', 'Psalm 23'],
     ['Rom 8:38-9:2', 'Romans 8:38–9:2'],
     ['Ps 1-3', 'Psalms 1–3'],
   ])('formats %s as %s', (input, expected) => {

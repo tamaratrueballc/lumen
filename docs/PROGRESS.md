@@ -82,3 +82,27 @@ religiosos (D-20).
 | `pnpm test`           | 349 pruebas: core 79, ui-tokens 34, i18n 10, import-bible 30, mobile 196  |
 | `expo export` Android | OK (23 MB con el texto bíblico)                                           |
 | Vista previa web      | lector, acciones, búsqueda, libros, Hoy y favoritos revisados sin errores |
+
+## Fase 3 — Estudio y devocionales escritos por personas (12/12/2026) — completada, pendiente de revisión
+
+- **Formato y herramienta**: `content/` + `tools/editorial` (`content:check`, `content:build`,
+  `release:check`), analizador en `packages/core/src/editorial` (D-24).
+- **Study**: temas (solo los que tienen contenido), introducciones a libros, explicaciones y
+  devocionales; pantalla de cada texto con autor, revisor y fecha, fuentes, botón para leer el
+  pasaje y aviso claro en las muestras DEMO; pantalla por tema.
+- **Hoy**: el devocional del día (por fecha o por turno) abre el texto completo.
+- **Lector**: «Study this chapter» bajo el texto (introducción del libro y explicaciones del
+  capítulo) y «Read the explanation» en el panel del versículo.
+- Llegar a un versículo desde la búsqueda o una explicación lo subraya y desplaza la pantalla
+  hasta él, sin abrir el panel.
+- ⚠ Solo hay contenido **DEMO** (texto de relleno): falta que personas escriban y revisen el
+  contenido real.
+
+| Comprobación          | Resultado                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------- |
+| `pnpm check`          | 20/20 tareas en verde                                                                 |
+| `pnpm test`           | 406 pruebas: core 95, ui-tokens 34, i18n 10, import-bible 30, editorial 7, mobile 230 |
+| `pnpm content:check`  | 7 archivos DEMO, 0 problemas                                                          |
+| `pnpm release:check`  | falla, como debe: hay DEMO y licencias sin verificar                                  |
+| `expo export` Android | OK (23 MB)                                                                            |
+| Vista previa web      | Hoy, Study, tema, explicación y lector revisados sin errores                          |

@@ -1,10 +1,18 @@
 import { Pressable, Share, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Bookmark, BookmarkCheck, Check, Share2, X } from 'lucide-react-native';
-import { formatReference, HIGHLIGHT_COLORS, verseKey, type HighlightColor } from '@lumen/core';
+import { router } from 'expo-router';
+import { BookOpen, Bookmark, BookmarkCheck, Check, Share2, X } from 'lucide-react-native';
+import {
+  explanationsForVerse,
+  formatReference,
+  HIGHLIGHT_COLORS,
+  verseKey,
+  type HighlightColor,
+} from '@lumen/core';
 import { highlightColors, spacing, touchTarget } from '@lumen/ui-tokens';
 import { ListItem, Sheet, Text } from '@/components';
 import { useTheme } from '@/theme/ThemeProvider';
+import { articleHref, EDITORIAL } from '@/features/study/content';
 import { useAnnotationsStore } from './annotations-store';
 
 export interface VerseActionsSheetProps {
@@ -35,6 +43,7 @@ export function VerseActionsSheet({
   const toggleFavorite = useAnnotationsStore((s) => s.toggleFavorite);
   const setHighlight = useAnnotationsStore((s) => s.setHighlight);
   if (verse === null) return null;
+  const explanation = explanationsForVerse(EDITORIAL.items, book, chapter, verse)[0];
 
   const reference = formatReference({
     book,
@@ -117,6 +126,17 @@ export function VerseActionsSheet({
             onPress={() =>
               void Share.share({ message: t('today.shareMessage', { text, reference: citation }) })
             }
+          />
+        ) : null}
+        {explanation ? (
+          <ListItem
+            icon={BookOpen}
+            title={t('study.readExplanation')}
+            subtitle={explanation.title}
+            onPress={() => {
+              onClose();
+              router.push(articleHref(explanation.id));
+            }}
           />
         ) : null}
       </View>

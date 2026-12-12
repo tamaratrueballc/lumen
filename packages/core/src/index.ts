@@ -8,3 +8,6 @@ export * from './bible/bundle-format';
 export * from './bible/navigation';
 export * from './bible/search';
 export * from './bible/highlights';
+export * from './editorial/format';
+export * from './editorial/markdown';
+export * from './editorial/select';

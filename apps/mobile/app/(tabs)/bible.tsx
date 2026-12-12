@@ -16,6 +16,7 @@ import { radii, spacing, touchTarget } from '@lumen/ui-tokens';
 import { Banner, Button, EmptyState, IconButton, Sheet, Text } from '@/components';
 import { useAnnotationsStore } from '@/features/bible/annotations-store';
 import { ChapterText } from '@/features/bible/ChapterText';
+import { ChapterStudy } from '@/features/study/ChapterStudy';
 import { ReadingSizeControl } from '@/features/bible/ReadingSizeControl';
 import { useReaderStore } from '@/features/bible/reader-store';
 import { getManifest, loadChapter, useReaderTranslation } from '@/features/bible/text';
@@ -39,7 +40,10 @@ export default function Bible() {
   const highlights = useAnnotationsStore((s) => s.highlights);
   // The selection belongs to one chapter: changing chapter drops it without an effect.
   const [selection, setSelection] = useState<{ at: string; verse: number } | null>(null);
+  // A verse reached from search or an explanation is underlined, without opening the panel.
+  const [mark, setMark] = useState<{ at: string; verse: number } | null>(null);
   const [sheet, setSheet] = useState<'translation' | 'size' | null>(null);
+  const chapterTop = useRef(0);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const verseY = useRef(new Map<number, number>());
 
@@ -56,6 +60,7 @@ export default function Bible() {
   });
   const at = `${code}.${position.book}.${position.chapter}`;
   const selected = selection?.at === at ? selection.verse : null;
+  const marked = mark?.at === at ? mark.verse : null;
   const setSelected = useCallback(
     (verse: number | null) => setSelection(verse === null ? null : { at, verse }),
     [at],
@@ -73,12 +78,19 @@ export default function Bible() {
     (verse: number, y: number) => {
       verseY.current.set(verse, y);
       if (verse === focusVerse) {
-        scroll.current?.scrollTo({ y: Math.max(0, y - spacing.lg), animated: false });
-        setSelected(focusVerse);
+        // Verse positions are measured inside the chapter text; wait one frame so the
+        // chapter's own position is known too.
+        requestAnimationFrame(() =>
+          scroll.current?.scrollTo({
+            y: Math.max(0, chapterTop.current + y - spacing.lg),
+            animated: false,
+          }),
+        );
+        setMark({ at, verse: focusVerse });
         clearFocus();
       }
     },
-    [focusVerse, clearFocus, setSelected],
+    [focusVerse, clearFocus, at],
   );
 
   const selectedText =
@@ -164,14 +176,16 @@ export default function Bible() {
         ) : null}
 
         {chapter ? (
-          <ChapterText
-            book={position.book}
-            chapter={chapter}
-            highlights={highlights}
-            selectedVerse={selected}
-            onSelectVerse={setSelected}
-            onVerseLayout={onVerseLayout}
-          />
+          <View onLayout={(e) => (chapterTop.current = e.nativeEvent.layout.y)}>
+            <ChapterText
+              book={position.book}
+              chapter={chapter}
+              highlights={highlights}
+              selectedVerse={selected ?? marked}
+              onSelectVerse={setSelected}
+              onVerseLayout={onVerseLayout}
+            />
+          </View>
         ) : (
           <MissingChapter
             book={position.book}
@@ -181,6 +195,8 @@ export default function Bible() {
             onGo={(at) => goTo(at)}
           />
         )}
+
+        {chapter ? <ChapterStudy book={position.book} chapter={position.chapter} /> : null}
 
         {chapter ? (
           <View style={{ flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md }}>

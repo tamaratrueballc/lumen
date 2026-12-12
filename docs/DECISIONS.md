@@ -211,3 +211,21 @@ palabra.
   cambio; los borrados se guardan hasta sincronizarse).
 - Tamaño: unos 10 MB de texto; el bundle de Android pasa a 23 MB. Si el arranque se resiente,
   se moverán los libros a archivos de recursos (`expo-asset`) sin cambiar el formato.
+
+## D-24 · Contenido de estudio escrito por personas, como archivos (Fase 3) (12/12/2026)
+
+Sigue el plan de la Fase 0 para `tools/editorial` (Markdown con front matter, referencias
+validadas con `parseReference`, estado de revisión) y la opción A de la Fase 2: el contenido va
+**dentro de la app**, sin servidor y sin conexión.
+
+- Autores y revisores escriben archivos en `content/` (guía en `content/README.md`). Solo entra
+  en la app lo que está en `published`, con revisor distinto del autor y fecha de revisión.
+- Las citas bíblicas marcadas `, BSB` o `, WEB` se comparan palabra por palabra con el texto
+  incluido (prioridad 2: fiabilidad del texto bíblico).
+- **Sin contenido real todavía.** Claude no escribe explicaciones ni devocionales (regla «sin
+  IA»): hay 7 muestras **DEMO** con texto de relleno en `content/demo/`, que solo enseñan el
+  diseño. `pnpm content:build --production` las excluye y `pnpm release:check` impide una
+  versión de tienda con DEMO o con licencias sin verificar.
+- Las tablas de contenido en la base de datos y `tools/ingest-knowledge` quedan para cuando
+  haya servidor; el formato de archivo es la fuente de verdad.
+- `formatReference` escribe «Psalm 23» para un solo salmo y «Psalms 1–3» para varios.

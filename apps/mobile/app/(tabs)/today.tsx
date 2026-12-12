@@ -1,13 +1,14 @@
-import { Share, View } from 'react-native';
+import { Pressable, Share, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { BookText, Headphones, Share2 } from 'lucide-react-native';
-import { formatReference } from '@lumen/core';
+import { devotionalForDate, formatReference, type EditorialItem } from '@lumen/core';
 import { radii, spacing } from '@lumen/ui-tokens';
 import { Artwork, Card, IconButton, Screen, Text, Tile } from '@/components';
 import { SAMPLE_VERSE, SAMPLE_VERSE_REFERENCE } from '@/features/bible/sample-verse';
 import { useReaderStore } from '@/features/bible/reader-store';
 import { TranslationNotice } from '@/features/bible/TranslationNotice';
+import { articleHref, EDITORIAL } from '@/features/study/content';
 
 const ON_ART = '#FFFFFF';
 const ON_ART_MUTED = 'rgba(255, 255, 255, 0.88)';
@@ -16,6 +17,46 @@ function greetingKey(hour: number) {
   if (hour < 12) return 'today.greetingMorning';
   if (hour < 18) return 'today.greetingAfternoon';
   return 'today.greetingEvening';
+}
+
+/** Today's devotional, or a quiet note when none has been published yet. */
+function DevotionalCard({ devotional }: { devotional: EditorialItem | undefined }) {
+  const { t } = useTranslation();
+  const eyebrow = devotional?.demo
+    ? t('common.pair', { first: t('today.devotionalEyebrow'), second: t('study.demo') })
+    : t('today.devotionalEyebrow');
+  const card = (
+    <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+      <Artwork
+        variant="sand"
+        hills={false}
+        radius={radii.control}
+        style={{ width: 64, height: 64 }}
+      />
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text variant="eyebrow" tone="secondary">
+          {eyebrow}
+        </Text>
+        <Text variant="bodyStrong" accessibilityLanguage={devotional ? 'en' : undefined}>
+          {devotional ? devotional.title : t('today.noDevotionalTitle')}
+        </Text>
+        <Text variant="caption" tone="secondary" numberOfLines={3}>
+          {devotional ? formatReference(devotional.passage) : t('today.noDevotionalBody')}
+        </Text>
+      </View>
+    </Card>
+  );
+  if (!devotional) return card;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('common.pair', { first: eyebrow, second: devotional.title })}
+      accessibilityHint={t('today.devotionalHint')}
+      onPress={() => router.push(articleHref(devotional.id))}
+    >
+      {card}
+    </Pressable>
+  );
 }
 
 export default function Today() {
@@ -28,6 +69,7 @@ export default function Today() {
     endChapter: position.chapter,
   });
   const now = new Date();
+  const devotional = devotionalForDate(EDITORIAL.items, now);
   const date = now.toLocaleDateString(i18n.language, {
     weekday: 'long',
     month: 'long',
@@ -85,26 +127,7 @@ export default function Today() {
         </View>
       </Artwork>
 
-      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <Artwork
-          variant="sand"
-          hills={false}
-          radius={radii.control}
-          style={{ width: 64, height: 64 }}
-        />
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text variant="eyebrow" tone="secondary">
-            {t('common.pair', {
-              first: t('today.devotionalEyebrow'),
-              second: t('common.comingSoon'),
-            })}
-          </Text>
-          <Text variant="bodyStrong">{t('today.devotionalTitle')}</Text>
-          <Text variant="caption" tone="secondary">
-            {t('today.comingSoonBody')}
-          </Text>
-        </View>
-      </Card>
+      <DevotionalCard devotional={devotional} />
 
       <View style={{ gap: spacing.sm }}>
         <Text variant="heading">{t('today.exploreTitle')}</Text>
