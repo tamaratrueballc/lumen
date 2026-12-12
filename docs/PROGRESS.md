@@ -125,7 +125,7 @@ religiosos (D-20).
 - **Listen (D-27)**: lista de canciones, reproductor completo, mini‑reproductor real y «Songs
   from this psalm» bajo el salmo en el lector. Solo hay una muestra **DEMO** (tono de prueba):
   las canciones reales esperan la verificación de la licencia de SUNO.
-- Pruebas: 516 (core 100, ui-tokens 34, i18n 10, import-bible 30, editorial 10, mobile 332);
+- Pruebas: 517 (core 100, ui-tokens 34, i18n 10, import-bible 30, editorial 10, mobile 333);
   pgTAP 102; `pnpm check` 20/20 en verde; `expo export` Android OK.
 - `release:check` falla, como debe: borradores en revisión, muestra DEMO de música, canciones sin
   licencia verificada y licencias bíblicas sin verificar.
