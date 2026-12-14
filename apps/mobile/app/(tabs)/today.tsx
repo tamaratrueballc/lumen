@@ -142,7 +142,7 @@ export default function Today() {
           <Tile
             icon={Headphones}
             title={t('today.listenTitle')}
-            subtitle={t('common.comingSoon')}
+            subtitle={t('today.listenSubtitle')}
             onPress={() => router.push('/listen')}
           />
         </View>

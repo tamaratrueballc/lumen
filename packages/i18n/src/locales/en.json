@@ -118,6 +118,7 @@
     "readTitle": "Read the Bible",
     "readBody": "Choose your translation",
     "listenTitle": "Psalms in music",
+    "listenSubtitle": "Worship songs",
     "quotedVerse": "“{{text}}”",
     "shareMessage": "“{{text}}” — {{reference}}",
     "continueReading": "Continue reading",
