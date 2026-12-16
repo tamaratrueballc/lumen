@@ -36,6 +36,13 @@ export interface MusicTrack {
   demo?: true;
   /** Rights not yet checked by a person: never in a store build. */
   unverified?: true;
+  /**
+   * Uploaded from the admin panel (D-28): the audio comes from the server through a
+   * short-lived link and is then kept inside the app. `audio` is the stored file name.
+   */
+  remote?: true;
+  /** Every passage the song sings, when there is more than one (`passage` is the first). */
+  passages?: BibleReference[];
 }
 
 export interface MusicBundle {

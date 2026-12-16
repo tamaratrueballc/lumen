@@ -394,6 +394,116 @@ export type Database = {
         };
         Relationships: [];
       };
+      song_passages: {
+        Row: {
+          book_code: string;
+          created_at: string;
+          end_chapter: number;
+          end_verse: number | null;
+          id: string;
+          song_id: string;
+          start_chapter: number;
+          start_verse: number | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          book_code: string;
+          created_at?: string;
+          end_chapter: number;
+          end_verse?: number | null;
+          id?: string;
+          song_id: string;
+          start_chapter: number;
+          start_verse?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          book_code?: string;
+          created_at?: string;
+          end_chapter?: number;
+          end_verse?: number | null;
+          id?: string;
+          song_id?: string;
+          start_chapter?: number;
+          start_verse?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'song_passages_song_id_fkey';
+            columns: ['song_id'];
+            isOneToOne: false;
+            referencedRelation: 'songs';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'song_passages_book_code_fkey';
+            columns: ['book_code'];
+            isOneToOne: false;
+            referencedRelation: 'canonical_books';
+            referencedColumns: ['book_code'];
+          },
+        ];
+      };
+      songs: {
+        Row: {
+          artist: string;
+          audio_bytes: number | null;
+          audio_key: string | null;
+          created_at: string;
+          duration_seconds: number | null;
+          id: string;
+          licence: 'unverified' | 'verified';
+          licence_source: string;
+          licence_verified_at: string | null;
+          licence_verified_by: string | null;
+          lyrics: string;
+          published_at: string | null;
+          rights_holder: string;
+          status: 'draft' | 'published';
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          artist: string;
+          audio_bytes?: number | null;
+          audio_key?: string | null;
+          created_at?: string;
+          duration_seconds?: number | null;
+          id?: string;
+          licence?: 'unverified' | 'verified';
+          licence_source: string;
+          licence_verified_at?: string | null;
+          licence_verified_by?: string | null;
+          lyrics?: string;
+          published_at?: string | null;
+          rights_holder: string;
+          status?: 'draft' | 'published';
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          artist?: string;
+          audio_bytes?: number | null;
+          audio_key?: string | null;
+          created_at?: string;
+          duration_seconds?: number | null;
+          id?: string;
+          licence?: 'unverified' | 'verified';
+          licence_source?: string;
+          licence_verified_at?: string | null;
+          licence_verified_by?: string | null;
+          lyrics?: string;
+          published_at?: string | null;
+          rights_holder?: string;
+          status?: 'draft' | 'published';
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -410,6 +520,28 @@ export type Database = {
   };
   ops: {
     Tables: {
+      admins: {
+        Row: {
+          created_at: string;
+          note: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          note?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          note?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       app_configuration: {
         Row: {
           created_at: string;
@@ -446,7 +578,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
     };
     Enums: {
       [_ in never]: never;

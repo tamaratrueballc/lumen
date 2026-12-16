@@ -2,22 +2,21 @@ import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Music } from 'lucide-react-native';
-import { formatDuration } from '@lumen/core';
+import { formatDuration, songsForChapter } from '@lumen/core';
 import { spacing } from '@lumen/ui-tokens';
 import { Card, ListItem, Text } from '@/components';
-import { tracksForPsalm } from './music';
 import { playTrack } from './player';
+import { useAllTracks } from './server-songs';
 
-/** Under a psalm in the reader: the songs that sing it. */
-export function PsalmSongs({ book, chapter }: { book: string; chapter: number }) {
+/** Under a chapter in the reader: the songs that sing any part of it, in any book. */
+export function PassageSongs({ book, chapter }: { book: string; chapter: number }) {
   const { t } = useTranslation();
-  if (book !== 'PSA') return null;
-  const tracks = tracksForPsalm(chapter);
+  const tracks = songsForChapter(useAllTracks(), book, chapter);
   if (!tracks.length) return null;
   return (
     <Card style={{ gap: spacing.xs, marginTop: spacing.md }}>
       <Text variant="heading" accessibilityRole="header">
-        {t('listen.songsForPsalm')}
+        {t('listen.songsForChapter')}
       </Text>
       <View>
         {tracks.map((track) => (

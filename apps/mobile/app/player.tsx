@@ -17,7 +17,13 @@ import {
   Text,
 } from '@/components';
 import { useReaderStore } from '@/features/bible/reader-store';
-import { SKIP_SECONDS, seekTo, togglePlay, useNowPlaying } from '@/features/listen/player';
+import {
+  SKIP_SECONDS,
+  playTrack,
+  seekTo,
+  togglePlay,
+  useNowPlaying,
+} from '@/features/listen/player';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** The song playing: controls, the psalm it sings, and its words. */
@@ -25,7 +31,7 @@ export default function PlayerScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const goTo = useReaderStore((s) => s.goTo);
-  const { track, playing, loading, position, duration } = useNowPlaying();
+  const { track, playing, loading, position, duration, sourceError } = useNowPlaying();
   const [barWidth, setBarWidth] = useState(0);
 
   if (!track) {
@@ -65,6 +71,15 @@ export default function PlayerScreen() {
           tone="warning"
           title={t('player.unverifiedTitle')}
           body={t('player.unverifiedBody')}
+        />
+      ) : null}
+
+      {sourceError ? (
+        <Banner
+          tone="warning"
+          title={t(sourceError === 'offline' ? 'player.offlineTitle' : 'player.unavailableTitle')}
+          body={t(sourceError === 'offline' ? 'player.offlineBody' : 'player.unavailableBody')}
+          action={{ label: t('player.tryAgain'), onPress: () => playTrack(track) }}
         />
       ) : null}
 
@@ -148,7 +163,7 @@ export default function PlayerScreen() {
           }
           accessibilityState={{ busy: loading }}
           disabled={loading}
-          onPress={() => togglePlay(playing)}
+          onPress={() => (sourceError ? playTrack(track) : togglePlay(playing))}
           style={({ pressed }) => ({
             width: touchTarget + 24,
             height: touchTarget + 24,

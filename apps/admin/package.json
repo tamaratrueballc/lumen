@@ -1,0 +1,35 @@
+{
+  "name": "@lumen/admin",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "dependencies": {
+    "@lumen/core": "workspace:*",
+    "@lumen/i18n": "workspace:*",
+    "@lumen/types": "workspace:*",
+    "@lumen/ui-tokens": "workspace:*",
+    "@supabase/supabase-js": "^2.120.0",
+    "expo": "~58.1.2",
+    "i18next": "^27.2.12",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-i18next": "^18.0.3",
+    "react-native": "0.88.2",
+    "react-native-web": "~0.21.4"
+  },
+  "devDependencies": {
+    "@expo/metro-runtime": "~58.0.19",
+    "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "^58.0.4",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "start": "expo start --web",
+    "build": "expo export --platform web --output-dir dist",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

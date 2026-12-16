@@ -8,6 +8,8 @@ import {
 import { create } from 'zustand';
 import type { MusicTrack } from '@lumen/core';
 import { audioSource, getTrack } from './music';
+import { useServerSongsStore } from './server-songs';
+import { remoteSongSource, type SongSourceError } from './song-files';
 
 /** How far the back and forward buttons jump, in seconds. */
 export const SKIP_SECONDS = 15;
@@ -26,14 +28,45 @@ export function getPlayer(): AudioPlayer {
 
 interface PlayerState {
   trackId: string | null;
+  /** Why a song from the server could not start (no connection and no kept copy, …). */
+  sourceError: SongSourceError | null;
   setTrackId: (id: string | null) => void;
 }
 
 /** The song loaded in the player (not persisted: the app starts silent). */
 export const usePlayerStore = create<PlayerState>()((set) => ({
   trackId: null,
-  setTrackId: (trackId) => set({ trackId }),
+  sourceError: null,
+  setTrackId: (trackId) => set({ trackId, sourceError: null }),
 }));
+
+/** A bundled song, or one from the server list kept on the device. */
+export function findTrack(id: string | null | undefined): MusicTrack | undefined {
+  if (!id) return undefined;
+  return getTrack(id) ?? useServerSongsStore.getState().tracks.find((t) => t.id === id);
+}
+
+function announce(track: MusicTrack, player: AudioPlayer) {
+  try {
+    // Lock screen and notification controls (needed on Android to keep playing in the background).
+    player.setActiveForLockScreen?.(true, { title: track.title, artist: track.artist });
+  } catch {
+    // Not available on this platform (web preview).
+  }
+}
+
+async function startRemote(track: MusicTrack, player: AudioPlayer) {
+  const source = await remoteSongSource(track);
+  // Someone may have chosen another song meanwhile.
+  if (usePlayerStore.getState().trackId !== track.id) return;
+  if ('error' in source) {
+    usePlayerStore.setState({ sourceError: source.error });
+    return;
+  }
+  player.replace(source);
+  announce(track, player);
+  player.play();
+}
 
 async function prepareAudio() {
   if (modeSet) return;
@@ -49,22 +82,27 @@ async function prepareAudio() {
   }
 }
 
-/** Loads a song and starts it; the same song again just resumes. */
-export function playTrack(track: MusicTrack): void {
+/**
+ * Loads a song and starts it; the same song again just resumes. A song from the server
+ * starts once its file is ready: the returned promise settles then (callers need not wait).
+ */
+export function playTrack(track: MusicTrack): Promise<void> | void {
   const player = getPlayer();
   const { trackId, setTrackId } = usePlayerStore.getState();
+  const { sourceError } = usePlayerStore.getState();
+  if (track.remote && (trackId !== track.id || sourceError)) {
+    void prepareAudio();
+    player.pause();
+    setTrackId(track.id);
+    return startRemote(track, player);
+  }
   if (trackId !== track.id) {
     const source = audioSource(track);
     if (source === undefined) return;
     void prepareAudio();
     player.replace(source);
     setTrackId(track.id);
-    try {
-      // Lock screen and notification controls (needed on Android to keep playing in the background).
-      player.setActiveForLockScreen?.(true, { title: track.title, artist: track.artist });
-    } catch {
-      // Not available on this platform (web preview).
-    }
+    announce(track, player);
   }
   player.play();
 }
@@ -84,7 +122,10 @@ export function seekTo(seconds: number, duration: number): void {
 export function useNowPlaying() {
   const player = getPlayer();
   const status = useAudioPlayerStatus(player);
-  const track = getTrack(usePlayerStore((s) => s.trackId));
+  const trackId = usePlayerStore((s) => s.trackId);
+  const sourceError = usePlayerStore((s) => s.sourceError);
+  const serverTracks = useServerSongsStore((s) => s.tracks);
+  const track = getTrack(trackId) ?? serverTracks.find((t) => t.id === trackId);
   // A finished song goes back to the start, ready to play again.
   useEffect(() => {
     if (status.didJustFinish) void player.seekTo(0);
@@ -92,7 +133,8 @@ export function useNowPlaying() {
   return {
     track,
     playing: status.playing,
-    loading: !!track && !status.isLoaded,
+    loading: !!track && !sourceError && !status.isLoaded,
+    sourceError,
     position: status.currentTime,
     duration: status.duration > 0 ? status.duration : (track?.duration ?? 0),
   };

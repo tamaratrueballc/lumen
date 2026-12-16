@@ -6,13 +6,15 @@ import { formatDuration, formatReference, type MusicTrack } from '@lumen/core';
 import { radii, spacing, touchTarget } from '@lumen/ui-tokens';
 import { Artwork, Banner, EmptyState, Screen, Text } from '@/components';
 import { MUSIC } from '@/features/listen/music';
+import { useAllTracks } from '@/features/listen/server-songs';
 import { playTrack, usePlayerStore } from '@/features/listen/player';
 import { useTheme } from '@/theme/ThemeProvider';
 
-/** Psalm songs bundled with the app. */
+/** Songs bundled with the app, then the ones uploaded from the admin panel (D-28). */
 export default function Listen() {
   const { t } = useTranslation();
-  const { tracks, includesDemo, includesUnverified } = MUSIC;
+  const { includesDemo, includesUnverified } = MUSIC;
+  const tracks = useAllTracks();
 
   return (
     <Screen title={t('listen.title')}>

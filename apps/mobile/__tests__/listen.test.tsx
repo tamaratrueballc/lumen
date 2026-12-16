@@ -1,10 +1,11 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 import * as ExpoAudio from 'expo-audio';
+import { songsForChapter } from '@lumen/core';
 import Listen from '../app/(tabs)/listen';
 import PlayerScreen from '../app/player';
 import { MiniPlayer } from '@/features/listen/MiniPlayer';
-import { MUSIC, audioSource, tracksForPsalm } from '@/features/listen/music';
-import { PsalmSongs } from '@/features/listen/PsalmSongs';
+import { MUSIC, audioSource } from '@/features/listen/music';
+import { PassageSongs } from '@/features/listen/PassageSongs';
 import { usePlayerStore } from '@/features/listen/player';
 import { renderWithProviders } from '../test-utils/render';
 
@@ -27,7 +28,7 @@ const audio = ExpoAudio as unknown as {
 const demo = MUSIC.tracks.find((t) => t.id === 'demo-test-tone')!;
 
 beforeEach(() => {
-  usePlayerStore.setState({ trackId: null });
+  usePlayerStore.setState({ trackId: null, sourceError: null });
   Object.values(audio.__mockPlayer).forEach((m) => m.mockClear());
   audio.__mockStatus.playing = false;
   audio.__mockStatus.currentTime = 0;
@@ -42,9 +43,9 @@ describe('music bundled with the app', () => {
     expect(MUSIC.includesDemo).toBe(true);
   });
 
-  it('finds the songs for a psalm', () => {
-    expect(tracksForPsalm(46).map((t) => t.id)).toContain('demo-test-tone');
-    expect(tracksForPsalm(23)).not.toContain(demo);
+  it('finds the songs for a chapter', () => {
+    expect(songsForChapter(MUSIC.tracks, 'PSA', 46).map((t) => t.id)).toContain('demo-test-tone');
+    expect(songsForChapter(MUSIC.tracks, 'PSA', 23)).not.toContain(demo);
   });
 });
 
@@ -112,12 +113,12 @@ describe('player screen', () => {
   });
 });
 
-describe('songs under a psalm', () => {
-  it('appear only under the psalm they sing', async () => {
-    const view = await renderWithProviders(<PsalmSongs book="PSA" chapter={46} />);
-    expect(screen.getByText('Songs from this psalm')).toBeTruthy();
-    view.unmount();
-    await renderWithProviders(<PsalmSongs book="JHN" chapter={46} />);
-    expect(screen.queryByText('Songs from this psalm')).toBeNull();
+describe('songs under a chapter', () => {
+  it('appear only under the chapter they sing', async () => {
+    const view = await renderWithProviders(<PassageSongs book="PSA" chapter={46} />);
+    expect(screen.getByText('Songs from this chapter')).toBeTruthy();
+    await view.unmount();
+    await renderWithProviders(<PassageSongs book="JHN" chapter={46} />);
+    expect(screen.queryByText('Songs from this chapter')).toBeNull();
   });
 });

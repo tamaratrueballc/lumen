@@ -289,3 +289,32 @@ notas: primero en el dispositivo, y con sesión iniciada también en la cuenta.
 KJV están revisadas (revisor: Paul, sin apellido por decisión suya) y que sus canciones se hacen
 con SUNO Premier. Las traducciones quedan `verified` y el texto de la app se generó sin
 `--allow-unverified`. Cada canción real se marcará `licence: verified` al añadirla.
+
+## D-28 · Fase 4: panel de administración, canciones en el servidor y audio en Cloudflare R2 (16/12/2026)
+
+Aprobado por la propietaria: Cloudflare sí (plan gratuito); dominio propio todavía no; el panel
+es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lumen`, París).
+
+- **Qué es «cada texto»**: una canción se enlaza a uno o varios pasajes bíblicos de cualquier
+  libro (capítulo entero o rango de versículos) y aparece debajo de ese capítulo en el lector
+  («Songs from this chapter»). Explicaciones y devocionales no se enlazan.
+- **Datos**: `content.songs` y `content.song_passages` (migración `20261216100000_songs.sql`).
+  Todo el mundo lee las publicadas; solo escriben los administradores (`ops.admins`,
+  `ops.is_admin()`). Nadie puede hacerse administrador a sí mismo: se añade a mano por SQL.
+  Una canción no se publica sin audio, duración y licencia verificada (restricción en BD).
+- **Audio**: Cloudflare R2, bucket privado. La Edge Function `song-audio` firma URLs SigV4
+  (`play`: 1 h, cualquiera, solo canciones publicadas; `upload`: 15 min, solo administradores).
+  Las claves de R2 solo viven en los secretos de la función. Sin dominio propio se usa el
+  endpoint `<cuenta>.r2.cloudflarestorage.com`. Sin HLS ni CDN por ahora (MP3/M4A tal cual).
+- **Solo dentro de la app**: el archivo se descarga a la carpeta privada de la app
+  (`expo-file-system`, `Paths.document/songs`), donde otras apps y reproductores no llegan, y
+  así suena sin conexión. No hay DRM: alguien con el móvil manipulado podría extraerlo; se
+  acepta (lo mismo pasa con cualquier app de música sin DRM).
+- **Panel** (`apps/admin`): Expo web, inicio de sesión con correo y contraseña, lista de
+  canciones, editor (título, artista, letra, pasajes, subida con progreso, licencia con «quién
+  y cuándo», publicar/retirar, borrar en dos pasos). Español o inglés según el navegador. Se
+  alojará gratis en Cloudflare Pages.
+- **App**: la lista de canciones del servidor se guarda en el dispositivo (sirve sin
+  conexión); las canciones incluidas en la app (DEMO) siguen funcionando igual.
+- **Pendiente (Fase 5)**: limitar `play` a suscriptores. Ahora cualquiera con la app puede
+  escuchar las canciones publicadas.

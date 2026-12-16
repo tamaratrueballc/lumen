@@ -1,9 +1,5 @@
-# audio (Phase 4)
+# audio
 
-Prepared module boundary for audio playback. Planned design (approved in Phase 0):
-
-- Files on Cloudflare R2 behind a CDN, streamed as HLS.
-- Short-lived signed URLs issued by a Supabase Edge Function (never public bucket URLs).
-- One persistent player whose state drives `components/MiniPlayer` above the tab bar.
-
-Phase 1 ships only the `MiniPlayer` layout (no controls, no network calls).
+Playback lives in `src/features/listen` (D-27, D-28): one `expo-audio` player, songs bundled
+with the app and songs uploaded from the admin panel (audio in Cloudflare R2 through
+short-lived links from the `song-audio` Edge Function, then kept in the app's private storage).

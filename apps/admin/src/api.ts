@@ -1,0 +1,139 @@
+import { rowFromPassage, type BibleReference, type SongPassageRow } from '@lumen/core';
+import type { Database } from '@lumen/types';
+import { supabase } from './supabase';
+
+export type Song = Database['content']['Tables']['songs']['Row'];
+export type SongPassage = Database['content']['Tables']['song_passages']['Row'];
+export type SongFields = Pick<
+  Song,
+  'title' | 'artist' | 'lyrics' | 'rights_holder' | 'licence_source'
+>;
+
+function db() {
+  if (!supabase) throw new Error('not_configured');
+  return supabase;
+}
+
+export async function isAdmin(): Promise<boolean> {
+  const { data, error } = await db().schema('ops').rpc('is_admin');
+  return !error && data === true;
+}
+
+export async function listSongs(): Promise<Song[]> {
+  const { data, error } = await db()
+    .schema('content')
+    .from('songs')
+    .select('*')
+    .order('updated_at', { ascending: false });
+  if (error) throw error;
+  return data;
+}
+
+export async function passagesOf(songId: string): Promise<SongPassage[]> {
+  const { data, error } = await db()
+    .schema('content')
+    .from('song_passages')
+    .select('*')
+    .eq('song_id', songId)
+    .order('created_at');
+  if (error) throw error;
+  return data;
+}
+
+export async function createSong(fields: SongFields): Promise<Song> {
+  const { data, error } = await db()
+    .schema('content')
+    .from('songs')
+    .insert(fields)
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function updateSong(id: string, patch: Partial<Song>): Promise<Song> {
+  const { data, error } = await db()
+    .schema('content')
+    .from('songs')
+    .update(patch)
+    .eq('id', id)
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteSong(id: string): Promise<void> {
+  const { error } = await db().schema('content').from('songs').delete().eq('id', id);
+  if (error) throw error;
+}
+
+export async function addPassage(songId: string, ref: BibleReference): Promise<void> {
+  const row: SongPassageRow = rowFromPassage(ref);
+  const { error } = await db()
+    .schema('content')
+    .from('song_passages')
+    .insert({ song_id: songId, ...row });
+  if (error) throw error;
+}
+
+export async function removePassage(id: string): Promise<void> {
+  const { error } = await db().schema('content').from('song_passages').delete().eq('id', id);
+  if (error) throw error;
+}
+
+/** Seconds of audio in a file, read by the browser. */
+export function audioDuration(file: File): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const audio = new Audio();
+    audio.preload = 'metadata';
+    audio.onloadedmetadata = () => {
+      URL.revokeObjectURL(url);
+      resolve(Math.round(audio.duration));
+    };
+    audio.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('unreadable_audio'));
+    };
+    audio.src = url;
+  });
+}
+
+export class StorageNotReady extends Error {}
+
+/**
+ * Uploads a song file straight to R2 with a 15-minute link from the song-audio Edge Function,
+ * then records it on the song.
+ */
+export async function uploadAudio(
+  song: Song,
+  file: File,
+  onProgress: (percent: number) => void,
+): Promise<Song> {
+  const duration = await audioDuration(file);
+  const { data, error } = await db().functions.invoke<{ url: string; key: string }>('song-audio', {
+    body: { action: 'upload', songId: song.id, fileName: file.name, bytes: file.size },
+  });
+  if (error || !data) {
+    const status = (error as { context?: Response } | null)?.context?.status;
+    if (status === 503) throw new StorageNotReady();
+    throw error ?? new Error('upload_link_failed');
+  }
+  await new Promise<void>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('PUT', data.url);
+    if (file.type) xhr.setRequestHeader('Content-Type', file.type);
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100));
+    };
+    xhr.onload = () => (xhr.status < 300 ? resolve() : reject(new Error(`upload_${xhr.status}`)));
+    xhr.onerror = () => reject(new Error('upload_network'));
+    xhr.send(file);
+  });
+  return updateSong(song.id, {
+    audio_key: data.key,
+    audio_bytes: file.size,
+    duration_seconds: duration,
+  });
+}

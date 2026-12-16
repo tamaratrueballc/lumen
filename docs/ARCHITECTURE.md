@@ -65,10 +65,24 @@ migration de datos) y las pantallas de cuenta muestran un aviso en vez de fallar
 (`store-country.ts` → `pickCountry`), y con `resolveTranslationForCountry` cambia a BSB si la
 traducción elegida está excluida en ese país, mostrando una vez `TranslationNotice`.
 
-## Audio (preparado, no construido)
+## Audio (D-27, D-28)
 
-`src/features/audio/README.md`: Fase 4 con Cloudflare R2 + CDN, HLS y URLs firmadas generadas
-por una Edge Function. El `MiniPlayer` actual es solo maqueta de diseño, sin controles.
+- Un único reproductor `expo-audio` (`src/features/listen/player.ts`) para el mini‑reproductor,
+  la pestaña Listen y la pantalla del reproductor.
+- Canciones incluidas en la app (`assets/music`, construidas desde `content/music`) y canciones
+  del servidor (`server-songs.ts`: `content.songs` + `content.song_passages`, guardadas en
+  AsyncStorage para verlas sin conexión).
+- El audio de las canciones del servidor está en Cloudflare R2. `song-files.ts` pide a la Edge
+  Function `song-audio` una URL firmada (1 h), la reproduce y guarda el archivo en la carpeta
+  privada de la app; la próxima vez suena desde ahí, también sin conexión.
+- `PassageSongs` muestra bajo cada capítulo las canciones que lo cantan, en cualquier libro.
+
+## Panel de administración (`apps/admin`)
+
+Expo web aparte (sin pestañas ni código de la app móvil). Usa `@lumen/core`, `@lumen/i18n`
+(espacio `admin`) y `@lumen/ui-tokens`. Habla con Supabase con la clave pública y la sesión del
+administrador; RLS decide qué puede hacer. La subida va directa del navegador a R2 con la URL
+firmada de `song-audio` (el bucket necesita CORS para `PUT` desde el dominio del panel).
 
 ## Herramientas
 

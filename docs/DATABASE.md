@@ -240,6 +240,41 @@ erDiagram
     timestamptz created_at
     timestamptz updated_at
   }
+  ops__admins {
+    uuid user_id PK,FK
+    text note
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  content__songs {
+    uuid id PK
+    text title
+    text artist
+    text lyrics
+    text audio_key UK
+    integer audio_bytes
+    integer duration_seconds
+    text rights_holder
+    text licence_source
+    text licence
+    text licence_verified_by
+    date licence_verified_at
+    text status
+    timestamptz published_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  content__song_passages {
+    uuid id PK
+    uuid song_id FK
+    text book_code FK
+    smallint start_chapter
+    smallint start_verse
+    smallint end_chapter
+    smallint end_verse
+    timestamptz created_at
+    timestamptz updated_at
+  }
   content__content_licenses ||--o{ content__bible_translations : "license_id"
   content__bible_translations ||--o{ content__bible_books : "translation_id"
   content__canonical_books ||--o{ content__bible_books : "book_code"
@@ -263,6 +298,9 @@ erDiagram
   auth__users ||--o{ private__reading_progress : "user_id"
   content__canonical_books ||--o{ private__reading_progress : "book_code"
   auth__users ||--o{ private__journal_entries : "user_id"
+  auth__users ||--o{ ops__admins : "user_id"
+  content__songs ||--o{ content__song_passages : "song_id"
+  content__canonical_books ||--o{ content__song_passages : "book_code"
 ```
 
 <!-- erd:end -->

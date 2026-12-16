@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
-select plan(8);
+select plan(9);
 
 select is(
   (select array_agg(format('%I.%I', schemaname, tablename) order by 1)
@@ -32,9 +32,12 @@ select is(
   (select array_agg(distinct format('%I.%I(%s)', table_schema, table_name, privilege_type))
      from information_schema.role_table_grants
     where grantee in ('anon', 'authenticated') and table_schema in ('content', 'ops')
-      and privilege_type <> 'SELECT'),
+      and privilege_type <> 'SELECT'
+      -- Admin-panel tables (D-28): authenticated may write, but every write policy requires ops.is_admin().
+      and not (grantee = 'authenticated' and table_schema = 'content'
+               and table_name in ('songs', 'song_passages'))),
   null,
-  'App roles can only read content and ops (writes are for the service role)'
+  'App roles can only read content and ops (writes are for the service role, or admins via RLS)'
 );
 
 select is(
@@ -85,6 +88,16 @@ select is(
       and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) cfg where cfg like 'search_path=%')),
   null,
   'Every SECURITY DEFINER function pins its search_path'
+);
+
+select is(
+  (select array_agg(format('%I.%I:%s', schemaname, tablename, policyname) order by 1)
+     from pg_policies
+    where schemaname = 'content' and tablename in ('songs', 'song_passages')
+      and cmd in ('INSERT', 'UPDATE', 'DELETE')
+      and coalesce(qual, '') || coalesce(with_check, '') not like '%is_admin()%'),
+  null,
+  'Every write policy on admin-panel tables requires ops.is_admin()'
 );
 
 select * from finish();

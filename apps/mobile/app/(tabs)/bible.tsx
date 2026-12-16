@@ -17,7 +17,7 @@ import { Banner, Button, EmptyState, IconButton, Sheet, Text } from '@/component
 import { useAnnotationsStore } from '@/features/bible/annotations-store';
 import { ChapterText } from '@/features/bible/ChapterText';
 import { useNotesStore } from '@/features/bible/notes-store';
-import { PsalmSongs } from '@/features/listen/PsalmSongs';
+import { PassageSongs } from '@/features/listen/PassageSongs';
 import { ChapterStudy } from '@/features/study/ChapterStudy';
 import { ReadingSizeControl } from '@/features/bible/ReadingSizeControl';
 import { useReaderStore } from '@/features/bible/reader-store';
@@ -201,7 +201,7 @@ export default function Bible() {
         )}
 
         {chapter ? <ChapterStudy book={position.book} chapter={position.chapter} /> : null}
-        {chapter ? <PsalmSongs book={position.book} chapter={position.chapter} /> : null}
+        {chapter ? <PassageSongs book={position.book} chapter={position.chapter} /> : null}
 
         {chapter ? (
           <View style={{ flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md }}>

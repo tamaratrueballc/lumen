@@ -46,3 +46,31 @@ jest.mock('expo-audio', () => {
     useAudioPlayerStatus: () => ({ ...status }),
   };
 });
+
+// expo-file-system is native; songs kept on the device are a set of paths in memory.
+jest.mock('expo-file-system', () => {
+  const kept = new Set();
+  const join = (parent, name) => `${parent.uri ?? parent}/${name}`;
+  class Directory {
+    constructor(parent, name) {
+      this.uri = name ? join(parent, name) : String(parent);
+    }
+    get exists() {
+      return true;
+    }
+    create() {}
+  }
+  class File {
+    constructor(parent, name) {
+      this.uri = join(parent, name);
+    }
+    get exists() {
+      return kept.has(this.uri);
+    }
+    static downloadFileAsync = jest.fn(async (_url, file) => {
+      kept.add(file.uri);
+      return file;
+    });
+  }
+  return { __kept: kept, Directory, File, Paths: { document: 'file:///documents' } };
+});

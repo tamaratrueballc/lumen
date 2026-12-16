@@ -131,3 +131,19 @@ religiosos (D-20).
   licencia verificada y licencias bíblicas sin verificar.
 - **Licencias (12/12/2026)**: BSB, WEB y KJV verificadas (Paul). `release:check` ya solo falla
   por los borradores en revisión y por la música (muestra DEMO, sin canciones reales todavía).
+
+## Fase 4: panel de administración y canciones enlazadas a pasajes (16/12/2026)
+
+- **Base de datos (D-28)**: `content.songs`, `content.song_passages`, `ops.admins`,
+  `ops.is_admin()`; pgTAP 119 (8 archivos), incluidas las reglas de quién escribe.
+- **Proyecto Supabase en la nube** (`lumen`, organización «Lumen», París): aplicadas las 11
+  migraciones; avisos de seguridad: ninguno. Función `song-audio` desplegada.
+- **Panel** `apps/admin`: entrar, lista, editor de canción, pasajes, subida a R2, licencia,
+  publicar. Compila para web (`expo export`).
+- **App**: canciones del servidor en Listen y bajo cualquier capítulo del lector; se guardan en
+  la app para escucharlas sin conexión; aviso claro si no hay conexión la primera vez.
+- Pruebas: mobile 339, core +5, editorial +2 (firma SigV4 contra el vector oficial de AWS);
+  `pnpm check` 23/23 en verde.
+- **Falta para subir la primera canción real**: activar R2 (plan gratuito) en Cloudflare,
+  exponer los esquemas `content, private, ops` en la Data API de Supabase, crear la cuenta de
+  Paul y darle permiso de administrador, guardar los secretos de R2 en la función.
