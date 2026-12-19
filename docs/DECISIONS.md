@@ -367,3 +367,15 @@ es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lu
 - Privacidad: `entitlements` guarda solo tienda, producto, prueba sí/no y fecha de fin; entra en
   la exportación de datos (`subscription`, `access`) y se borra con la cuenta. Las invitaciones
   guardan el correo de la persona invitada y, opcionalmente, un nombre.
+
+## D-31 · Política de privacidad 2026-12-19 (19/12/2026)
+
+- Se actualiza la privacidad (no los términos) para lo construido desde el 11/12: diario,
+  acceso a LUMEN Plus (sin datos de pago, que solo ven Apple o Google), **invitaciones**
+  (correo y nombre opcional de la persona invitada; base: interés legítimo; se quitan a
+  petición y las terminadas se limpian), **Cloudflare** como encargado (canciones en Europa
+  occidental), región de Supabase (París) y la frase sobre IA alineada con D-25.
+- El consentimiento de datos religiosos sigue la versión de la privacidad: `2026-12-19`.
+  Migración `20261219110000_privacy_policy_2026_12_19.sql`.
+- Sigue siendo un **borrador pendiente de abogado**; faltan los datos del titular, los plazos de
+  copias y registros, y la sección de suscripciones de los términos antes de cobrar.

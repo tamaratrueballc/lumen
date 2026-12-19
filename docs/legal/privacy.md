@@ -2,7 +2,7 @@
 
 # Privacy Policy
 
-Version 2026-12-11 · last updated 11 December 2026 · **draft — pending review by a lawyer before publication**
+Version 2026-12-19 · last updated 19 December 2026 · **draft — pending review by a lawyer before publication**
 
 ## Who we are
 
@@ -17,7 +17,7 @@ We collect as little as possible and only to provide LUMEN to you.
 - You can use LUMEN without an account. Without an account, your settings stay on your device and we receive nothing about you.
 - We do not sell your data, show advertising or use advertising trackers.
 - We do not use analytics that include anything you write.
-- LUMEN does not use artificial intelligence. Nobody and nothing reads your notes or journal to generate content.
+- The app has no artificial intelligence features. Some explanations and devotionals are first drafted with the help of AI while we write them; a person always reviews them before publication, and the app says so on each one. Your notes and journal are never used for this or read by anyone.
 - Your journal and notes are private by default.
 
 ## What we collect and why
@@ -26,11 +26,15 @@ Account: your email address and a password (we store only a secure hash of it). 
 
 Settings: your chosen Bible translation, reading text size, theme and language. Purpose: to keep the app as you like it on all your devices. Legal basis: contract (art. 6(1)(b)).
 
-Your Bible activity: bookmarks, highlights, notes and reading progress. They are stored as Bible references (book, chapter and verse), and notes also contain the text you write. Purpose: to keep them for you and sync them between your devices. Legal basis: your explicit consent (art. 9(2)(a)), because this information may reveal your religious beliefs (see below), together with our contract with you (art. 6(1)(b)).
+Your Bible activity and journal: bookmarks, highlights, notes, journal entries and reading progress. Bible activity is stored as Bible references (book, chapter and verse); notes and journal entries also contain the text you write. Purpose: to keep them for you and sync them between your devices. Legal basis: your explicit consent (art. 9(2)(a)), because this information may reveal your religious beliefs (see below), together with our contract with you (art. 6(1)(b)).
 
 Consent records: which version of these documents you accepted and when. Purpose: to be able to prove your consent. Legal basis: legal obligation (art. 6(1)(c) and art. 7(1)).
 
-Technical data: when you use your account, our hosting provider processes technical data such as IP address and request logs to deliver the service and keep it secure. These logs are kept for a short time and are not used to profile you. Legal basis: our legitimate interest in running a secure service (art. 6(1)(f)).
+LUMEN Plus access: whether you have LUMEN Plus and until when. If you subscribe through the App Store or Google Play (not available yet), we will store which store, which plan, whether you are in the free trial and when the current period ends, but never your payment details, which only Apple or Google see. Purpose: to give you what your subscription includes. Legal basis: contract (art. 6(1)(b)).
+
+Invitations: we can give a person free access to LUMEN Plus. For that we store the email address the invitation is for and, optionally, a first name or short note to recognise it, and an end date. Only the LUMEN team can see invitations. The invitation only takes effect when that person signs in with that email and has confirmed it. Purpose: to give the invited person access. Legal basis: our legitimate interest in offering free access to people we choose (art. 6(1)(f)). If you were invited and do not want this, write to us and we will remove the invitation.
+
+Technical data: when you use your account or play a song, our hosting providers process technical data such as IP address and request logs to deliver the service and keep it secure. Which songs you play is not sent to us or stored with your account. These logs are kept for a short time and are not used to profile you. Legal basis: our legitimate interest in running a secure service (art. 6(1)(f)).
 
 ## Religious beliefs (special category data)
 
@@ -46,10 +50,11 @@ Some Bible translations cannot be offered in some countries (for example, the Ki
 
 We use a small number of service providers (processors) who act only on our instructions, under data processing agreements:
 
-- Supabase Inc. — database, sign-in and email delivery for account messages. We host your data in a data centre in the European Union [CONFIRM REGION WHEN THE PROJECT IS CREATED].
+- Supabase Inc. — database, sign-in and email delivery for account messages. We host your data in a data centre in the European Union (Paris, France).
+- Cloudflare, Inc. — storage and delivery of the worship songs (in Western Europe) and hosting of our internal tools. When you play a song for the first time, your device downloads it from Cloudflare.
 - Apple and Google — when you download LUMEN or, in the future, buy a subscription through their stores, they process data under their own privacy policies.
 
-We will update this list before adding any other provider (for example for audio delivery or subscriptions) and tell you about relevant changes.
+We will update this list before adding any other provider (for example RevenueCat, to manage subscriptions bought in the stores) and tell you about relevant changes.
 
 ## International transfers
 
@@ -57,7 +62,9 @@ Your data is stored in the European Union. Some of our providers are based in th
 
 ## How long we keep your data
 
-We keep your account data until you delete your account. When you delete it, your account and everything linked to it (settings, bookmarks, highlights, notes, reading progress and consent records) is erased from our database at once. Copies in our provider's backups are overwritten within [BACKUP RETENTION, e.g. 30] days.
+We keep your account data until you delete your account. When you delete it, your account and everything linked to it (settings, bookmarks, highlights, notes, journal, reading progress, LUMEN Plus records and consent records) is erased from our database at once. Copies in our provider's backups are overwritten within [BACKUP RETENTION, e.g. 30] days.
+
+Invitations are kept until we remove them or you ask us to; we remove ended invitations regularly.
 
 Technical logs are kept for no longer than [LOG RETENTION, e.g. 30] days.
 
