@@ -80,7 +80,7 @@ describe('LUMEN Plus', () => {
     const row = screen.getByRole('button', { name: /DEMO · Test tone.*LUMEN Plus/ });
     await fireEvent.press(row);
     expect(audio.__mockPlayer.play).not.toHaveBeenCalled();
-    expect(mockPush).toHaveBeenCalledWith('/subscribe');
+    expect(mockPush).toHaveBeenCalledWith('/subscribe?song=demo-test-tone');
   });
 
   it('shows a way to LUMEN Plus when the server refuses a song', async () => {

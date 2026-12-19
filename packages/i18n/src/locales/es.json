@@ -125,6 +125,32 @@
     "offlineTitle": "Sin conexión",
     "offlineBody": "Se muestra tu acceso según la última comprobación.",
     "errorTitle": "No se pudo comprobar tu acceso",
-    "errorBody": "Revisa la conexión y vuelve a intentarlo."
+    "errorBody": "Revisa la conexión y vuelve a intentarlo.",
+    "unlockTitle": "Gratis hoy",
+    "unlockWhatSong": "esta canción",
+    "unlockWhatStudy": "este texto",
+    "unlockBody": "Cada día puedes abrir gratis una canción o un texto de estudio. Si eliges {{what}}, queda abierto hasta el final del día.",
+    "unlockAction": "Abrir {{what}} gratis hoy",
+    "unlockNeedsAccount": "Con una cuenta gratuita puedes abrir una canción o un texto de estudio cada día, sin LUMEN Plus.",
+    "createFreeAccount": "Crear una cuenta gratuita",
+    "unlockUsedTitle": "Ya has usado la elección gratis de hoy",
+    "unlockUsedSong": "Hoy elegiste una canción. Vuelve mañana para otra elección gratis.",
+    "unlockUsedStudy": "Hoy elegiste un texto de estudio. Vuelve mañana para otra elección gratis.",
+    "unlockFailedTitle": "No se pudo abrir",
+    "unlockFailedBody": "Revisa la conexión y vuelve a intentarlo.",
+    "unlockOffline": "Conéctate a internet para usar la elección gratis de hoy.",
+    "songLocked": "«{{title}}» está en LUMEN Plus.",
+    "plan": {
+      "monthly": "Mensual",
+      "yearly": "Anual"
+    },
+    "price": {
+      "monthly": "{{price}} al mes",
+      "yearly": "{{price}} al año"
+    },
+    "perMonth": "Solo {{price}} al mes",
+    "save": "Ahorra un {{percent}} %",
+    "pricesNote": "Precios en euros; App Store o Google Play muestran el precio de tu país.",
+    "free4": "Con una cuenta gratuita, una canción o un texto de estudio a elegir cada día"
   }
 }

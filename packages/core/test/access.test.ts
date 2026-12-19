@@ -5,6 +5,10 @@ import {
   accessNow,
   canOpenEditorial,
   canPlayTrack,
+  canUnlockToday,
+  PLANS,
+  formatPlanPrice,
+  todaysUnlock,
   devotionalForDate,
   type EditorialItem,
 } from '../src';
@@ -93,8 +97,56 @@ describe('what opens without a subscription', () => {
   });
 
   it('plays free samples for everyone and other songs for subscribers', () => {
-    expect(canPlayTrack({ freeSample: true }, NO_ACCESS)).toBe(true);
-    expect(canPlayTrack({}, NO_ACCESS)).toBe(false);
-    expect(canPlayTrack({}, { premium: true, source: 'admin' })).toBe(true);
+    expect(canPlayTrack({ id: 's', freeSample: true }, NO_ACCESS, today)).toBe(true);
+    expect(canPlayTrack({ id: 's' }, NO_ACCESS, today)).toBe(false);
+    expect(canPlayTrack({ id: 's' }, { premium: true, source: 'admin' }, today)).toBe(true);
+  });
+
+  it('opens the one song or study text unlocked today, and only today', () => {
+    const song = {
+      ...NO_ACCESS,
+      unlocks: [{ date: '2026-12-20', kind: 'song' as const, id: 's' }],
+    };
+    expect(canPlayTrack({ id: 's' }, song, today)).toBe(true);
+    expect(canPlayTrack({ id: 't' }, song, today)).toBe(false);
+    expect(canPlayTrack({ id: 's' }, song, new Date(2026, 11, 21))).toBe(false);
+    expect(canUnlockToday(song, today)).toBe(false);
+    expect(canUnlockToday(song, new Date(2026, 11, 21))).toBe(true);
+    expect(canUnlockToday({ premium: true, source: 'admin' }, today)).toBe(false);
+    const study = {
+      ...NO_ACCESS,
+      unlocks: [{ date: '2026-12-20', kind: 'study' as const, id: 'e' }],
+    };
+    expect(canOpenEditorial(explanation, study, today, all)).toBe(true);
+    expect(canOpenEditorial(other, study, today, all)).toBe(false);
+    expect(todaysUnlock(study, today)?.id).toBe('e');
+  });
+
+  it('keeps unlocks from the server, also without LUMEN Plus', () => {
+    const unlocks = [{ date: '2026-12-20', kind: 'study', id: 'e' }];
+    expect(accessFromServer({ premium: false, source: null, unlocks })).toEqual({
+      ...NO_ACCESS,
+      unlocks,
+    });
+    expect(accessFromServer({ premium: false, source: null, unlocks: [] })).toEqual(NO_ACCESS);
+    expect(
+      accessFromServer({
+        premium: false,
+        source: null,
+        unlocks: [{ date: 'x', kind: 'song', id: 's' }],
+      }),
+    ).toEqual(NO_ACCESS);
+  });
+});
+
+describe('plans', () => {
+  it('offers the yearly plan a third cheaper than paying monthly', () => {
+    const yearly = PLANS.find((p) => p.id === 'yearly')!;
+    expect(yearly.price).toBe(3999);
+    expect(yearly.savingPercent).toBe(33);
+    expect(yearly.perMonth).toBe(333);
+    expect(PLANS.find((p) => p.id === 'monthly')!.price).toBe(499);
+    expect(formatPlanPrice(3999, 'en')).toBe('€39.99');
+    expect(formatPlanPrice(3999, 'es').replace(/\s/g, ' ')).toBe('39,99 €');
   });
 });

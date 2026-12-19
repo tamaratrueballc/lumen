@@ -613,6 +613,7 @@ export type Database = {
     };
     Functions: {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      can_play_song: { Args: { p_song_id: string }; Returns: boolean };
       my_access: { Args: Record<PropertyKey, never>; Returns: Json };
     };
     Enums: {
@@ -721,6 +722,37 @@ export type Database = {
           end_verse?: number;
           id?: string;
           start_verse?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      daily_unlocks: {
+        Row: {
+          created_at: string;
+          id: string;
+          item_id: string;
+          item_kind: 'song' | 'study';
+          unlock_date: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          item_id: string;
+          item_kind: 'song' | 'study';
+          unlock_date: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          item_id?: string;
+          item_kind?: 'song' | 'study';
+          unlock_date?: string;
           updated_at?: string;
           user_id?: string;
         };
@@ -922,6 +954,10 @@ export type Database = {
     Functions: {
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
+      unlock_today: {
+        Args: { p_date: string; p_kind: 'song' | 'study'; p_item_id: string };
+        Returns: Json;
+      };
     };
     Enums: {
       [_ in never]: never;

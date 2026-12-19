@@ -379,3 +379,20 @@ es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lu
   Migración `20261219110000_privacy_policy_2026_12_19.sql`.
 - Sigue siendo un **borrador pendiente de abogado**; faltan los datos del titular, los plazos de
   copias y registros, y la sección de suscripciones de los términos antes de cobrar.
+
+## D-32 · Elección gratis diaria y plan anual (19/12/2026, aprobado por la propietaria)
+
+- **Elección gratis diaria**: con una cuenta gratuita, cada día se puede abrir **una canción o
+  un texto de estudio** a elegir, hasta el final de ese día. Sin anuncios (se descartaron:
+  privacidad, contenido no controlado, poco ingreso). Hace falta cuenta para que el servidor
+  pueda dar la canción y nadie se lo salte; además anima a registrarse.
+- `private.daily_unlocks` (una fila por persona y día; nadie la cambia ni la borra para elegir
+  otra vez) y `private.unlock_today(fecha, tipo, id)`: la fecha es el día de la persona, aceptada
+  si está a un día como mucho de la del servidor (husos horarios). Las elecciones de hace más de
+  dos días se borran al hacer la siguiente (datos mínimos). `ops.my_access()` las devuelve y
+  `ops.can_play_song()` (que usa `song-audio`) las tiene en cuenta.
+- Los textos de estudio van dentro de la app: la elección de un texto la aplica la app.
+- **Planes**: mensual 4,99 € y anual 39,99 € (un 33 % menos, 3,33 € al mes), ambos con 7 días
+  gratis. Se muestran en la pantalla LUMEN Plus (`packages/core/src/access/plans.ts`) sin botón
+  de compra hasta que estén las tiendas; allí cada país tendrá su precio.
+- La privacidad 2026-12-19 (borrador, aún sin publicar) incluye la elección diaria.

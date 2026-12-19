@@ -12,6 +12,7 @@ import { useItemSubtitle } from '@/features/study/EditorialList';
 import { ReviewSignature } from '@/features/study/ReviewSignature';
 import { useAccess } from '@/features/paywall/access';
 import { PlusLock } from '@/features/paywall/PlusLock';
+import { DailyUnlockCard } from '@/features/paywall/DailyUnlockCard';
 
 /** One explanation, book introduction or devotional, with who wrote and reviewed it. */
 export default function ArticleScreen() {
@@ -91,6 +92,7 @@ export default function ArticleScreen() {
               item.kind === 'devotional' ? 'plus.lockedDevotionalBody' : 'plus.lockedArticleBody',
             )}
           />
+          <DailyUnlockCard kind="study" id={item.id} />
         </>
       )}
 

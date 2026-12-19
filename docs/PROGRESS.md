@@ -176,3 +176,11 @@ religiosos (D-20).
 - Pendiente: cobro real con
   RevenueCat + tiendas (requiere autorización); añadir RevenueCat a la privacidad y la sección
   de suscripciones a los términos antes de cobrar.
+
+## Más allá de la Fase 5: lo que la competencia no tiene (19/12/2026)
+
+Orden aprobado: 1) elección gratis diaria y plan anual; 2) letra sincronizada con el versículo; 3) recorrido de los Salmos; 4) diario cifrado de extremo a extremo.
+
+- **1. Hecho (D-32)**: migración `20261219120000_daily_unlock.sql`, pgTAP 151 (10 archivos);
+  `song-audio` usa `ops.can_play_song()`; tarjeta «Gratis hoy» en canciones y textos
+  bloqueados; planes mensual y anual en la pantalla LUMEN Plus. Mobile 397 pruebas.

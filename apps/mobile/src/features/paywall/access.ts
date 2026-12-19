@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import {
@@ -9,7 +9,9 @@ import {
   accessFromServer,
   accessNow,
   canPlayTrack,
+  localDateKey,
   type Access,
+  type DailyUnlock,
   type MusicTrack,
 } from '@lumen/core';
 import { supabase } from '@/lib/supabase';
@@ -82,7 +84,7 @@ export const SUBSCRIBE_HREF = '/subscribe' as const;
 /** Whether a song plays with the current access. */
 export function useCanPlay(): (track: MusicTrack) => boolean {
   const access = useAccess();
-  return (track) => canPlayTrack(track, access);
+  return (track) => canPlayTrack(track, access, new Date());
 }
 
 /** Starts a song and opens the player, or opens LUMEN Plus when the song is not included. */
@@ -90,10 +92,36 @@ export function useOpenSong(): (track: MusicTrack) => void {
   const canPlay = useCanPlay();
   return (track) => {
     if (!canPlay(track)) {
-      router.push(SUBSCRIBE_HREF);
+      router.push(`${SUBSCRIBE_HREF}?song=${encodeURIComponent(track.id)}`);
       return;
     }
     void playTrack(track);
     router.push('/player');
   };
+}
+
+/**
+ * Uses today's free unlock (D-32) on a song or study text. Needs a (free) account; the server
+ * keeps the first choice of the day, and the answer says which one that is.
+ */
+export function useUnlockToday() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (item: { kind: DailyUnlock['kind']; id: string }): Promise<DailyUnlock> => {
+      if (!supabase) throw new Error('unavailable');
+      const { data, error } = await supabase.schema('private').rpc('unlock_today', {
+        p_date: localDateKey(new Date()),
+        p_kind: item.kind,
+        p_item_id: item.id,
+      });
+      if (error) throw error;
+      return data as unknown as DailyUnlock;
+    },
+    onSuccess: (unlock) => {
+      const { userId, access, set } = useAccessStore.getState();
+      const others = (access.unlocks ?? []).filter((u) => u.date !== unlock.date);
+      set(userId, { ...access, unlocks: [...others, unlock] });
+      void queryClient.invalidateQueries({ queryKey: ['access'] });
+    },
+  });
 }

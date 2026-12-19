@@ -23,5 +23,5 @@ headers `content-type`.
 `tools/editorial/test/presign.test.ts` against AWS's published example.
 
 Subscription check (Phase 5, D-30): `play` answers 403 `subscription_required` unless the
-song is a free sample or `ops.my_access()` says the caller has access (store subscription,
-invitation or admin).
+song is a free sample, the caller has LUMEN Plus (store subscription, invitation or admin) or
+unlocked that song today (D-32); `ops.can_play_song()` decides.

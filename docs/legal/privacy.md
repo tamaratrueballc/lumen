@@ -34,6 +34,8 @@ LUMEN Plus access: whether you have LUMEN Plus and until when. If you subscribe 
 
 Invitations: we can give a person free access to LUMEN Plus. For that we store the email address the invitation is for and, optionally, a first name or short note to recognise it, and an end date. Only the LUMEN team can see invitations. The invitation only takes effect when that person signs in with that email and has confirmed it. Purpose: to give the invited person access. Legal basis: our legitimate interest in offering free access to people we choose (art. 6(1)(f)). If you were invited and do not want this, write to us and we will remove the invitation.
 
+Free daily choice: with a free account you can open one song or study text each day. We store which one you chose and the day, only to give it to you; choices older than two days are deleted. Legal basis: contract (art. 6(1)(b)).
+
 Technical data: when you use your account or play a song, our hosting providers process technical data such as IP address and request logs to deliver the service and keep it secure. Which songs you play is not sent to us or stored with your account. These logs are kept for a short time and are not used to profile you. Legal basis: our legitimate interest in running a secure service (art. 6(1)(f)).
 
 ## Religious beliefs (special category data)

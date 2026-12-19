@@ -557,7 +557,7 @@
     "lockedHint": "Comes with LUMEN Plus. Opens the LUMEN Plus page.",
     "lockedArticleTitle": "Read it with LUMEN Plus",
     "lockedArticleBody": "Every explanation comes with LUMEN Plus. Book introductions and the devotional of the day are free for everyone.",
-    "lockedDevotionalBody": "Earlier devotionals come with LUMEN Plus. Today's devotional is free for everyone.",
+    "lockedDevotionalBody": "Earlier devotionals come with LUMEN Plus. Today’s devotional is free for everyone.",
     "lockedSongTitle": "This song comes with LUMEN Plus",
     "lockedSongBody": "Songs marked “Free to play” are open to everyone.",
     "statusActive": "Active",
@@ -574,7 +574,7 @@
     "included1": "Every worship song, also without a connection once played",
     "included2": "Every explanation of the Bible, written by people and reviewed",
     "included3": "Every earlier devotional",
-    "trial": "The first 7 days are free. You can cancel at any time in your phone's settings.",
+    "trial": "The first 7 days are free. You can cancel at any time in your phone’s settings.",
     "freeTitle": "Always free",
     "free1": "The whole Bible in several translations, with search",
     "free2": "Highlights, favourites, notes and your private journal",
@@ -585,6 +585,32 @@
     "offlineTitle": "No connection",
     "offlineBody": "This shows your access as last checked.",
     "errorTitle": "Could not check your access",
-    "errorBody": "Check your connection and try again."
+    "errorBody": "Check your connection and try again.",
+    "unlockTitle": "Free today",
+    "unlockWhatSong": "this song",
+    "unlockWhatStudy": "this text",
+    "unlockBody": "Each day you can open one song or one study text for free. If you choose {{what}}, it stays open until the end of the day.",
+    "unlockAction": "Open {{what}} free today",
+    "unlockNeedsAccount": "With a free account you can open one song or one study text each day, without LUMEN Plus.",
+    "createFreeAccount": "Create a free account",
+    "unlockUsedTitle": "Today’s free choice is used",
+    "unlockUsedSong": "You chose a song today. Come back tomorrow for another free choice.",
+    "unlockUsedStudy": "You chose a study text today. Come back tomorrow for another free choice.",
+    "unlockFailedTitle": "Could not open it",
+    "unlockFailedBody": "Check your connection and try again.",
+    "unlockOffline": "Connect to the internet to use today’s free choice.",
+    "songLocked": "“{{title}}” comes with LUMEN Plus.",
+    "plan": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "price": {
+      "monthly": "{{price}} a month",
+      "yearly": "{{price}} a year"
+    },
+    "perMonth": "Just {{price}} a month",
+    "save": "Save {{percent}}%",
+    "pricesNote": "Prices in euros; the App Store or Google Play show the price in your country.",
+    "free4": "With a free account, one song or study text of your choice each day"
   }
 }

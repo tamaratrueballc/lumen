@@ -1,8 +1,8 @@
 import { View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react-native';
-import type { Access } from '@lumen/core';
+import { PLANS, formatPlanPrice, type Access } from '@lumen/core';
 import { icon as iconTokens, radii, spacing } from '@lumen/ui-tokens';
 import {
   Artwork,
@@ -15,7 +15,9 @@ import {
   Text,
 } from '@/components';
 import { useSession } from '@/features/account/auth';
+import { findTrack, playTrack } from '@/features/listen/player';
 import { useAccess, useAccessSync } from '@/features/paywall/access';
+import { DailyUnlockCard } from '@/features/paywall/DailyUnlockCard';
 import { isBackendConfigured } from '@/lib/env';
 import { useIsOffline } from '@/lib/network';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -27,6 +29,8 @@ import { useTheme } from '@/theme/ThemeProvider';
  */
 export default function SubscribeScreen() {
   const { t } = useTranslation();
+  const { song: songId } = useLocalSearchParams<{ song?: string }>();
+  const song = findTrack(songId);
   const { session, loading } = useSession();
   const userId = session?.user.id ?? null;
   const query = useAccessSync(loading ? undefined : userId);
@@ -79,6 +83,22 @@ export default function SubscribeScreen() {
         <Banner tone="info" title={t('plus.soonTitle')} body={t('plus.soonBody')} />
       )}
 
+      {song && !access.premium ? (
+        <View style={{ gap: spacing.sm }}>
+          <Text variant="body">{t('plus.songLocked', { title: song.title })}</Text>
+          <DailyUnlockCard
+            kind="song"
+            id={song.id}
+            onUnlocked={() => {
+              void playTrack(song);
+              router.replace('/player');
+            }}
+          />
+        </View>
+      ) : null}
+
+      <Plans />
+
       <Benefits
         title={t('plus.includedTitle')}
         lines={[t('plus.included1'), t('plus.included2'), t('plus.included3')]}
@@ -88,7 +108,7 @@ export default function SubscribeScreen() {
       </Text>
       <Benefits
         title={t('plus.freeTitle')}
-        lines={[t('plus.free1'), t('plus.free2'), t('plus.free3')]}
+        lines={[t('plus.free1'), t('plus.free2'), t('plus.free3'), t('plus.free4')]}
       />
 
       {!checking && !access.premium && isBackendConfigured ? (
@@ -157,6 +177,38 @@ function Benefits({ title, lines }: { title: string; lines: string[] }) {
           </Text>
         </View>
       ))}
+    </View>
+  );
+}
+
+function Plans() {
+  const { t, i18n } = useTranslation();
+  const { colors } = useTheme();
+  return (
+    <View style={{ gap: spacing.sm }}>
+      {PLANS.map((plan) => (
+        <Card key={plan.id} style={{ gap: spacing.xxs }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
+            <Text variant="bodyStrong">{t(`plus.plan.${plan.id}`)}</Text>
+            {plan.savingPercent ? (
+              <Text variant="label" style={{ color: colors.primary }}>
+                {t('plus.save', { percent: plan.savingPercent })}
+              </Text>
+            ) : null}
+          </View>
+          <Text variant="heading">
+            {t(`plus.price.${plan.id}`, { price: formatPlanPrice(plan.price, i18n.language) })}
+          </Text>
+          {plan.perMonth ? (
+            <Text variant="caption" tone="secondary">
+              {t('plus.perMonth', { price: formatPlanPrice(plan.perMonth, i18n.language) })}
+            </Text>
+          ) : null}
+        </Card>
+      ))}
+      <Text variant="caption" tone="secondary">
+        {t('plus.pricesNote')}
+      </Text>
     </View>
   );
 }
