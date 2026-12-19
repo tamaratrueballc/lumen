@@ -84,6 +84,13 @@ Expo web aparte (sin pestañas ni código de la app móvil). Usa `@lumen/core`, 
 administrador; RLS decide qué puede hacer. La subida va directa del navegador a R2 con la URL
 firmada de `song-audio` (el bucket necesita CORS para `PUT` desde el dominio del panel).
 
+## LUMEN Plus (D-30)
+
+`ops.my_access()` decide (suscripción de tienda, invitación por correo confirmado o
+administrador). Reglas puras en `packages/core/src/access`; en la app,
+`src/features/paywall/access.ts` (estado guardado, `useAccess`, `useOpenSong`) y `PlusLock`;
+pantalla `app/subscribe.tsx`. `song-audio` repite la comprobación en el servidor.
+
 ## Herramientas
 
 `tools/import-bible` (Node + `pg`): descarga → parsea USFM → valida contra `@lumen/core` →

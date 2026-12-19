@@ -9,6 +9,7 @@ import {
   NotebookPen,
   Settings,
   ShieldCheck,
+  Sparkles,
   UserRound,
 } from 'lucide-react-native';
 import { spacing } from '@lumen/ui-tokens';
@@ -26,6 +27,7 @@ import { signOut, useSession } from '@/features/account/auth';
 import { activeEntries, useAnnotationsStore } from '@/features/bible/annotations-store';
 import { useNotesStore } from '@/features/bible/notes-store';
 import { journalList, useJournalStore } from '@/features/journal/journal-store';
+import { useAccess } from '@/features/paywall/access';
 import { isBackendConfigured } from '@/lib/env';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -40,6 +42,7 @@ export default function MyFaith() {
   );
   const noteCount = useNotesStore((s) => activeEntries(s.notes).length);
   const entryCount = useJournalStore((s) => journalList(s.entries).length);
+  const plus = useAccess().premium;
 
   return (
     <Screen>
@@ -140,6 +143,13 @@ export default function MyFaith() {
           <Text variant="body">{t('myFaith.dailyMomentBody')}</Text>
         </Card>
       </View>
+
+      <ListItem
+        icon={Sparkles}
+        title={t('plus.title')}
+        value={plus ? t('plus.statusActive') : t('plus.statusFree')}
+        onPress={() => router.push('/subscribe')}
+      />
 
       <ListItem
         icon={ShieldCheck}

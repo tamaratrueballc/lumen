@@ -5,6 +5,7 @@ import type { Session } from '@supabase/supabase-js';
 import { spacing } from '@lumen/ui-tokens';
 import { isAdmin } from './api';
 import { i18n } from './i18n';
+import { Invitations } from './Invitations';
 import { SignIn } from './SignIn';
 import { SongEditor } from './SongEditor';
 import { SongList } from './SongList';
@@ -29,6 +30,7 @@ function Shell() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [checked, setChecked] = useState<{ userId: string; admin: boolean } | null>(null);
   const [open, setOpen] = useState<string | 'new' | null>(null);
+  const [section, setSection] = useState<'songs' | 'invitations'>('songs');
 
   useEffect(() => {
     if (!supabase) return;
@@ -101,14 +103,35 @@ function Shell() {
         <Card>
           <Text tone="error">{t('admin.notAdmin')}</Text>
         </Card>
-      ) : open ? (
-        <SongEditor
-          songId={open === 'new' ? null : open}
-          onClose={() => setOpen(null)}
-          onCreated={setOpen}
-        />
       ) : (
-        <SongList onOpen={setOpen} />
+        <>
+          <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>
+            <Button
+              label={t('admin.sectionSongs')}
+              variant={section === 'songs' ? 'primary' : 'secondary'}
+              onPress={() => setSection('songs')}
+            />
+            <Button
+              label={t('admin.sectionInvitations')}
+              variant={section === 'invitations' ? 'primary' : 'secondary'}
+              onPress={() => {
+                setOpen(null);
+                setSection('invitations');
+              }}
+            />
+          </View>
+          {section === 'invitations' ? (
+            <Invitations />
+          ) : open ? (
+            <SongEditor
+              songId={open === 'new' ? null : open}
+              onClose={() => setOpen(null)}
+              onCreated={setOpen}
+            />
+          ) : (
+            <SongList onOpen={setOpen} />
+          )}
+        </>
       )}
     </Page>
   );

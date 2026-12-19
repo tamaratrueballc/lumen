@@ -20,6 +20,7 @@ import { useSettingsSync } from '@/features/account/settings-sync';
 import { useAnnotationsSync } from '@/features/bible/annotations-sync';
 import { useNotesSync } from '@/features/bible/notes-sync';
 import { useJournalSync } from '@/features/journal/journal-sync';
+import { useAccessSync } from '@/features/paywall/access';
 import { initI18n } from '@/lib/i18n';
 import { queryClient } from '@/lib/query-client';
 import { useSettingsHydrated } from '@/lib/settings-store';
@@ -31,11 +32,12 @@ const i18n = initI18n();
 function AppShell() {
   const { scheme, colors } = useTheme();
   const hydrated = useSettingsHydrated();
-  const { session } = useSession();
+  const { session, loading: sessionLoading } = useSession();
   useSettingsSync(session?.user.id ?? null);
   useAnnotationsSync(session?.user.id ?? null);
   useNotesSync(session?.user.id ?? null);
   useJournalSync(session?.user.id ?? null);
+  useAccessSync(sessionLoading ? undefined : (session?.user.id ?? null));
   useEnforceTranslationCountryRule(hydrated);
   return (
     <>

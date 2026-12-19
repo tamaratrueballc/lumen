@@ -263,6 +263,7 @@ erDiagram
     timestamptz published_at
     timestamptz created_at
     timestamptz updated_at
+    boolean free_sample
   }
   content__song_passages {
     uuid id PK
@@ -272,6 +273,25 @@ erDiagram
     smallint start_verse
     smallint end_chapter
     smallint end_verse
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  private__entitlements {
+    uuid id PK
+    uuid user_id FK,UK
+    text store
+    text product_id
+    text period
+    timestamptz expires_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  ops__access_grants {
+    uuid id PK
+    text email UK
+    text note
+    date ends_on
+    uuid granted_by FK
     timestamptz created_at
     timestamptz updated_at
   }
@@ -301,6 +321,8 @@ erDiagram
   auth__users ||--o{ ops__admins : "user_id"
   content__songs ||--o{ content__song_passages : "song_id"
   content__canonical_books ||--o{ content__song_passages : "book_code"
+  auth__users ||--o{ private__entitlements : "user_id"
+  auth__users ||--o{ ops__access_grants : "granted_by"
 ```
 
 <!-- erd:end -->

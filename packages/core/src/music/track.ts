@@ -43,6 +43,8 @@ export interface MusicTrack {
   remote?: true;
   /** Every passage the song sings, when there is more than one (`passage` is the first). */
   passages?: BibleReference[];
+  /** Plays for everyone, also without a subscription (D-30). */
+  freeSample?: true;
 }
 
 export interface MusicBundle {

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { panelLanguage } from './i18n';
-import { lyricsProblem, missingForPublish, today } from './rules';
+import {
+  invitationProblem,
+  lyricsProblem,
+  missingForPublish,
+  normaliseEmail,
+  today,
+} from './rules';
 
 describe('admin rules', () => {
   it('lists what a song needs before publishing', () => {
@@ -24,5 +30,17 @@ describe('admin rules', () => {
     expect(today(new Date(2026, 11, 16, 23, 30))).toBe('2026-12-16');
     expect(panelLanguage(['es-ES', 'en'])).toBe('es');
     expect(panelLanguage(['en-GB'])).toBe('en');
+  });
+
+  it('checks invitations before saving them', () => {
+    const now = new Date(2026, 11, 19, 10);
+    expect(normaliseEmail('  Friend@Example.COM ')).toBe('friend@example.com');
+    expect(invitationProblem('friend@example.com', '', now)).toBeNull();
+    expect(invitationProblem('Friend@Example.com', '2027-06-30', now)).toBeNull();
+    expect(invitationProblem('friend@example.com', '2026-12-19', now)).toBeNull();
+    expect(invitationProblem('not-an-email', '', now)).toBe('email');
+    expect(invitationProblem('friend@example.com', '30/06/2027', now)).toBe('date');
+    expect(invitationProblem('friend@example.com', '2027-02-30', now)).toBe('date');
+    expect(invitationProblem('friend@example.com', '2026-12-18', now)).toBe('past');
   });
 });

@@ -24,6 +24,7 @@ import {
   togglePlay,
   useNowPlaying,
 } from '@/features/listen/player';
+import { SUBSCRIBE_HREF } from '@/features/paywall/access';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** The song playing: controls, the psalm it sings, and its words. */
@@ -74,7 +75,14 @@ export default function PlayerScreen() {
         />
       ) : null}
 
-      {sourceError ? (
+      {sourceError === 'locked' ? (
+        <Banner
+          tone="info"
+          title={t('plus.lockedSongTitle')}
+          body={t('plus.lockedSongBody')}
+          action={{ label: t('plus.see'), onPress: () => router.push(SUBSCRIBE_HREF) }}
+        />
+      ) : sourceError ? (
         <Banner
           tone="warning"
           title={t(sourceError === 'offline' ? 'player.offlineTitle' : 'player.unavailableTitle')}
@@ -163,7 +171,13 @@ export default function PlayerScreen() {
           }
           accessibilityState={{ busy: loading }}
           disabled={loading}
-          onPress={() => (sourceError ? playTrack(track) : togglePlay(playing))}
+          onPress={() =>
+            sourceError === 'locked'
+              ? router.push(SUBSCRIBE_HREF)
+              : sourceError
+                ? playTrack(track)
+                : togglePlay(playing)
+          }
           style={({ pressed }) => ({
             width: touchTarget + 24,
             height: touchTarget + 24,

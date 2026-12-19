@@ -2,11 +2,18 @@ import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, Library, Sunrise, type LucideIcon } from 'lucide-react-native';
-import { formatReference, getBook, type EditorialItem, type EditorialKind } from '@lumen/core';
+import {
+  canOpenEditorial,
+  formatReference,
+  getBook,
+  type EditorialItem,
+  type EditorialKind,
+} from '@lumen/core';
 import { spacing } from '@lumen/ui-tokens';
 import { ListItem } from '@/components';
 import { useTheme } from '@/theme/ThemeProvider';
-import { articleHref } from './content';
+import { useAccess } from '@/features/paywall/access';
+import { EDITORIAL, articleHref } from './content';
 
 export const KIND_ICONS: Record<EditorialKind, LucideIcon> = {
   explanation: BookOpen,
@@ -33,6 +40,8 @@ export function EditorialList({ items }: { items: readonly EditorialItem[] }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const subtitle = useItemSubtitle();
+  const access = useAccess();
+  const today = new Date();
   return (
     <View>
       {items.map((item, i) => (
@@ -47,7 +56,11 @@ export function EditorialList({ items }: { items: readonly EditorialItem[] }) {
           <ListItem
             icon={KIND_ICONS[item.kind]}
             title={item.title}
-            subtitle={subtitle(item)}
+            subtitle={
+              canOpenEditorial(item, access, today, EDITORIAL.items)
+                ? subtitle(item)
+                : t('common.pair', { first: t('plus.badge'), second: subtitle(item) })
+            }
             accessibilityHint={t('study.openHint')}
             onPress={() => router.push(articleHref(item.id))}
           />

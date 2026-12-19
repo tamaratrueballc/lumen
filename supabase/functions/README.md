@@ -22,5 +22,6 @@ headers `content-type`.
 `_shared/presign.ts` signs the links (AWS Signature V4, Web Crypto only); it is tested in
 `tools/editorial/test/presign.test.ts` against AWS's published example.
 
-Subscription check: when subscriptions exist (Phase 5), `play` will also require an active
-subscription.
+Subscription check (Phase 5, D-30): `play` answers 403 `subscription_required` unless the
+song is a free sample or `ops.my_access()` says the caller has access (store subscription,
+invitation or admin).

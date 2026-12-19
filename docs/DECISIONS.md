@@ -339,3 +339,31 @@ es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lu
   (destino `worker`, cubre workers.dev y versiones), política «Owner only» con código por correo.
   Las URL de versiones (`preview_urls`) están desactivadas. Workers Builds la recompila con cada
   cambio en `apps/mobile`, `packages` o `content` de `main`.
+
+## D-30 · LUMEN Plus: qué es gratis y qué es de suscripción (19/12/2026, aprobado por la propietaria)
+
+- **Siempre gratis**: la Biblia (todas las traducciones), búsqueda, subrayados, favoritos,
+  notas y diario privado; las introducciones a los libros y el devocional del día.
+- **LUMEN Plus**: todas las canciones (salvo las marcadas «muestra gratis» en el panel), todas
+  las explicaciones y los devocionales anteriores. Prueba gratis de **7 días** (se configura en
+  las tiendas).
+- **Quién tiene acceso** lo decide el servidor, `ops.my_access()`: una suscripción de tienda
+  (`private.entitlements`, una fila por persona, solo la escribe el servidor), una
+  **invitación** (`ops.access_grants`, por correo, con fecha de fin opcional; solo cuenta con el
+  correo confirmado, para que nadie la use registrándose con un correo ajeno) o ser
+  administrador. Solo los administradores ven y gestionan invitaciones (panel → Invitaciones).
+- **Canciones**: la función `song-audio` solo da el enlace si la canción es muestra gratis o la
+  persona tiene acceso (403 `subscription_required` si no). Las copias ya guardadas en el móvil
+  solo se reproducen si la app ve acceso.
+- **Explicaciones y devocionales** van dentro de la app (D-24): el bloqueo es de la app, no del
+  servidor. Se acepta, como en cualquier app con contenido incluido.
+- La app guarda la última respuesta del servidor para funcionar sin conexión hasta que el acceso
+  habría terminado (`accessNow`); al cerrar sesión o entrar otra persona se borra al momento.
+- **Sin cobro todavía**: RevenueCat, Apple Developer y Google Play son de pago o requieren
+  cuentas no autorizadas. La pantalla LUMEN Plus explica qué incluye y que las suscripciones
+  abren pronto; **no hay botón de compra** (nada de botones muertos). Cuando se autoricen,
+  RevenueCat escribirá `private.entitlements` mediante un webhook (Edge Function, rol de
+  servicio) y la app añadirá el botón de compra y «Restaurar compras».
+- Privacidad: `entitlements` guarda solo tienda, producto, prueba sí/no y fecha de fin; entra en
+  la exportación de datos (`subscription`, `access`) y se borra con la cuenta. Las invitaciones
+  guardan el correo de la persona invitada y, opcionalmente, un nombre.

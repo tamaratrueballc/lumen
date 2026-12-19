@@ -33,3 +33,26 @@ export function today(now = new Date()): string {
 export const DEFAULT_ARTIST = 'Echoes of the Psalms';
 export const DEFAULT_LICENCE_SOURCE =
   'Made with SUNO Premier, with the subscription active when the song was created';
+
+/** Invitation emails are stored as the person types them to sign in, in lower case. */
+export function normaliseEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+export type InvitationProblem = 'email' | 'date' | 'past';
+
+/** What is wrong with an invitation before it is saved (the database checks the same). */
+export function invitationProblem(
+  email: string,
+  endsOn: string,
+  now = new Date(),
+): InvitationProblem | null {
+  const e = normaliseEmail(email);
+  if (e.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return 'email';
+  if (!endsOn.trim()) return null;
+  const d = endsOn.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(Date.parse(`${d}T12:00:00Z`))) return 'date';
+  if (new Date(`${d}T12:00:00Z`).toISOString().slice(0, 10) !== d) return 'date';
+  if (d < today(now)) return 'past';
+  return null;
+}

@@ -151,4 +151,23 @@ religiosos (D-20).
 - 19/12: la app conectada a la nube, publicada como vista previa privada (D-29) en
   lumen-preview.tamaratrueballc.workers.dev. La propietaria confirmó que entra solo con el
   código de Access, ve su canción en Listen y bajo su pasaje, y suena.
-- Pendiente: limitar la escucha a suscriptores (Fase 5).
+- Limitar la escucha a suscriptores: hecho en la Fase 5.
+
+## Fase 5: LUMEN Plus, acceso de suscriptores e invitaciones (19/12/2026)
+
+- **Decisiones de la propietaria (D-30)**: Biblia gratis siempre; canciones, explicaciones y
+  devocionales anteriores con LUMEN Plus; prueba de 7 días; invitaciones desde el panel;
+  RevenueCat sin cuenta todavía.
+- **Base de datos**: migración `20261219100000_subscriptions.sql` (`private.entitlements`,
+  `ops.access_grants`, `content.songs.free_sample`, `ops.my_access()`, exportación ampliada).
+  pgTAP 136 (9 archivos), con las reglas de quién ve y cambia qué.
+- **Servidor**: `song-audio` comprueba el acceso antes de dar el enlace de una canción.
+- **App**: acceso guardado en el móvil (sirve sin conexión), candados en canciones,
+  explicaciones y devocionales anteriores, pantalla LUMEN Plus (qué incluye, qué es gratis, tu
+  acceso, invitaciones) y fila en My faith. Mobile 379 pruebas, core +7.
+- **Panel**: sección Invitaciones (añadir con nombre y fecha de fin, quitar en dos pasos) y
+  casilla «muestra gratis» en cada canción.
+- `pnpm check` 23/23 en verde.
+- Pendiente: aplicar la migración y desplegar `song-audio` en la nube; cobro real con
+  RevenueCat + tiendas (requiere autorización); revisar la política de privacidad para
+  invitaciones y, más adelante, RevenueCat como encargado del tratamiento.

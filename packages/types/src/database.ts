@@ -453,6 +453,7 @@ export type Database = {
           audio_key: string | null;
           created_at: string;
           duration_seconds: number | null;
+          free_sample: boolean;
           id: string;
           licence: 'unverified' | 'verified';
           licence_source: string;
@@ -472,6 +473,7 @@ export type Database = {
           audio_key?: string | null;
           created_at?: string;
           duration_seconds?: number | null;
+          free_sample?: boolean;
           id?: string;
           licence?: 'unverified' | 'verified';
           licence_source: string;
@@ -490,6 +492,7 @@ export type Database = {
           audio_key?: string | null;
           created_at?: string;
           duration_seconds?: number | null;
+          free_sample?: boolean;
           id?: string;
           licence?: 'unverified' | 'verified';
           licence_source?: string;
@@ -520,6 +523,37 @@ export type Database = {
   };
   ops: {
     Tables: {
+      access_grants: {
+        Row: {
+          created_at: string;
+          email: string;
+          ends_on: string | null;
+          granted_by: string | null;
+          id: string;
+          note: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          email: string;
+          ends_on?: string | null;
+          granted_by?: string | null;
+          id?: string;
+          note?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          email?: string;
+          ends_on?: string | null;
+          granted_by?: string | null;
+          id?: string;
+          note?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       admins: {
         Row: {
           created_at: string;
@@ -579,6 +613,7 @@ export type Database = {
     };
     Functions: {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      my_access: { Args: Record<PropertyKey, never>; Returns: Json };
     };
     Enums: {
       [_ in never]: never;
@@ -686,6 +721,40 @@ export type Database = {
           end_verse?: number;
           id?: string;
           start_verse?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      entitlements: {
+        Row: {
+          created_at: string;
+          expires_at: string;
+          id: string;
+          period: 'trial' | 'normal';
+          product_id: string;
+          store: 'app_store' | 'play_store' | 'test';
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          expires_at: string;
+          id?: string;
+          period: 'trial' | 'normal';
+          product_id: string;
+          store: 'app_store' | 'play_store' | 'test';
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          period?: 'trial' | 'normal';
+          product_id?: string;
+          store?: 'app_store' | 'play_store' | 'test';
           updated_at?: string;
           user_id?: string;
         };

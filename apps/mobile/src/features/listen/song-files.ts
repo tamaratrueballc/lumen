@@ -10,7 +10,8 @@ import { supabase } from '@/lib/supabase';
  * and music players cannot reach it, so the song plays again without a connection.
  */
 
-export type SongSourceError = 'offline' | 'unavailable';
+/** `locked`: the server says the song needs LUMEN Plus (D-30). */
+export type SongSourceError = 'offline' | 'unavailable' | 'locked';
 
 function songsDirectory(): Directory {
   return new Directory(Paths.document, 'songs');
@@ -37,6 +38,8 @@ async function signedUrl(track: MusicTrack): Promise<string> {
   const { data, error } = await supabase.functions.invoke<{ url: string }>('song-audio', {
     body: { action: 'play', songId: track.id },
   });
+  const status = (error as { context?: { status?: number } } | null)?.context?.status;
+  if (status === 403) throw new Error('locked');
   if (error || !data?.url) throw new Error('unavailable');
   return data.url;
 }
@@ -65,7 +68,7 @@ export async function remoteSongSource(
     const url = await signedUrl(track);
     void keep(track, url);
     return { uri: url };
-  } catch {
-    return { error: 'unavailable' };
+  } catch (e) {
+    return { error: e instanceof Error && e.message === 'locked' ? 'locked' : 'unavailable' };
   }
 }

@@ -24,6 +24,13 @@ especial atención a personas de 50+ años.
 | Listen   | música de adoración de los Salmos                 | lista, reproductor, mini‑reproductor; canciones subidas desde el panel y enlazadas a pasajes (D-27, D-28) |
 | My faith | diario, notas, cuenta, ajustes, privacidad        | diario, notas, favoritos, cuenta, ajustes y privacidad (D-26)                                             |
 
+## LUMEN Plus (D-30)
+
+Gratis siempre: la Biblia, búsqueda, subrayados, favoritos, notas, diario, introducciones a los
+libros y el devocional del día. Con LUMEN Plus (7 días de prueba): todas las canciones (salvo
+las muestras gratis), todas las explicaciones y los devocionales anteriores. La propietaria
+puede invitar a personas concretas desde el panel.
+
 ## Traducciones
 
 BSB (por defecto), WEB (opcional, con deuterocanónicos), KJV (opcional, no disponible con

@@ -1,6 +1,7 @@
 // song-audio: short-lived links to song files in Cloudflare R2 (D-28).
 //
-//   POST { action: "play", songId }                        → { url, expiresAt }   anyone; published songs only
+//   POST { action: "play", songId }                        → { url, expiresAt }   published songs; subscribers,
+//                                                                                   or anyone for a free sample (D-30)
 //   POST { action: "upload", songId, fileName, bytes }     → { url, key }         admins only
 //
 // The R2 keys live only in this function's secrets (`supabase secrets set`), never in the
@@ -84,13 +85,23 @@ Deno.serve(async (req) => {
   if (input.action === 'play') {
     // RLS: anon and readers see published songs only.
     const res = await rest(
-      `songs?id=eq.${input.songId}&status=eq.published&select=audio_key`,
+      `songs?id=eq.${input.songId}&status=eq.published&select=audio_key,free_sample`,
       auth,
       'content',
     );
-    const rows = res.ok ? ((await res.json()) as { audio_key: string | null }[]) : [];
+    const rows = res.ok
+      ? ((await res.json()) as { audio_key: string | null; free_sample: boolean }[])
+      : [];
     const key = rows[0]?.audio_key;
     if (!key) return reply(404, { error: 'not_found' });
+    // Subscribers only (D-30), except songs the owner marked as a free sample. The database
+    // decides who has access (store subscription, invitation or admin).
+    if (!rows[0]!.free_sample) {
+      const access = await rest('rpc/my_access', auth, 'ops', { method: 'POST', body: '{}' });
+      const premium =
+        access.ok && ((await access.json()) as { premium?: unknown }).premium === true;
+      if (!premium) return reply(403, { error: 'subscription_required' });
+    }
     const url = await presignUrl({
       method: 'GET',
       url: objectUrl(key),

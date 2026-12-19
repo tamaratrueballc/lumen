@@ -7,6 +7,7 @@ import { MiniPlayer } from '@/features/listen/MiniPlayer';
 import { MUSIC, audioSource } from '@/features/listen/music';
 import { PassageSongs } from '@/features/listen/PassageSongs';
 import { usePlayerStore } from '@/features/listen/player';
+import { useAccessStore } from '@/features/paywall/access';
 import { renderWithProviders } from '../test-utils/render';
 
 const mockPush = jest.fn();
@@ -28,6 +29,8 @@ const audio = ExpoAudio as unknown as {
 const demo = MUSIC.tracks.find((t) => t.id === 'demo-test-tone')!;
 
 beforeEach(() => {
+  // Most tests listen as a LUMEN Plus member; the locked case sets no access itself.
+  useAccessStore.setState({ userId: 'u', access: { premium: true, source: 'invitation' } });
   usePlayerStore.setState({ trackId: null, sourceError: null });
   Object.values(audio.__mockPlayer).forEach((m) => m.mockClear());
   audio.__mockStatus.playing = false;
@@ -67,6 +70,25 @@ describe('Listen', () => {
     await fireEvent.press(screen.getByRole('button', { name: /DEMO · Test tone/ }));
     expect(audio.__mockPlayer.replace).not.toHaveBeenCalled();
     expect(audio.__mockPlayer.play).toHaveBeenCalled();
+  });
+});
+
+describe('LUMEN Plus', () => {
+  it('opens LUMEN Plus instead of playing a song that is not included', async () => {
+    useAccessStore.setState({ userId: null, access: { premium: false, source: null } });
+    await renderWithProviders(<Listen />);
+    const row = screen.getByRole('button', { name: /DEMO · Test tone.*LUMEN Plus/ });
+    await fireEvent.press(row);
+    expect(audio.__mockPlayer.play).not.toHaveBeenCalled();
+    expect(mockPush).toHaveBeenCalledWith('/subscribe');
+  });
+
+  it('shows a way to LUMEN Plus when the server refuses a song', async () => {
+    usePlayerStore.setState({ trackId: 'demo-test-tone', sourceError: 'locked' });
+    await renderWithProviders(<PlayerScreen />);
+    expect(screen.getByText('This song comes with LUMEN Plus')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'See LUMEN Plus' }));
+    expect(mockPush).toHaveBeenCalledWith('/subscribe');
   });
 });
 

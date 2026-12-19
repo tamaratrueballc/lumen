@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
   BOOKS,
@@ -30,7 +30,7 @@ import {
   missingForPublish,
   today,
 } from './rules';
-import { Button, Card, Field, Text, colors } from './ui';
+import { Button, Card, Checkbox, Field, Text, colors } from './ui';
 
 type Notice = { tone: 'success' | 'error'; text: string } | null;
 
@@ -181,28 +181,12 @@ export function SongEditor({
       <Card title={t('admin.licenceTitle')}>
         <Field label={t('admin.rightsHolder')} value={rightsHolder} onChange={setRightsHolder} />
         <Field label={t('admin.licenceSource')} value={licenceSource} onChange={setLicenceSource} />
-        <Pressable
-          accessibilityRole="checkbox"
-          accessibilityState={{ checked: confirmed, disabled: song?.status === 'published' }}
+        <Checkbox
+          label={t('admin.licenceConfirm')}
+          checked={confirmed}
+          onChange={setConfirmed}
           disabled={song?.status === 'published'}
-          onPress={() => setConfirmed((v) => !v)}
-          style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start', minHeight: 48 }}
-        >
-          <View
-            style={{
-              width: 24,
-              height: 24,
-              marginTop: 2,
-              borderRadius: 6,
-              borderWidth: 2,
-              borderColor: colors.primary,
-              backgroundColor: confirmed ? colors.primary : colors.surface,
-            }}
-          />
-          <View style={{ flex: 1 }}>
-            <Text>{t('admin.licenceConfirm')}</Text>
-          </View>
-        </Pressable>
+        />
         {confirmed ? (
           <Field label={t('admin.verifiedBy')} value={verifiedBy} onChange={setVerifiedBy} />
         ) : null}
@@ -347,6 +331,14 @@ export function SongEditor({
 
       {song ? (
         <Card title={t('admin.publishTitle')}>
+          <Checkbox
+            label={t('admin.freeSample')}
+            checked={song.free_sample}
+            disabled={busy}
+            onChange={(free_sample) =>
+              void run(async () => setSong(await updateSong(song.id, { free_sample })))
+            }
+          />
           {song.status === 'published' ? (
             <Button
               label={t('admin.unpublish')}

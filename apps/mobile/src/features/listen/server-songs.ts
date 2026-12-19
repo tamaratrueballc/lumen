@@ -21,6 +21,8 @@ export interface SongRow {
   lyrics: string;
   audio_key: string | null;
   duration_seconds: number | null;
+  /** Plays without LUMEN Plus (D-30). Older cached lists may not have it. */
+  free_sample?: boolean;
   song_passages: SongPassageRow[];
 }
 
@@ -41,6 +43,7 @@ export function tracksFromRows(rows: readonly SongRow[]): MusicTrack[] {
       duration: row.duration_seconds,
       lyrics: parseLyrics(row.lyrics).sections,
       remote: true,
+      ...(row.free_sample ? { freeSample: true as const } : {}),
     });
   }
   return tracks;
@@ -52,7 +55,7 @@ async function fetchServerSongs(): Promise<MusicTrack[]> {
     .schema('content')
     .from('songs')
     .select(
-      'id, title, artist, lyrics, audio_key, duration_seconds, song_passages (book_code, start_chapter, start_verse, end_chapter, end_verse)',
+      'id, title, artist, lyrics, audio_key, duration_seconds, free_sample, song_passages (book_code, start_chapter, start_verse, end_chapter, end_verse)',
     )
     .eq('status', 'published')
     .order('published_at', { ascending: false });

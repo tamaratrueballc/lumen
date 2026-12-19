@@ -34,8 +34,9 @@ select is(
     where grantee in ('anon', 'authenticated') and table_schema in ('content', 'ops')
       and privilege_type <> 'SELECT'
       -- Admin-panel tables (D-28): authenticated may write, but every write policy requires ops.is_admin().
-      and not (grantee = 'authenticated' and table_schema = 'content'
-               and table_name in ('songs', 'song_passages'))),
+      and not (grantee = 'authenticated' and (
+               (table_schema = 'content' and table_name in ('songs', 'song_passages'))
+               or (table_schema = 'ops' and table_name = 'access_grants')))),
   null,
   'App roles can only read content and ops (writes are for the service role, or admins via RLS)'
 );
@@ -93,7 +94,8 @@ select is(
 select is(
   (select array_agg(format('%I.%I:%s', schemaname, tablename, policyname) order by 1)
      from pg_policies
-    where schemaname = 'content' and tablename in ('songs', 'song_passages')
+    where ((schemaname = 'content' and tablename in ('songs', 'song_passages'))
+           or (schemaname = 'ops' and tablename = 'access_grants'))
       and cmd in ('INSERT', 'UPDATE', 'DELETE')
       and coalesce(qual, '') || coalesce(with_check, '') not like '%is_admin()%'),
   null,

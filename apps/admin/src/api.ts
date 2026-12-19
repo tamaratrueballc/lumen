@@ -137,3 +137,33 @@ export async function uploadAudio(
     duration_seconds: duration,
   });
 }
+
+export type Invitation = Database['ops']['Tables']['access_grants']['Row'];
+
+export async function listInvitations(): Promise<Invitation[]> {
+  const { data, error } = await db()
+    .schema('ops')
+    .from('access_grants')
+    .select('*')
+    .order('created_at', { ascending: false });
+  if (error) throw error;
+  return data;
+}
+
+export async function addInvitation(input: {
+  email: string;
+  note: string | null;
+  ends_on: string | null;
+}): Promise<void> {
+  const { data } = await db().auth.getUser();
+  const { error } = await db()
+    .schema('ops')
+    .from('access_grants')
+    .insert({ ...input, granted_by: data.user?.id ?? null });
+  if (error) throw error;
+}
+
+export async function removeInvitation(id: string): Promise<void> {
+  const { error } = await db().schema('ops').from('access_grants').delete().eq('id', id);
+  if (error) throw error;
+}

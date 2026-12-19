@@ -1,5 +1,4 @@
 import { Pressable, View } from 'react-native';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Music } from 'lucide-react-native';
 import { formatDuration, formatReference, type MusicTrack } from '@lumen/core';
@@ -7,7 +6,8 @@ import { radii, spacing, touchTarget } from '@lumen/ui-tokens';
 import { Artwork, Banner, EmptyState, Screen, Text } from '@/components';
 import { MUSIC } from '@/features/listen/music';
 import { useAllTracks } from '@/features/listen/server-songs';
-import { playTrack, usePlayerStore } from '@/features/listen/player';
+import { usePlayerStore } from '@/features/listen/player';
+import { useCanPlay, useOpenSong } from '@/features/paywall/access';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** Songs bundled with the app, then the ones uploaded from the admin panel (D-28). */
@@ -51,28 +51,28 @@ function TrackRow({ track, first }: { track: MusicTrack; first: boolean }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const current = usePlayerStore((s) => s.trackId === track.id);
+  const open = useOpenSong();
+  const locked = !useCanPlay()(track);
   const passage = formatReference(track.passage);
   const duration = formatDuration(track.duration);
-  const badge = track.demo
-    ? t('listen.demoBadge')
-    : track.unverified
-      ? t('listen.unverifiedBadge')
-      : null;
+  const badge = [
+    track.demo ? t('listen.demoBadge') : track.unverified ? t('listen.unverifiedBadge') : null,
+    locked ? t('plus.badge') : track.freeSample ? t('plus.freeSample') : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={[
         current ? t('listen.nowPlaying') : '',
         t('listen.rowA11y', { title: track.title, artist: track.artist, passage, duration }),
-        badge ?? '',
+        badge,
       ]
         .filter(Boolean)
         .join('. ')}
-      accessibilityHint={t('listen.openHint')}
-      onPress={() => {
-        playTrack(track);
-        router.push('/player');
-      }}
+      accessibilityHint={locked ? t('plus.lockedHint') : t('listen.openHint')}
+      onPress={() => open(track)}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',

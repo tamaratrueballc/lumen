@@ -156,3 +156,40 @@ export function Page({ children }: { children: ReactNode }) {
 }
 
 export const colors = c;
+
+export function Checkbox({
+  label,
+  checked,
+  onChange,
+  disabled,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked, disabled: !!disabled }}
+      disabled={disabled}
+      onPress={() => onChange(!checked)}
+      style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start', minHeight: 48 }}
+    >
+      <View
+        style={{
+          width: 24,
+          height: 24,
+          marginTop: 2,
+          borderRadius: 6,
+          borderWidth: 2,
+          borderColor: c.primary,
+          backgroundColor: checked ? c.primary : c.surface,
+        }}
+      />
+      <View style={{ flex: 1 }}>
+        <Text>{label}</Text>
+      </View>
+    </Pressable>
+  );
+}

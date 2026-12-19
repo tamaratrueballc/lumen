@@ -7,6 +7,7 @@ import { useReaderStore } from '@/features/bible/reader-store';
 import { VerseActionsSheet } from '@/features/bible/VerseActionsSheet';
 import { EDITORIAL, getEditorialItem } from '@/features/study/content';
 import { ReviewSignature } from '@/features/study/ReviewSignature';
+import { useAccessStore } from '@/features/paywall/access';
 import { renderWithProviders } from '../test-utils/render';
 
 const mockPush = jest.fn();
@@ -23,6 +24,7 @@ jest.mock('expo-router', () => ({
 }));
 
 beforeEach(() => {
+  useAccessStore.setState({ userId: 'u', access: { premium: true, source: 'invitation' } });
   mockPush.mockClear();
   mockNavigate.mockClear();
 });
@@ -68,6 +70,16 @@ describe('Study tab', () => {
 });
 
 describe('article screen', () => {
+  it('without LUMEN Plus, shows the summary and the way to LUMEN Plus instead of the text', async () => {
+    useAccessStore.setState({ userId: null, access: { premium: false, source: null } });
+    mockParams = { id: 'john-3-16-21' };
+    await renderWithProviders(<ArticleScreen />);
+    expect(screen.getByText('Read it with LUMEN Plus')).toBeOnTheScreen();
+    expect(screen.queryByRole('header', { name: 'Sources' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'See LUMEN Plus' }));
+    expect(mockPush).toHaveBeenCalledWith('/subscribe');
+  });
+
   it('shows the text, how it was drafted, who reviews it, its sources and its draft status', async () => {
     mockParams = { id: 'john-3-16-21' };
     await renderWithProviders(<ArticleScreen />);

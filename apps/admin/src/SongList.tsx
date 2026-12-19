@@ -54,6 +54,7 @@ export function SongList({ onOpen }: { onOpen: (id: string | 'new') => void }) {
               {[
                 song.status === 'published' ? t('admin.statusPublished') : t('admin.statusDraft'),
                 song.duration_seconds ? formatDuration(song.duration_seconds) : t('admin.noAudio'),
+                ...(song.free_sample ? [t('admin.freeSampleBadge')] : []),
               ].join(' · ')}
             </Text>
           </Pressable>
