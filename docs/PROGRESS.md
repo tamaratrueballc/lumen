@@ -168,6 +168,8 @@ religiosos (D-20).
 - **Panel**: sección Invitaciones (añadir con nombre y fecha de fin, quitar en dos pasos) y
   casilla «muestra gratis» en cada canción.
 - `pnpm check` 23/23 en verde.
-- Pendiente: aplicar la migración y desplegar `song-audio` en la nube; cobro real con
+- 19/12: migración aplicada en la nube y `song-audio` actualizada por la propietaria; panel y
+  vista previa recompilados con la Fase 5.
+- Pendiente: cobro real con
   RevenueCat + tiendas (requiere autorización); revisar la política de privacidad para
   invitaciones y, más adelante, RevenueCat como encargado del tratamiento.
