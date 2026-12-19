@@ -93,11 +93,13 @@ export const useServerSongsStore = create<ServerSongsState>()(
 );
 
 /** Refreshes the list when there is a backend and a connection; returns the query state. */
-export function useSyncServerSongs() {
+export function useSyncServerSongs({ fresh = false }: { fresh?: boolean } = {}) {
   const query = useQuery({
     queryKey: ['songs', 'published'],
     queryFn: fetchServerSongs,
     enabled: !!supabase,
+    // The player asks again each time it opens, for marks saved in the panel meanwhile.
+    ...(fresh ? { refetchOnMount: 'always' as const } : {}),
   });
   const setTracks = useServerSongsStore((s) => s.setTracks);
   useEffect(() => {

@@ -24,6 +24,7 @@ import {
   useNowPlaying,
 } from '@/features/listen/player';
 import { SyncedLyrics } from '@/features/listen/SyncedLyrics';
+import { useServerSongsStore, useSyncServerSongs } from '@/features/listen/server-songs';
 import { SUBSCRIBE_HREF } from '@/features/paywall/access';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -33,6 +34,12 @@ export default function PlayerScreen() {
   const { colors } = useTheme();
   const goTo = useReaderStore((s) => s.goTo);
   const { track, playing, loading, position, duration, sourceError } = useNowPlaying();
+  // The song's newest lyrics and marks (D-33): fetched again on opening, so marks saved in the
+  // panel while the song was already playing show up without playing it again.
+  useSyncServerSongs({ fresh: true });
+  const latest = useServerSongsStore((s) =>
+    track ? s.tracks.find((x) => x.id === track.id) : undefined,
+  );
   const [barWidth, setBarWidth] = useState(0);
 
   if (!track) {
@@ -211,7 +218,7 @@ export default function PlayerScreen() {
       />
 
       <SyncedLyrics
-        track={track}
+        track={latest ? { ...track, lyrics: latest.lyrics, cues: latest.cues } : track}
         position={position}
         onSeek={(seconds) => seekTo(seconds, duration)}
         onOpenVerse={(v) => {
