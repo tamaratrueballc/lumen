@@ -1,0 +1,12 @@
+// Cloudflare Worker that serves the admin panel's static build (D-28).
+// Built and deployed by Workers Builds from this folder: `pnpm build`, then `npx wrangler deploy`.
+// No server code and no secrets: the panel talks to Supabase with the public key.
+{
+  "name": "lumen",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+  },
+  "send_metrics": false,
+}

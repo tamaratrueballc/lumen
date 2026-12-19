@@ -312,8 +312,10 @@ es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lu
   acepta (lo mismo pasa con cualquier app de música sin DRM).
 - **Panel** (`apps/admin`): Expo web, inicio de sesión con correo y contraseña, lista de
   canciones, editor (título, artista, letra, pasajes, subida con progreso, licencia con «quién
-  y cuándo», publicar/retirar, borrar en dos pasos). Español o inglés según el navegador. Se
-  alojará gratis en Cloudflare Pages.
+  y cuándo», publicar/retirar, borrar en dos pasos). Español o inglés según el navegador.
+  Publicado gratis como Worker de solo archivos estáticos (`apps/admin/wrangler.jsonc`) en
+  https://lumen.tamaratrueballc.workers.dev; Workers Builds lo construye y despliega desde
+  `main` en cada cambio de `apps/admin` o `packages`. El CORS del bucket admite esa dirección.
 - **App**: la lista de canciones del servidor se guarda en el dispositivo (sirve sin
   conexión); las canciones incluidas en la app (DEMO) siguen funcionando igual.
 - **Pendiente (Fase 5)**: limitar `play` a suscriptores. Ahora cualquiera con la app puede
