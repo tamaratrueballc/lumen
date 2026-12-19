@@ -334,3 +334,8 @@ es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lu
   en el llavero del sistema (sin cambios).
 - Las licencias de BSB, WEB y KJV se marcaron `verified` también en la nube, copiando la
   verificación local de Paul (12/12/2026) con las mismas huellas de las páginas de licencia.
+- Publicada el 19/12/2026 en https://lumen-preview.tamaratrueballc.workers.dev. Antes de la
+  primera compilación se subió un Worker vacío y se protegió **el Worker entero** con Access
+  (destino `worker`, cubre workers.dev y versiones), política «Owner only» con código por correo.
+  Las URL de versiones (`preview_urls`) están desactivadas. Workers Builds la recompila con cada
+  cambio en `apps/mobile`, `packages` o `content` de `main`.
