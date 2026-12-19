@@ -8,5 +8,8 @@
     "directory": "./dist",
     "not_found_handling": "single-page-application",
   },
+  "workers_dev": true,
+  // No preview links for other branches: R2 accepts uploads only from the address above.
+  "preview_urls": false,
   "send_metrics": false,
 }
