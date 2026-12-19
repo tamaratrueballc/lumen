@@ -1,0 +1,15 @@
+// Private browser preview of the app, connected to the cloud project (D-29).
+// Built and deployed by Workers Builds from this folder: `pnpm preview:hosted`, then
+// `npx wrangler deploy`. Cloudflare Access lets in only the owner's email: the preview shows
+// drafts in review, which must never be public.
+{
+  "name": "lumen-preview",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/hosted",
+    "not_found_handling": "single-page-application",
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+}

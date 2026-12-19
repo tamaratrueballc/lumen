@@ -64,7 +64,8 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "doctor": "expo-doctor",
-    "preview:web": "node scripts/build-web-preview.mjs"
+    "preview:web": "node scripts/build-web-preview.mjs",
+    "preview:hosted": "expo export --platform web --output-dir dist/hosted"
   },
   "private": true
 }

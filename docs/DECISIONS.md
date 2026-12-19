@@ -320,3 +320,17 @@ es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lu
   conexión); las canciones incluidas en la app (DEMO) siguen funcionando igual.
 - **Pendiente (Fase 5)**: limitar `play` a suscriptores. Ahora cualquiera con la app puede
   escuchar las canciones publicadas.
+
+## D-29 · Vista previa privada de la app conectada a la nube (19/12/2026)
+
+- La vista previa en una página de Claude no puede hablar con servidores externos, y para
+  instalar la app en el móvil faltan las cuentas de Apple y Google (no autorizadas). Para ver la
+  app conectada al proyecto `lumen` (canciones, cuentas) se publica su versión web como Worker
+  de archivos estáticos `lumen-preview` (`apps/mobile/wrangler.jsonc`, `pnpm preview:hosted`).
+- **Solo la propietaria entra**: Cloudflare Access (plan gratuito de Zero Trust) pide su correo
+  y un código antes de servir nada. Es obligatorio porque la vista previa incluye borradores en
+  revisión (D-25), que no pueden ser públicos. No se publica antes de que Access esté activo.
+- En la web la sesión de Supabase se guarda en el almacenamiento del navegador; en el móvil,
+  en el llavero del sistema (sin cambios).
+- Las licencias de BSB, WEB y KJV se marcaron `verified` también en la nube, copiando la
+  verificación local de Paul (12/12/2026) con las mismas huellas de las páginas de licencia.
