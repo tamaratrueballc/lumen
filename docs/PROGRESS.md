@@ -171,7 +171,8 @@ religiosos (D-20).
 - 19/12: migración aplicada en la nube y `song-audio` actualizada por la propietaria; panel y
   vista previa recompilados con la Fase 5. La propietaria lo probó y funciona (candados,
   LUMEN Plus como administradora, muestra gratis e invitaciones).
-- Privacidad 2026-12-19 (D-31): diario, LUMEN Plus, invitaciones, Cloudflare, región.
+- Privacidad 2026-12-19 (D-31): diario, LUMEN Plus, invitaciones, Cloudflare, región. Versión
+  registrada también en la nube (`legal.document_versions`).
 - Pendiente: cobro real con
   RevenueCat + tiendas (requiere autorización); añadir RevenueCat a la privacidad y la sección
   de suscripciones a los términos antes de cobrar.
