@@ -169,7 +169,8 @@ religiosos (D-20).
   casilla «muestra gratis» en cada canción.
 - `pnpm check` 23/23 en verde.
 - 19/12: migración aplicada en la nube y `song-audio` actualizada por la propietaria; panel y
-  vista previa recompilados con la Fase 5.
+  vista previa recompilados con la Fase 5. La propietaria lo probó y funciona (candados,
+  LUMEN Plus como administradora, muestra gratis e invitaciones).
 - Pendiente: cobro real con
   RevenueCat + tiendas (requiere autorización); revisar la política de privacidad para
   invitaciones y, más adelante, RevenueCat como encargado del tratamiento.
