@@ -148,5 +148,7 @@ religiosos (D-20).
   función guardados, Data API con `content, private, ops`, Paul es administrador y el panel está
   publicado en https://lumen.tamaratrueballc.workers.dev. **Primera canción real subida y
   publicada desde el panel**: funciona de punta a punta.
-- Pendiente: que la app móvil use el proyecto en la nube (`apps/mobile/.env.local`) para ver la
-  canción bajo su pasaje; limitar la escucha a suscriptores (Fase 5).
+- 19/12: la app conectada a la nube, publicada como vista previa privada (D-29) en
+  lumen-preview.tamaratrueballc.workers.dev. La propietaria confirmó que entra solo con el
+  código de Access, ve su canción en Listen y bajo su pasaje, y suena.
+- Pendiente: limitar la escucha a suscriptores (Fase 5).
