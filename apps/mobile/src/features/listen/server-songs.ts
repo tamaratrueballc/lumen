@@ -3,7 +3,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useQuery } from '@tanstack/react-query';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { parseLyrics, passageFromRow, type MusicTrack, type SongPassageRow } from '@lumen/core';
+import {
+  cueFromRow,
+  parseLyrics,
+  passageFromRow,
+  validCues,
+  type MusicTrack,
+  type SongCueRow,
+  type SongPassageRow,
+} from '@lumen/core';
 import { supabase } from '@/lib/supabase';
 import { MUSIC } from './music';
 
@@ -24,6 +32,8 @@ export interface SongRow {
   /** Plays without LUMEN Plus (D-30). Older cached lists may not have it. */
   free_sample?: boolean;
   song_passages: SongPassageRow[];
+  /** Synced lyrics (D-33). Older cached lists may not have them. */
+  song_cues?: SongCueRow[];
 }
 
 /** Published rows → tracks. Rows without audio or a passage are left out. */
@@ -33,6 +43,8 @@ export function tracksFromRows(rows: readonly SongRow[]): MusicTrack[] {
     const passages = row.song_passages.map(passageFromRow);
     const audio = row.audio_key?.split('/').pop();
     if (!audio || !row.duration_seconds || passages.length === 0) continue;
+    const lyrics = parseLyrics(row.lyrics).sections;
+    const cues = validCues((row.song_cues ?? []).map(cueFromRow), lyrics);
     tracks.push({
       id: row.id,
       title: row.title,
@@ -41,7 +53,8 @@ export function tracksFromRows(rows: readonly SongRow[]): MusicTrack[] {
       ...(passages.length > 1 ? { passages } : {}),
       audio,
       duration: row.duration_seconds,
-      lyrics: parseLyrics(row.lyrics).sections,
+      lyrics,
+      ...(cues.length ? { cues } : {}),
       remote: true,
       ...(row.free_sample ? { freeSample: true as const } : {}),
     });
@@ -55,7 +68,7 @@ async function fetchServerSongs(): Promise<MusicTrack[]> {
     .schema('content')
     .from('songs')
     .select(
-      'id, title, artist, lyrics, audio_key, duration_seconds, free_sample, song_passages (book_code, start_chapter, start_verse, end_chapter, end_verse)',
+      'id, title, artist, lyrics, audio_key, duration_seconds, free_sample, song_passages (book_code, start_chapter, start_verse, end_chapter, end_verse), song_cues (line_index, line_text, starts_at_ms, book_code, chapter, verse)',
     )
     .eq('status', 'published')
     .order('published_at', { ascending: false });

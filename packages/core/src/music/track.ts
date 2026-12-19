@@ -1,3 +1,4 @@
+import type { LyricCue } from './cues';
 import { z } from 'zod';
 import { parseReference, type BibleReference } from '../bible/reference';
 import { parseFrontMatter } from '../editorial/markdown';
@@ -45,6 +46,8 @@ export interface MusicTrack {
   passages?: BibleReference[];
   /** Plays for everyone, also without a subscription (D-30). */
   freeSample?: true;
+  /** When each lyric line starts and the verse it sings (D-33). */
+  cues?: LyricCue[];
 }
 
 export interface MusicBundle {

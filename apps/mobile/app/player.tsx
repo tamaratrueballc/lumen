@@ -9,7 +9,6 @@ import {
   Artwork,
   Banner,
   Button,
-  Card,
   EmptyState,
   IconButton,
   Screen,
@@ -24,6 +23,7 @@ import {
   togglePlay,
   useNowPlaying,
 } from '@/features/listen/player';
+import { SyncedLyrics } from '@/features/listen/SyncedLyrics';
 import { SUBSCRIBE_HREF } from '@/features/paywall/access';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -210,31 +210,15 @@ export default function PlayerScreen() {
         onPress={readPsalm}
       />
 
-      <Card style={{ gap: spacing.sm }}>
-        <Text variant="heading" accessibilityRole="header">
-          {t('player.lyrics')}
-        </Text>
-        {track.lyrics.length === 0 ? (
-          <Text variant="body" tone="secondary">
-            {t('player.noLyrics')}
-          </Text>
-        ) : (
-          track.lyrics.map((section, i) => (
-            <View key={i} style={{ gap: 2 }}>
-              {section.label ? (
-                <Text variant="label" tone="secondary">
-                  {section.label}
-                </Text>
-              ) : null}
-              {section.lines.map((line, j) => (
-                <Text key={j} variant="editorial" accessibilityLanguage="en">
-                  {line}
-                </Text>
-              ))}
-            </View>
-          ))
-        )}
-      </Card>
+      <SyncedLyrics
+        track={track}
+        position={position}
+        onSeek={(seconds) => seekTo(seconds, duration)}
+        onOpenVerse={(v) => {
+          goTo({ book: v.book, chapter: v.chapter }, v.verse);
+          router.navigate('/bible');
+        }}
+      />
     </Screen>
   );
 }

@@ -396,3 +396,22 @@ es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lu
   gratis. Se muestran en la pantalla LUMEN Plus (`packages/core/src/access/plans.ts`) sin botón
   de compra hasta que estén las tiendas; allí cada país tendrá su precio.
 - La privacidad 2026-12-19 (borrador, aún sin publicar) incluye la elección diaria.
+
+## D-33 · Letra sincronizada con el versículo que se canta (19/12/2026)
+
+- Tabla `content.song_cues` (migración `20261219130000_song_cues.sql`): por cada línea de la
+  letra, el momento en que empieza (ms) y, si se quiere, el versículo que canta (libro,
+  capítulo, versículo; los tres o ninguno). Lectura pública de las canciones visibles;
+  escritura solo admin. pgTAP en `011_song_cues.test.sql`.
+- Cada marca guarda también el **texto de la línea**: si después se cambia la letra, las
+  marcas que ya no coinciden se descartan (`validCues`, `packages/core/src/music/cues.ts`) en
+  vez de resaltar la línea equivocada. El panel avisa de cuántas se quitarán.
+- Panel: tarjeta «Letra sincronizada» en la ficha de la canción (cuando ya tiene audio y
+  letra guardada). Se escucha la canción y se pulsa «Marcar ahora» al empezar cada línea; el
+  versículo se escribe como «4», «23:4» o referencia completa (`parseCueVerse`). Guardar
+  sustituye todas las marcas de la canción.
+- `song-audio` deja reproducir borradores **solo a admins**, para poder marcarlos antes de
+  publicar; al resto les sigue respondiendo 404.
+- App: en el reproductor la línea que suena se resalta, se puede tocar una línea para ir a
+  ese momento, y aparece «Now singing · Psalm 23:4» con un botón para leer ese versículo en
+  la Biblia. Sin marcas, la letra se ve como antes. No se envía nada del usuario.

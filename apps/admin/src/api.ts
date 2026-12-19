@@ -1,4 +1,9 @@
-import { rowFromPassage, type BibleReference, type SongPassageRow } from '@lumen/core';
+import {
+  rowFromPassage,
+  type BibleReference,
+  type SongCueRow,
+  type SongPassageRow,
+} from '@lumen/core';
 import type { Database } from '@lumen/types';
 import { supabase } from './supabase';
 
@@ -165,5 +170,39 @@ export async function addInvitation(input: {
 
 export async function removeInvitation(id: string): Promise<void> {
   const { error } = await db().schema('ops').from('access_grants').delete().eq('id', id);
+  if (error) throw error;
+}
+
+export type SongCue = Database['content']['Tables']['song_cues']['Row'];
+
+/** A link to listen to a song in the panel (drafts too, for admins). */
+export async function listenUrl(songId: string): Promise<string> {
+  const { data, error } = await db().functions.invoke<{ url: string }>('song-audio', {
+    body: { action: 'play', songId },
+  });
+  if (error || !data?.url) throw new Error('unavailable');
+  return data.url;
+}
+
+export async function cuesOf(songId: string): Promise<SongCue[]> {
+  const { data, error } = await db()
+    .schema('content')
+    .from('song_cues')
+    .select('*')
+    .eq('song_id', songId)
+    .order('line_index');
+  if (error) throw error;
+  return data;
+}
+
+/** Replaces every cue of a song with these. */
+export async function saveCues(songId: string, rows: SongCueRow[]): Promise<void> {
+  const client = db().schema('content');
+  const removed = await client.from('song_cues').delete().eq('song_id', songId);
+  if (removed.error) throw removed.error;
+  if (!rows.length) return;
+  const { error } = await client
+    .from('song_cues')
+    .insert(rows.map((r) => ({ ...r, song_id: songId })));
   if (error) throw error;
 }

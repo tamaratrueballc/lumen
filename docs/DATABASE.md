@@ -304,6 +304,18 @@ erDiagram
     timestamptz created_at
     timestamptz updated_at
   }
+  content__song_cues {
+    uuid id PK
+    uuid song_id FK
+    smallint line_index
+    text line_text
+    integer starts_at_ms
+    text book_code FK
+    smallint chapter
+    smallint verse
+    timestamptz created_at
+    timestamptz updated_at
+  }
   content__content_licenses ||--o{ content__bible_translations : "license_id"
   content__bible_translations ||--o{ content__bible_books : "translation_id"
   content__canonical_books ||--o{ content__bible_books : "book_code"
@@ -333,6 +345,8 @@ erDiagram
   auth__users ||--o{ private__entitlements : "user_id"
   auth__users ||--o{ ops__access_grants : "granted_by"
   auth__users ||--o{ private__daily_unlocks : "user_id"
+  content__songs ||--o{ content__song_cues : "song_id"
+  content__canonical_books ||--o{ content__song_cues : "book_code"
 ```
 
 <!-- erd:end -->

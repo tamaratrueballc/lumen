@@ -15,3 +15,4 @@ export * from './music/track';
 export * from './music/passages';
 export * from './access/access';
 export * from './access/plans';
+export * from './music/cues';

@@ -56,3 +56,11 @@ export function invitationProblem(
   if (d < today(now)) return 'past';
   return null;
 }
+
+/** "1:05.3" for a moment in a song. */
+export function formatCueTime(seconds: number): string {
+  const tenths = Math.round(seconds * 10);
+  const m = Math.floor(tenths / 600);
+  const s = (tenths % 600) / 10;
+  return `${m}:${s.toFixed(1).padStart(4, '0')}`;
+}

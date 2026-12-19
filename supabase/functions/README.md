@@ -25,3 +25,7 @@ headers `content-type`.
 Subscription check (Phase 5, D-30): `play` answers 403 `subscription_required` unless the
 song is a free sample, the caller has LUMEN Plus (store subscription, invitation or admin) or
 unlocked that song today (D-32); `ops.can_play_song()` decides.
+
+Drafts (D-33): `play` also answers for a song that is not published yet, but only to admins
+(`ops.is_admin()`), so the panel can play it while marking the synced lyrics. Everyone else
+gets 404, as before.

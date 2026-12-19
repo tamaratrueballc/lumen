@@ -30,6 +30,7 @@ import {
   missingForPublish,
   today,
 } from './rules';
+import { SyncLyrics } from './SyncLyrics';
 import { Button, Card, Checkbox, Field, Text, colors } from './ui';
 
 type Notice = { tone: 'success' | 'error'; text: string } | null;
@@ -328,6 +329,8 @@ export function SongEditor({
           </>
         )}
       </Card>
+
+      {song?.audio_key && song.lyrics ? <SyncLyrics song={song} passages={passages} /> : null}
 
       {song ? (
         <Card title={t('admin.publishTitle')}>

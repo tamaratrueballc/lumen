@@ -394,6 +394,61 @@ export type Database = {
         };
         Relationships: [];
       };
+      song_cues: {
+        Row: {
+          book_code: string | null;
+          chapter: number | null;
+          created_at: string;
+          id: string;
+          line_index: number;
+          line_text: string;
+          song_id: string;
+          starts_at_ms: number;
+          updated_at: string;
+          verse: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          book_code?: string | null;
+          chapter?: number | null;
+          created_at?: string;
+          id?: string;
+          line_index: number;
+          line_text: string;
+          song_id: string;
+          starts_at_ms: number;
+          updated_at?: string;
+          verse?: number | null;
+        };
+        Update: {
+          book_code?: string | null;
+          chapter?: number | null;
+          created_at?: string;
+          id?: string;
+          line_index?: number;
+          line_text?: string;
+          song_id?: string;
+          starts_at_ms?: number;
+          updated_at?: string;
+          verse?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'song_cues_song_id_fkey';
+            columns: ['song_id'];
+            isOneToOne: false;
+            referencedRelation: 'songs';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'song_cues_book_code_fkey';
+            columns: ['book_code'];
+            isOneToOne: false;
+            referencedRelation: 'canonical_books';
+            referencedColumns: ['book_code'];
+          },
+        ];
+      };
       song_passages: {
         Row: {
           book_code: string;

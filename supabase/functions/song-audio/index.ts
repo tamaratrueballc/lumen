@@ -1,7 +1,8 @@
 // song-audio: short-lived links to song files in Cloudflare R2 (D-28).
 //
 //   POST { action: "play", songId }                        → { url, expiresAt }   published songs; subscribers, free
-//                                                                                   samples, or today's free unlock (D-30, D-32)
+//                                                                                   samples, or today's free unlock (D-30, D-32);
+//                                                                                   drafts for admins (to sync the lyrics, D-33)
 //   POST { action: "upload", songId, fileName, bytes }     → { url, key }         admins only
 //
 // The R2 keys live only in this function's secrets (`supabase secrets set`), never in the
@@ -83,20 +84,24 @@ Deno.serve(async (req) => {
   const auth = req.headers.get('Authorization') ?? '';
 
   if (input.action === 'play') {
-    // RLS: anon and readers see published songs only.
+    // RLS: anon and readers see published songs only; admins see drafts too.
     const res = await rest(
-      `songs?id=eq.${input.songId}&status=eq.published&select=audio_key,free_sample`,
+      `songs?id=eq.${input.songId}&select=audio_key,free_sample,status`,
       auth,
       'content',
     );
     const rows = res.ok
-      ? ((await res.json()) as { audio_key: string | null; free_sample: boolean }[])
+      ? ((await res.json()) as { audio_key: string | null; free_sample: boolean; status: string }[])
       : [];
     const key = rows[0]?.audio_key;
     if (!key) return reply(404, { error: 'not_found' });
-    // Free samples, LUMEN Plus (D-30) or the person's free unlock of the day (D-32). The
-    // database decides.
-    if (!rows[0]!.free_sample) {
+    if (rows[0]!.status !== 'published') {
+      // Only admins listen to a draft, in the panel, to sync its lyrics (D-33).
+      const admin = await rest('rpc/is_admin', auth, 'ops', { method: 'POST', body: '{}' });
+      if (!admin.ok || (await admin.json()) !== true) return reply(404, { error: 'not_found' });
+    } else if (!rows[0]!.free_sample) {
+      // Free samples, LUMEN Plus (D-30) or the person's free unlock of the day (D-32). The
+      // database decides.
       const allowed = await rest('rpc/can_play_song', auth, 'ops', {
         method: 'POST',
         body: JSON.stringify({ p_song_id: input.songId }),

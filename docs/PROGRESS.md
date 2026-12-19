@@ -183,4 +183,10 @@ Orden aprobado: 1) elección gratis diaria y plan anual; 2) letra sincronizada c
 
 - **1. Hecho (D-32)**: migración `20261219120000_daily_unlock.sql`, pgTAP 151 (10 archivos);
   `song-audio` usa `ops.can_play_song()`; tarjeta «Gratis hoy» en canciones y textos
-  bloqueados; planes mensual y anual en la pantalla LUMEN Plus. Mobile 397 pruebas.
+  bloqueados; planes mensual y anual en la pantalla LUMEN Plus. Mobile 397 pruebas. Aplicado
+  en la nube por la propietaria (SQL y `song-audio`).
+- **2. Hecho (D-33)**: letra sincronizada. Migración `20261219130000_song_cues.sql` (pgTAP
+  158, 11 archivos); `cues.ts` en core; reproductor con línea resaltada, tocar para saltar y
+  «Read Psalm 23:4»; herramienta «Letra sincronizada» en el panel; `song-audio` deja a los
+  admins escuchar borradores. Pendiente: que la propietaria aplique el SQL y despliegue
+  `song-audio`.

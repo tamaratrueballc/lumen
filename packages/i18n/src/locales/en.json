@@ -457,7 +457,11 @@
     "unavailableBody": "Please try again in a moment.",
     "tryAgain": "Try again",
     "notFoundTitle": "This song is not available",
-    "backToListen": "Back to Listen"
+    "backToListen": "Back to Listen",
+    "nowSinging": "Now singing · {{reference}}",
+    "readVerse": "Read {{reference}}",
+    "syncedHint": "Tap a line to hear it.",
+    "jumpToLineHint": "Plays the song from this line."
   },
   "admin": {
     "title": "LUMEN · Admin",
@@ -546,7 +550,25 @@
     "invitationUntil": "until {{date}}",
     "invitationNoEnd": "no end date",
     "remove": "Remove",
-    "confirmRemoveInvitation": "Remove the invitation for good"
+    "confirmRemoveInvitation": "Remove the invitation for good",
+    "syncTitle": "Synced lyrics",
+    "syncIntro": "Listen to the song and press the big button as each line starts. Optionally write the verse each line sings. Changes to the lyrics must be saved first.",
+    "syncStale": "{{count}} earlier marks no longer match the lyrics and will be dropped when you save.",
+    "syncListen": "Listen and mark",
+    "syncPlay": "Play",
+    "syncPause": "Pause",
+    "syncBack": "Back 5 s",
+    "syncMark": "Mark now: «{{line}}»",
+    "syncSelectLine": "Select line: {{line}}",
+    "syncVerse": "Verse (optional)",
+    "syncVerseHint": "Verse: “4” is in the song’s first passage chapter, “23:4” in its book, or a full reference such as “John 3:16”. Leave it empty for none.",
+    "syncClear": "Clear time",
+    "syncSave": "Save synced lyrics",
+    "syncSaved": "Saved {{count}} marked lines.",
+    "syncVerseInvalid": "“{{verse}}” is not a single verse (line: {{line}}).",
+    "syncLoadFailed": "The marks could not be loaded.",
+    "syncAudioFailed": "The audio could not be played. Check the connection and try again.",
+    "syncLine": "{{time}}   {{line}}"
   },
   "plus": {
     "title": "LUMEN Plus",

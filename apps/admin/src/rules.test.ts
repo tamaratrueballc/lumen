@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { panelLanguage } from './i18n';
 import {
+  formatCueTime,
   invitationProblem,
   lyricsProblem,
   missingForPublish,
@@ -42,5 +43,13 @@ describe('admin rules', () => {
     expect(invitationProblem('friend@example.com', '30/06/2027', now)).toBe('date');
     expect(invitationProblem('friend@example.com', '2027-02-30', now)).toBe('date');
     expect(invitationProblem('friend@example.com', '2026-12-18', now)).toBe('past');
+  });
+});
+
+describe('formatCueTime', () => {
+  it('shows minutes, seconds and tenths', () => {
+    expect(formatCueTime(0)).toBe('0:00.0');
+    expect(formatCueTime(65.34)).toBe('1:05.3');
+    expect(formatCueTime(59.97)).toBe('1:00.0');
   });
 });

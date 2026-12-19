@@ -113,3 +113,58 @@ describe('songs from the server', () => {
     expect(usePlayerStore.getState().sourceError).toBeNull();
   });
 });
+
+describe('synced lyrics', () => {
+  const synced = tracksFromRows([
+    {
+      ...row,
+      song_cues: [
+        {
+          line_index: 0,
+          line_text: 'The Lord is my shepherd',
+          starts_at_ms: 12000,
+          book_code: 'PSA',
+          chapter: 23,
+          verse: 1,
+        },
+        {
+          line_index: 1,
+          line_text: 'Old words, since changed',
+          starts_at_ms: 20000,
+          book_code: null,
+          chapter: null,
+          verse: null,
+        },
+      ],
+    },
+  ])[0]!;
+
+  it('keep only the lines that still match the lyrics', () => {
+    expect(synced.cues).toEqual([
+      {
+        at: 12,
+        line: 0,
+        text: 'The Lord is my shepherd',
+        verse: { book: 'PSA', chapter: 23, verse: 1 },
+      },
+    ]);
+    expect(song!.cues).toBeUndefined();
+  });
+
+  it('highlight the verse being sung, open it, and jump to a line', async () => {
+    const status = (ExpoAudio as unknown as { __mockStatus: { currentTime: number } }).__mockStatus;
+    status.currentTime = 13;
+    useServerSongsStore.setState({ tracks: [synced] });
+    usePlayerStore.setState({ trackId: ID });
+    await renderWithProviders(<PlayerScreen />);
+    expect(screen.getByText('Now singing · Psalm 23:1')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Read Psalm 23:1' }));
+    const { router } = jest.requireMock('expo-router') as { router: { navigate: jest.Mock } };
+    expect(router.navigate).toHaveBeenCalledWith('/bible');
+    await fireEvent.press(screen.getByRole('button', { name: 'The Lord is my shepherd' }));
+    expect(
+      (ExpoAudio as unknown as { __mockPlayer: { seekTo: jest.Mock } }).__mockPlayer.seekTo,
+    ).toHaveBeenLastCalledWith(12);
+    status.currentTime = 0;
+  });
+});
