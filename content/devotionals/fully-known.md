@@ -5,8 +5,7 @@ summary: God knows us completely — and that is a comfort, not a threat.
 passage: Psalm 139:1-3
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 themes: [trust, peace]
 ---
 

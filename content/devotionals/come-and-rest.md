@@ -5,8 +5,7 @@ summary: Jesus invites the weary to come to Him and find rest for their souls.
 passage: Matthew 11:28-30
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 themes: [rest]
 ---
 

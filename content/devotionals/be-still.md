@@ -5,8 +5,7 @@ summary: Stopping long enough to remember who God is.
 passage: Psalm 46:10
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 themes: [peace]
 ---
 

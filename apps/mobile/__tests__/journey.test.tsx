@@ -35,12 +35,11 @@ beforeEach(() => {
 });
 
 describe('journey content shipped in the app', () => {
-  it('has the days in order, each naming its reviewer', () => {
+  it('has the days in order, all published', () => {
     expect(JOURNEY.formatVersion).toBe(1);
     JOURNEY.days.forEach((d, i) => {
       if (i) expect(d.day).toBeGreaterThan(JOURNEY.days[i - 1]!.day);
-      expect(d.reviewer).not.toBe('');
-      if (!d.pending) expect(d.reviewedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(d.pending).toBeUndefined();
     });
     expect(JOURNEY.includesPending).toBe(JOURNEY.days.some((d) => d.pending));
   });

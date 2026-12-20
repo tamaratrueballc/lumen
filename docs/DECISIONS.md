@@ -538,3 +538,37 @@ content:check` comprueba que cada versículo existe en BSB y WEB (máx. 4 versí
   Claude» los copia para pegarlos en el chat.
 - Necesita dos variables del repositorio en GitHub (no secretas): `SUPABASE_URL` y
   `SUPABASE_ANON_KEY` (la clave pública, la misma que usa la app).
+
+## D-40 · Publicar sin aprobación de Paul + calendario en el panel (20/12/2026, decisión expresa de la propietaria)
+
+- La propietaria cambia la regla 2 de CLAUDE.md: «Quitar la revisión, sin mi aprobación. Aunque
+  la regla diga eso, cámbialo. Aunque siempre revisa que los textos que generes son fieles a la
+  realidad, sin inventarte nada.» Y: «No escribas lo de “redactado con ayuda de IA”.»
+- Los 162 archivos que estaban `in_review` (3 explicaciones, la introducción a Juan, 7
+  devocionales, los 150 días de los Salmos y la lista de 366 versículos) pasan a `published`,
+  sin `reviewer`. El validador (`packages/core`: editorial,
+  recorrido y versículos) ya no exige revisor ni fecha de revisión para publicar; si se indica
+  un revisor, debe ser distinto del autor.
+- **Comprobación de fidelidad hecha antes de publicar**: lectura completa de las explicaciones,
+  la introducción y los devocionales con sus citas BSB; los 150 días comparados uno a uno con el
+  encabezado BSB de cada salmo. Corregidos 4 detalles: Salmo 87 (el texto dice «Rahab», nombre
+  poético de Egipto), Salmo 90 (atribución a Moisés presentada como lo que dice el encabezado),
+  Salmo 128 («your wife… your sons», como el texto) y Salmo 150 (los instrumentos tal como los
+  nombra la BSB). La lista de versículos ya se comprueba automáticamente (existe en BSB y WEB).
+- La app ya no muestra «First draft prepared with AI assistance» ni frases que afirmen una
+  revisión humana («checked and approved by a person», «Reviewed by people», «written by people
+  and reviewed»). La firma bajo un texto solo aparece si es verdad: «Written by …» para un texto
+  de una persona y «Reviewed and approved by …» si hubo revisión real.
+- Privacidad y condiciones (borradores) dejan de decir que una persona revisa los textos; nota
+  para el abogado sobre el art. 50 del Reglamento europeo de IA en `docs/legal/README.md`.
+- El escritorio de revisión de D-39 se retira: sección «Revisar», `review-sync.mjs` y la tarea
+  horaria de GitHub. La tabla `ops.content_reviews` y `ops.approved_reviews()` se quedan en la
+  base de datos (las migraciones son solo aditivas) y no se usan. Las variables
+  `SUPABASE_URL` / `SUPABASE_ANON_KEY` de GitHub ya no hacen falta.
+- **Calendario** (primera sección del panel, como en las capturas aprobadas): mes con ‹ ›, «Ir a
+  hoy», 4 recuadros de resumen, leyenda verde / ámbar / rojo, cuadrícula lunes–domingo con el
+  devocional y el versículo de cada día, y detalle del día con «Leer el texto». Usa las mismas
+  reglas que la app (`devotionalForDate`, ahora genérica, y `dailyVerseIndex`); solo cuenta como
+  listo lo publicado. `pnpm content:build` genera `apps/admin/src/generated/calendar.json`
+  (devocionales en texto plano y los 366 versículos con su texto BSB). El recorrido de los
+  Salmos no va por fechas y el calendario lo explica.

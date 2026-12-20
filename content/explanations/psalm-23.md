@@ -5,8 +5,7 @@ summary: David’s psalm of trust, from green pastures to the darkest valley and
 passage: Psalm 23
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 themes: [peace, rest, trust]
 sources:
   - Ezekiel 34:11–16, God as the shepherd who seeks his scattered flock (BSB)

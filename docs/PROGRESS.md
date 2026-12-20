@@ -219,3 +219,10 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
   cambios; publicación automática cada hora con GitHub Actions. Migración
   `20261220130000_content_reviews.sql` (pgTAP 195, 15 archivos). **Pendiente: aplicar la
   migración en la nube y crear las dos variables del repositorio en GitHub.**
+
+## D-40 · Publicación sin aprobación + calendario del panel (20/12/2026)
+
+- ✔ Fidelidad comprobada de los 162 textos de Claude (4 correcciones en Salmos 87, 90, 128, 150).
+- ✔ Todo publicado; validador sin revisor obligatorio; sin avisos de IA ni de revisión humana.
+- ✔ Panel: sección «Calendario» (en lugar de «Revisar»); tarea horaria de GitHub retirada.
+- ⚠ Pendiente del abogado: art. 50 del Reglamento europeo de IA.

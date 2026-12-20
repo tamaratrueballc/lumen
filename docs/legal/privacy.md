@@ -17,7 +17,7 @@ We collect as little as possible and only to provide LUMEN to you.
 - You can use LUMEN without an account. Without an account, your settings stay on your device and we receive nothing about you.
 - We do not sell your data, show advertising or use advertising trackers.
 - We do not use analytics that include anything you write.
-- The app has no artificial intelligence features. Some explanations and devotionals are first drafted with the help of AI while we write them; a person always reviews them before publication, and the app says so on each one. Your notes and journal are never used for this or read by anyone.
+- The app has no artificial intelligence features. Explanations and devotionals are prepared in advance and checked against the Bible text before they are published. Your notes and journal are never used for this or read by anyone.
 - Your journal and notes are private by default.
 - “My daily moment” (the small things you choose to do each day, what you have ticked today and your reminder time) stays on your device only. Its daily reminder is a notification your phone schedules itself: no push service is used and nothing is sent to us.
 - You can turn on end-to-end encryption for your journal. Then your entries are encrypted on your device with a key only you hold (your passphrase or recovery code): we store them but cannot read them, and we cannot recover them if you lose both.

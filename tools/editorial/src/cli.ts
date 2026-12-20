@@ -1,5 +1,5 @@
 /**
- * Human-written study content → app.
+ * Study content → app (and the admin panel’s calendar).
  *
  *   pnpm content:check                 # check every file in content/
  *   pnpm content:build                 # build published items (with DEMO samples) into the app
@@ -13,7 +13,7 @@ import { buildBundle, collect } from './collect';
 import { buildJourney, collectJourney } from './journey';
 import { buildDailyVerses, collectDailyVerses } from './verses';
 import { buildMusicBundle, collectMusic, writeMusic } from './music';
-import { collectReviewItems, type ReviewBundle } from './review';
+import { buildCalendar } from './calendar';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const CONTENT = join(ROOT, 'content');
@@ -21,7 +21,7 @@ const APP = join(ROOT, 'apps/mobile');
 export const OUTPUT = join(APP, 'assets/content/editorial.json');
 const JOURNEY_OUTPUT = join(APP, 'assets/content/journey-psalms.json');
 const VERSES_OUTPUT = join(APP, 'assets/content/daily-verses.json');
-const REVIEW_OUTPUT = join(ROOT, 'apps/admin/src/generated/review-items.json');
+const CALENDAR_OUTPUT = join(ROOT, 'apps/admin/src/generated/calendar.json');
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -103,13 +103,12 @@ if (command === 'check') {
     process.exit(1);
   }
   mkdirSync(dirname(OUTPUT), { recursive: true });
-  const review: ReviewBundle = {
-    formatVersion: 1,
-    items: collectReviewItems(CONTENT, join(APP, 'assets/bible')),
-  };
-  mkdirSync(dirname(REVIEW_OUTPUT), { recursive: true });
-  writeFileSync(REVIEW_OUTPUT, `${JSON.stringify(review)}\n`);
-  console.log(`${review.items.length} files waiting for review → apps/admin (review desk)`);
+  const calendar = buildCalendar(results, CONTENT, join(APP, 'assets/bible'));
+  mkdirSync(dirname(CALENDAR_OUTPUT), { recursive: true });
+  writeFileSync(CALENDAR_OUTPUT, `${JSON.stringify(calendar)}\n`);
+  console.log(
+    `${calendar.devotionals.length} devotionals and ${calendar.verses?.list.length ?? 0} daily verses → apps/admin (calendar)`,
+  );
   writeFileSync(VERSES_OUTPUT, `${JSON.stringify(builtVerses.bundle)}\n`);
   console.log(
     `${builtVerses.bundle.references.length} daily verses → apps/mobile/assets/content/daily-verses.json${builtVerses.bundle.includesPending ? '  (waiting for review: not for release)' : ''}`,

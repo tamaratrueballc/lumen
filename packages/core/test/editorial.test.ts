@@ -112,25 +112,25 @@ describe('a content file', () => {
     expect(r.status).toBe('published');
   });
 
-  it('will not publish without a different reviewer and a review date', () => {
+  it('publishes without a reviewer (D-40), but a named reviewer must not be the author', () => {
     const noReviewer = PUBLISHED.replace(/reviewer: .*\n/, '').replace(/reviewed_at: .*\n/, '');
-    const r = parseEditorialFile('x', file(noReviewer));
-    expect(r.ok).toBe(false);
-    if (r.ok) return;
-    expect(r.errors.join('\n')).toMatch(/reviewer: is required/);
+    expect(parseEditorialFile('x', file(noReviewer)).ok).toBe(true);
     const self = PUBLISHED.replace('Rui Reviewer', 'Ana Author');
     expect(parseEditorialFile('x', file(self)).ok).toBe(false);
   });
 
-  it('marks AI-assisted drafts and needs their reviewer named from the start', () => {
+  it('marks AI-assisted drafts and publishes them without a reviewer', () => {
     const ai = PUBLISHED.replace(
       'status: published',
       'status: in_review\ndrafted_with: ai',
     ).replace(/reviewed_at: .*\n/, '');
     const r = parseEditorialFile('x', file(ai));
     expect(r.ok && r.item.aiDrafted && r.item.pending).toBe(true);
-    const unnamed = ai.replace(/reviewer: .*\n/, '');
-    expect(parseEditorialFile('x', file(unnamed)).ok).toBe(false);
+    const published = ai
+      .replace(/reviewer: .*\n/, '')
+      .replace('status: in_review', 'status: published');
+    const p = parseEditorialFile('x', file(published));
+    expect(p.ok && p.item.aiDrafted && !p.item.pending).toBe(true);
   });
 
   it('allows a draft without a reviewer', () => {

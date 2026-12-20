@@ -5,8 +5,7 @@ summary: Turning worry into prayer, and receiving a peace beyond understanding.
 passage: Philippians 4:6-7
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 themes: [peace, trust]
 ---
 

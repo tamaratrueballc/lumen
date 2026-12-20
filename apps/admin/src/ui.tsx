@@ -145,10 +145,12 @@ export function Card({ title, children }: { title?: string; children: ReactNode 
   );
 }
 
-export function Page({ children }: { children: ReactNode }) {
+export function Page({ children, wide }: { children: ReactNode; wide?: boolean }) {
   return (
     <View style={{ minHeight: '100%', backgroundColor: c.background, alignItems: 'center' }}>
-      <View style={{ width: '100%', maxWidth: 760, padding: spacing.lg, gap: spacing.md }}>
+      <View
+        style={{ width: '100%', maxWidth: wide ? 1180 : 760, padding: spacing.lg, gap: spacing.md }}
+      >
         {children}
       </View>
     </View>

@@ -4,7 +4,7 @@ import { EDITORIAL_STATUSES, type EditorialStatus } from '../editorial/format';
 import { parseFrontMatter } from '../editorial/markdown';
 
 /**
- * Verse of the day (D-36): a list of 366 references chosen by people, one per calendar day,
+ * Verse of the day (D-36): a list of 366 references, one per calendar day,
  * reviewed before it is published (D-25). Only references: the words always come from the
  * Bible translation the reader has chosen, unchanged.
  */
@@ -52,14 +52,10 @@ export function parseDailyVerses(
     };
   const meta = checked.data;
   const errors: string[] = [];
-  if (meta.drafted_with === 'ai' && !meta.reviewer)
-    errors.push('reviewer: an AI-assisted draft must name the person who will review it');
-  if (meta.status === 'published') {
-    if (!meta.reviewer) errors.push('reviewer: is required to publish');
-    if (!meta.reviewed_at) errors.push('reviewed_at: is required to publish');
-    if (meta.reviewer && meta.reviewer.trim() === meta.author.trim())
-      errors.push('reviewer: must be a different person from the author');
-  }
+  // D-40: texts are published without a human approval step. A reviewer is
+  // optional; when one is named they must differ from the author.
+  if (meta.reviewer && meta.reviewer.trim() === meta.author.trim())
+    errors.push('reviewer: must be a different person from the author');
 
   const references: BibleReference[] = [];
   const seen = new Map<string, number>();

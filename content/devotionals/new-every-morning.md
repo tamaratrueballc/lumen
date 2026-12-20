@@ -5,8 +5,7 @@ summary: Even in grief, God’s mercies never fail and begin again each day.
 passage: Lamentations 3:22-23
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 themes: [trust]
 ---
 

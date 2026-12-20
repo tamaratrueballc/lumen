@@ -5,8 +5,7 @@ summary: Why John wrote his Gospel, how it is built, and what to look for as you
 book: John
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 themes: [trust]
 sources:
   - The Gospel of John itself, especially John 1:1–18, 20:30–31 and 21:24 (BSB)

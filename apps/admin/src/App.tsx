@@ -5,8 +5,8 @@ import type { Session } from '@supabase/supabase-js';
 import { spacing } from '@lumen/ui-tokens';
 import { isAdmin } from './api';
 import { i18n } from './i18n';
+import { Calendar } from './Calendar';
 import { Invitations } from './Invitations';
-import { Review } from './Review';
 import { SignIn } from './SignIn';
 import { SongEditor } from './SongEditor';
 import { SongList } from './SongList';
@@ -31,7 +31,7 @@ function Shell() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [checked, setChecked] = useState<{ userId: string; admin: boolean } | null>(null);
   const [open, setOpen] = useState<string | 'new' | null>(null);
-  const [section, setSection] = useState<'review' | 'songs' | 'invitations'>('review');
+  const [section, setSection] = useState<'calendar' | 'songs' | 'invitations'>('calendar');
 
   useEffect(() => {
     if (!supabase) return;
@@ -76,7 +76,7 @@ function Shell() {
     );
 
   return (
-    <Page>
+    <Page wide={access === 'admin' && section === 'calendar'}>
       <View
         style={{
           flexDirection: 'row',
@@ -108,11 +108,11 @@ function Shell() {
         <>
           <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>
             <Button
-              label={t('admin.sectionReview')}
-              variant={section === 'review' ? 'primary' : 'secondary'}
+              label={t('admin.sectionCalendar')}
+              variant={section === 'calendar' ? 'primary' : 'secondary'}
               onPress={() => {
                 setOpen(null);
-                setSection('review');
+                setSection('calendar');
               }}
             />
             <Button
@@ -129,8 +129,8 @@ function Shell() {
               }}
             />
           </View>
-          {section === 'review' ? (
-            <Review />
+          {section === 'calendar' ? (
+            <Calendar />
           ) : section === 'invitations' ? (
             <Invitations />
           ) : open ? (

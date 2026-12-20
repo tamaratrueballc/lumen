@@ -5,8 +5,7 @@ summary: Jesus speaks about worry, birds and lilies, and what it means to seek f
 passage: Matthew 6:25-34
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 themes: [trust, peace]
 sources:
   - Matthew 5–7, the Sermon on the Mount, of which this passage is part (BSB)

@@ -2,8 +2,7 @@
 list: verse-of-the-day
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 ---
 
 # One reference per line, in order: line 1 is shown on 1 January, line 366 on 31 December

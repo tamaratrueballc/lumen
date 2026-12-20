@@ -5,8 +5,7 @@ summary: When we confess our sins, God is faithful and just to forgive and clean
 passage: 1 John 1:9
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 themes: [forgiveness]
 ---
 

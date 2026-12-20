@@ -21,8 +21,7 @@ versiones `2026-12-11` (términos) y `2026-12-19` (privacidad), en inglés (idio
 
 Diario, acceso a LUMEN Plus, invitaciones (correo y nombre opcional de la persona invitada,
 interés legítimo), Cloudflare como encargado (canciones), región de Supabase (París) y la
-explicación de que algunos borradores se redactan con ayuda de IA y siempre los revisa una
-persona. **Al invitar a alguien, conviene decírselo** (el texto le da a la persona invitada
+explicación de cómo se preparan los textos de estudio (D-40: ya no se afirma revisión humana). **Al invitar a alguien, conviene decírselo** (el texto le da a la persona invitada
 derecho a pedir que se quite la invitación).
 
 ## Decisiones incluidas
@@ -40,3 +39,11 @@ derecho a pedir que se quite la invitación).
   (una prueba comprueba que coinciden).
 - Los textos se pueden leer dentro de la app sin conexión: _My faith → Privacy_ y desde el
   formulario de registro.
+
+## Para el abogado (D-40, 20/12/2026)
+
+Por decisión de la propietaria, los textos de estudio redactados con ayuda de IA se publican sin
+aprobación humana previa y la app no muestra el aviso «redactado con ayuda de IA». Conviene que
+el abogado valore si el art. 50 del Reglamento europeo de IA (transparencia de textos generados
+por IA que se publican) obliga a algún aviso y desde qué fecha. Los textos de privacidad y
+condiciones ya no dicen que una persona los revisa.

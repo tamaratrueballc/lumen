@@ -14,7 +14,7 @@ By using LUMEN you accept these terms. If you create an account, you also confir
 
 LUMEN helps you read the Bible, understand it with explanations written by people, pray with devotionals and worship with music based on the Psalms. Some features are still being built and are marked as coming soon.
 
-LUMEN does not use artificial intelligence: explanations and devotionals are written and reviewed by people.
+The LUMEN app has no artificial intelligence features: it never generates answers and never reads your notes or journal. Explanations and devotionals are prepared in advance and checked against the Bible text.
 
 ## Your account
 

@@ -30,13 +30,11 @@ beforeEach(() => {
 });
 
 describe('content shipped in the app', () => {
-  it('marks every DEMO sample and every draft still waiting for review', () => {
+  it('marks every DEMO sample and every unpublished draft', () => {
     expect(EDITORIAL.formatVersion).toBe(1);
     for (const item of EDITORIAL.items) {
-      expect(item.reviewer).not.toBe('');
-      expect(item.reviewer).not.toBe(item.author);
+      if (item.reviewer) expect(item.reviewer).not.toBe(item.author);
       if (item.demo) expect(item.title.startsWith('DEMO')).toBe(true);
-      if (!item.pending) expect(item.reviewedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
     expect(EDITORIAL.includesDemo).toBe(EDITORIAL.items.some((i) => i.demo));
     expect(EDITORIAL.includesPending).toBe(EDITORIAL.items.some((i) => i.pending));
@@ -80,13 +78,12 @@ describe('article screen', () => {
     expect(mockPush).toHaveBeenCalledWith('/subscribe');
   });
 
-  it('shows the text, how it was drafted, who reviews it, its sources and its draft status', async () => {
+  it('shows the text and its sources, with no AI or review label', async () => {
     mockParams = { id: 'john-3-16-21' };
     await renderWithProviders(<ArticleScreen />);
     expect(screen.getByText('God so loved the world')).toBeOnTheScreen();
-    expect(screen.getByText('Waiting for Paul’s review')).toBeOnTheScreen();
-    expect(screen.getByText(/^First draft prepared with AI assistance\./)).toBeOnTheScreen();
-    expect(screen.getByText('Draft waiting for review')).toBeOnTheScreen();
+    expect(screen.queryByText(/AI assistance|review/i)).toBeNull();
+    expect(screen.queryByText('Not published yet')).toBeNull();
     expect(screen.getByRole('header', { name: 'Sources' })).toBeOnTheScreen();
     expect(screen.getByText('John 3:16, BSB')).toBeOnTheScreen();
   });
@@ -154,14 +151,31 @@ describe('review signature', () => {
   const base = getEditorialItem('psalm-23')!;
   it('says what the reviewer did, with the date', async () => {
     await renderWithProviders(
-      <ReviewSignature item={{ ...base, pending: undefined, reviewedAt: '2026-12-14' }} />,
+      <ReviewSignature
+        item={{ ...base, pending: undefined, reviewer: 'Paul', reviewedAt: '2026-12-14' }}
+      />,
     );
     expect(screen.getByText('Reviewed and approved by Paul · December 14, 2026')).toBeOnTheScreen();
     await renderWithProviders(
       <ReviewSignature
-        item={{ ...base, pending: undefined, reviewedAt: '2026-12-14', review: 'edited' }}
+        item={{
+          ...base,
+          pending: undefined,
+          reviewer: 'Paul',
+          reviewedAt: '2026-12-14',
+          review: 'edited',
+        }}
       />,
     );
     expect(screen.getByText('Edited and approved by Paul · December 14, 2026')).toBeOnTheScreen();
+  });
+
+  it('shows nothing for a text published without review (D-40)', async () => {
+    await renderWithProviders(
+      <ReviewSignature
+        item={{ ...base, pending: undefined, reviewer: '', reviewedAt: '', aiDrafted: true }}
+      />,
+    );
+    expect(screen.queryByText(/approved|AI/)).toBeNull();
   });
 });

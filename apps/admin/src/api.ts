@@ -206,37 +206,3 @@ export async function saveCues(songId: string, rows: SongCueRow[]): Promise<void
     .insert(rows.map((r) => ({ ...r, song_id: songId })));
   if (error) throw error;
 }
-
-/** Review desk (D-39): the latest decision on each file under content/. Admins only. */
-export type ContentReview = Database['ops']['Tables']['content_reviews']['Row'];
-
-export async function listReviews(): Promise<ContentReview[]> {
-  const { data, error } = await db().schema('ops').from('content_reviews').select('*');
-  if (error) throw error;
-  return data;
-}
-
-export async function saveReview(review: {
-  item_path: string;
-  content_hash: string;
-  decision: 'approved' | 'changes_requested';
-  comment: string | null;
-}): Promise<ContentReview> {
-  const { data, error } = await db()
-    .schema('ops')
-    .from('content_reviews')
-    .upsert(review, { onConflict: 'item_path' })
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
-}
-
-export async function removeReview(itemPath: string): Promise<void> {
-  const { error } = await db()
-    .schema('ops')
-    .from('content_reviews')
-    .delete()
-    .eq('item_path', itemPath);
-  if (error) throw error;
-}

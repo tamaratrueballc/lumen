@@ -22,7 +22,7 @@ describe('parseJourneyFile', () => {
     if (!r.ok) expect(r.errors[0]).toContain('psalm-023.md');
   });
 
-  it('needs a review date and another person to publish', () => {
+  it('refuses a reviewer who is also the author', () => {
     const r = parseJourneyFile(
       'psalm-001',
       file(
@@ -30,7 +30,7 @@ describe('parseJourneyFile', () => {
       ),
     );
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.errors.join(' ')).toMatch(/reviewed_at.*different person/);
+    if (!r.ok) expect(r.errors.join(' ')).toMatch(/different person/);
   });
 
   it('refuses quotations and unknown fields', () => {

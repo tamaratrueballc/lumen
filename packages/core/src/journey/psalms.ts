@@ -75,14 +75,10 @@ export function parseJourneyFile(
   const errors: string[] = [];
   if (id !== journeyFileName(meta.day))
     errors.push(`day ${meta.day} must be in a file named ${journeyFileName(meta.day)}.md`);
-  if (meta.drafted_with === 'ai' && !meta.reviewer)
-    errors.push('reviewer: an AI-assisted draft must name the person who will review it');
-  if (meta.status === 'published') {
-    if (!meta.reviewer) errors.push('reviewer: is required to publish');
-    if (!meta.reviewed_at) errors.push('reviewed_at: is required to publish');
-    if (meta.reviewer && meta.reviewer.trim() === meta.author.trim())
-      errors.push('reviewer: must be a different person from the author');
-  }
+  // D-40: texts are published without a human approval step. A reviewer is
+  // optional; when one is named they must differ from the author.
+  if (meta.reviewer && meta.reviewer.trim() === meta.author.trim())
+    errors.push('reviewer: must be a different person from the author');
   const body = parseBody(fm.body, fm.bodyLine);
   errors.push(...body.errors);
   if (body.blocks.some((b) => b.type === 'quote'))

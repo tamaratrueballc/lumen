@@ -52,11 +52,7 @@ export default function ArticleScreen() {
         <Banner tone="warning" title={t('article.demoTitle')} body={t('article.demoBody')} />
       ) : null}
       {item.pending ? (
-        <Banner
-          tone="warning"
-          title={t('article.pendingTitle')}
-          body={t('article.pendingBody', { reviewer: item.reviewer })}
-        />
+        <Banner tone="warning" title={t('article.pendingTitle')} body={t('article.pendingBody')} />
       ) : null}
 
       <View style={{ gap: spacing.xs }}>

@@ -1,20 +1,20 @@
-# Contenido de estudio — guía para autores y revisores
+# Contenido de estudio — guía para autores
 
 Aquí viven las **explicaciones**, **introducciones a libros** y **devocionales** de LUMEN.
-Pueden escribirlos personas o redactarse como **borrador con ayuda de IA** (Claude, durante el
-desarrollo; `drafted_with: ai`). En los dos casos **una persona los revisa y aprueba** antes de
-publicarse: hoy, **Paul** (D-25). La app nunca usa IA.
+Pueden escribirlos personas o redactarlos Claude durante el desarrollo (`drafted_with: ai`).
+La app nunca usa IA.
 
-## Cómo revisa Paul
+## Publicación sin aprobación previa (D-40)
 
-1. Los borradores están en `status: in_review`. Se ven en la vista previa marcados «DRAFT» y con
-   el aviso «Draft waiting for review»; **nunca** entran en la versión de las tiendas.
-2. Paul lee cada texto en la vista previa (o aquí, en GitHub) y dice qué cambiar.
-3. Cuando lo aprueba: `status: published`, `reviewed_at: <fecha>` y `review: approved` (lo
-   aprobó tal cual) o `review: edited` (lo modificó antes de aprobarlo).
-4. Debajo de cada texto la app muestra una firma que siempre dice lo que pasó:
-   «Waiting for Paul’s review» → «Reviewed and approved by Paul · fecha» o «Edited and approved by
-   Paul · fecha». En los borradores de IA añade «First draft prepared with AI assistance».
+Desde el 20/12/2026, por decisión de la propietaria, los textos se publican **sin la aprobación
+de Paul** (`status: published`, sin `reviewer`) y la app **no** muestra el aviso «redactado con
+ayuda de IA» ni dice que una persona los revisó. A cambio, **antes de publicar, Claude comprueba
+que cada texto es fiel**: citas BSB palabra por palabra (lo comprueba también la herramienta),
+referencias, encabezados y atribuciones de los salmos tal como dice el texto, y nada inventado.
+
+Si alguien revisa un texto de verdad, puede añadir `reviewer`, `reviewed_at` y `review`: la app
+lo dirá («Reviewed and approved by …»). Un texto escrito por una persona muestra «Written by …».
+El calendario del panel enseña qué devocional y qué versículo salen cada día.
 
 Cada texto es un archivo Markdown. El nombre del archivo es su identificador: minúsculas,
 números y guiones (`john-3-16-21.md`). **No lo cambies una vez publicado.**
@@ -36,10 +36,10 @@ title: Loved by God
 summary: One or two sentences shown in lists.
 passage: John 3:16-21 # introducciones: «book: John» en su lugar
 author: Nombre Apellido
-reviewer: Otra Persona # obligatorio para publicar; distinto del autor
+reviewer: Otra Persona # opcional (D-40); si se indica, distinto del autor
 drafted_with: person # person | ai (borrador redactado con ayuda de IA)
 review: approved # approved | edited (lo que hizo el revisor al aprobarlo)
-reviewed_at: 2026-12-12 # obligatorio para publicar
+reviewed_at: 2026-12-12 # solo si hubo revisión (D-40)
 status: draft # draft | in_review | published
 themes: [trust, peace] # peace, trust, forgiveness, rest
 sources: # obras consultadas (obligatorio salvo en devocionales)
@@ -65,15 +65,15 @@ Reglas que comprueba la herramienta:
 - **Citas bíblicas**: si la línea de cita termina en `, BSB` o `, WEB`, el texto citado se
   compara **palabra por palabra** con la traducción incluida en la app. Se puede citar parte de
   un versículo, pero no cambiar una palabra. La KJV no se puede citar así (no está en la app).
-- En la versión de las tiendas solo entra lo `published`, con revisor (otra persona) y fecha de
-  revisión. La vista previa de desarrollo también muestra lo que está `in_review`, marcado.
-- Un borrador con `drafted_with: ai` debe nombrar desde el principio a quien lo revisará.
+- En la versión de las tiendas solo entra lo `published`. La vista previa de desarrollo también
+  muestra lo que está `in_review`, marcado «Not published yet».
+- `reviewer` es opcional; si se indica, tiene que ser una persona distinta del autor.
 - Un devocional con `date` se muestra ese día; los que no tienen fecha se turnan, uno por día.
 
 ## Recorrido de los Salmos (D-34)
 
 `content/journeys/psalms/psalm-001.md` … `psalm-150.md`: un archivo por día (el día N es el
-Salmo N). Se revisan igual que el resto: `status: in_review` → `published` con `reviewed_at`.
+Salmo N). Se publican igual que el resto (`status: published`).
 
 ```markdown
 ---
@@ -83,8 +83,7 @@ title: The Lord is my shepherd
 prompt: Which part of the shepherd’s care do you most need today?
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 ---
 
 Una introducción breve (uno o dos párrafos). Sin citas `>`: el lector abre el salmo entero.
@@ -93,15 +92,16 @@ Una introducción breve (uno o dos párrafos). Sin citas `>`: el lector abre el 
 ## Versículo del día (D-36)
 
 `content/verses/verse-of-the-day.md`: 366 líneas, una referencia por día del año (la línea 60
-es el 29 de febrero). Solo referencias, nunca el texto: la app lo toma de su Biblia. Paul la
-revisa como el resto (`status: published` + `reviewed_at`). Se admiten rangos de hasta 4
+es el 29 de febrero). Solo referencias, nunca el texto: la app lo toma de su Biblia. Se publica
+como el resto (`status: published`). Se admiten rangos de hasta 4
 versículos del mismo capítulo (`Philippians 4:6-7`).
 
-## Revisar desde el panel (D-39)
+## Calendario en el panel (D-40)
 
-Paul puede aprobar cualquier archivo `in_review` en la sección **Revisar** del panel. Cada hora
-una tarea de GitHub pone `status: published` y `reviewed_at` en los archivos aprobados, si su
-texto no ha cambiado desde la aprobación. Revisar a mano en el archivo sigue funcionando.
+La sección **Calendario** del panel muestra, día a día, el devocional y el versículo que la app
+enseña (verde: publicado; ámbar: sin publicar; rojo: falta texto). Los datos los genera
+`pnpm content:build` en `apps/admin/src/generated/calendar.json`. El escritorio de revisión de
+D-39 se retiró.
 
 ## Comandos
 

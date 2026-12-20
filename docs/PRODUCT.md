@@ -7,7 +7,7 @@ especial atención a personas de 50+ años.
 
 ## Principios
 
-- **Sin IA**: todo el contenido explicativo lo escriben y revisan personas.
+- **Sin IA en la app**: el contenido explicativo se carga como texto ya escrito y comprobado contra la Biblia (D-40); la app no genera nada.
 - **Fidelidad**: el texto bíblico se muestra tal como lo publica su fuente, con su nombre y licencia.
 - **Privacidad**: datos mínimos, diario privado, sin analítica con texto del usuario,
   exportación y eliminación de cuenta (RGPD).

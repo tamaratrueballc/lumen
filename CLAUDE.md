@@ -1,7 +1,7 @@
 # CLAUDE.md — instrucciones permanentes para trabajar en LUMEN
 
 LUMEN es una app cristiana de suscripción (iOS/Android): lectura de la Biblia, explicaciones
-escritas por personas, devocionales y música de adoración basada en los Salmos.
+fieles al texto bíblico, devocionales y música de adoración basada en los Salmos.
 Lee también `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` y
 `docs/PROGRESS.md` antes de empezar una tarea.
 
@@ -10,9 +10,11 @@ Lee también `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` y
 1. **Sin IA en la app.** Nada de chat con IA, respuestas generadas, llamadas a proveedores de
    IA (OpenAI, Anthropic, Google…), embeddings ni búsqueda semántica. **No instales SDKs de IA.**
 2. **Coste de IA: 0 $. Ninguna API de pago.** Explicaciones y devocionales se cargan como
-   contenido. Desde el 12/12/2026 (D-25, aprobado por la propietaria) Claude puede redactar
-   **borradores** durante el desarrollo (`drafted_with: ai`), pero **solo se publican cuando
-   Paul los revisa y aprueba**, y la app dice con claridad que se redactaron con ayuda de IA.
+   contenido. Claude redacta textos durante el desarrollo (`drafted_with: ai`, D-25). Desde el
+   20/12/2026 (D-40, decisión expresa de la propietaria) **se publican sin la aprobación de
+   Paul**, y la app **no** muestra el aviso «redactado con ayuda de IA». A cambio, Claude
+   **siempre comprueba que cada texto es fiel**: citas BSB palabra por palabra, referencias y
+   encabezados correctos, nada inventado. La app tampoco afirma que una persona los revisó.
 3. **Inglés primero** (idioma base de interfaz y contenido); español después. i18n desde el
    principio: **ningún texto de interfaz va escrito directamente en los componentes**
    (ESLint `react/jsx-no-literals` lo impide; las claves viven en `packages/i18n/src/locales`).

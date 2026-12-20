@@ -51,7 +51,7 @@ export interface EditorialItem {
   date?: string;
   /** Sample content for development. Never in a production build. */
   demo?: true;
-  /** Drafted with AI assistance during development, then reviewed by a person (D-25). */
+  /** Drafted with AI assistance (D-25). Since D-40 published without a human approval step. */
   aiDrafted?: true;
   /** Still waiting for review (`in_review`): shown in development builds only. */
   pending?: true;

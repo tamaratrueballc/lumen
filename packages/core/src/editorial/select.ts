@@ -72,10 +72,10 @@ export function localDateKey(date: Date): string {
  * The devotional for a day: the one written for that date if there is one; otherwise the
  * undated devotionals take turns, one per day, so everyone sees the same one on the same day.
  */
-export function devotionalForDate(
-  items: readonly EditorialItem[],
+export function devotionalForDate<T extends Pick<EditorialItem, 'id' | 'kind' | 'date'>>(
+  items: readonly T[],
   date: Date,
-): EditorialItem | undefined {
+): T | undefined {
   const key = localDateKey(date);
   const devotionals = items.filter((i) => i.kind === 'devotional');
   const exact = devotionals.find((i) => i.date === key);

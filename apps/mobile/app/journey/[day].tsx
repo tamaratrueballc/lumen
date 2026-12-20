@@ -64,11 +64,7 @@ export default function JourneyDayScreen() {
       <StackHeader title={t('journey.dayShort', { day })} />
 
       {text?.pending ? (
-        <Banner
-          tone="warning"
-          title={t('article.pendingTitle')}
-          body={t('article.pendingBody', { reviewer: text.reviewer })}
-        />
+        <Banner tone="warning" title={t('article.pendingTitle')} body={t('article.pendingBody')} />
       ) : null}
 
       <View style={{ gap: spacing.xs }}>

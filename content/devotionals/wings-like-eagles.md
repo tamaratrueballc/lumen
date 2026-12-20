@@ -5,8 +5,7 @@ summary: Those who wait on the Lord receive new strength for the journey.
 passage: Isaiah 40:31
 author: Claude (AI)
 drafted_with: ai
-reviewer: Paul
-status: in_review
+status: published
 themes: [rest, trust]
 ---
 
