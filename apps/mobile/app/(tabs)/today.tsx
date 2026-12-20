@@ -5,11 +5,11 @@ import { BookText, Headphones, Share2 } from 'lucide-react-native';
 import { devotionalForDate, formatReference, type EditorialItem } from '@lumen/core';
 import { radii, spacing } from '@lumen/ui-tokens';
 import { Artwork, Card, IconButton, Screen, Text, Tile } from '@/components';
-import { SAMPLE_VERSE, SAMPLE_VERSE_REFERENCE } from '@/features/bible/sample-verse';
 import { useReaderStore } from '@/features/bible/reader-store';
 import { TranslationNotice } from '@/features/bible/TranslationNotice';
 import { articleHref, EDITORIAL } from '@/features/study/content';
 import { JourneyCard } from '@/features/journey/JourneyCard';
+import { useDailyVerse } from '@/features/verses/daily-verse';
 
 const ON_ART = '#FFFFFF';
 const ON_ART_MUTED = 'rgba(255, 255, 255, 0.88)';
@@ -65,6 +65,7 @@ export default function Today() {
   const { t, i18n } = useTranslation();
   const position = useReaderStore((s) => s.position);
   const hasRead = useReaderStore((s) => s.lastReadAt !== null);
+  const goTo = useReaderStore((s) => s.goTo);
   const readingAt = formatReference({
     book: position.book,
     startChapter: position.chapter,
@@ -77,11 +78,16 @@ export default function Today() {
     month: 'long',
     day: 'numeric',
   });
-  const verseLine = t('common.pair', {
-    first: SAMPLE_VERSE_REFERENCE,
-    second: SAMPLE_VERSE.translation,
-  });
-  const quoted = t('today.quotedVerse', { text: SAMPLE_VERSE.text });
+  const verse = useDailyVerse(now);
+  const verseLine = t('common.pair', { first: verse.reference, second: verse.translation });
+  const quoted = t('today.quotedVerse', { text: verse.text });
+  const verseEyebrow = verse.pending
+    ? t('common.pair', { first: t('today.verseOfTheDay'), second: t('study.draft') })
+    : t('today.verseOfTheDay');
+  const openVerse = () => {
+    goTo({ book: verse.book, chapter: verse.chapter }, verse.verse);
+    router.navigate('/bible');
+  };
 
   return (
     <Screen>
@@ -97,9 +103,15 @@ export default function Today() {
       <Artwork variant="forest" radius={radii.card + 4} style={{ minHeight: 260 }}>
         <View style={{ flex: 1, padding: spacing.lg, gap: spacing.lg }}>
           <Text variant="eyebrow" style={{ color: ON_ART_MUTED }}>
-            {t('today.verseOfTheDay')}
+            {verseEyebrow}
           </Text>
-          <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.pair', { first: quoted, second: verseLine })}
+            accessibilityHint={t('today.verseHint')}
+            onPress={openVerse}
+            style={{ flex: 1, justifyContent: 'flex-end', minHeight: 48 }}
+          >
             <Text
               variant="editorial"
               accessibilityLanguage="en"
@@ -107,7 +119,7 @@ export default function Today() {
             >
               {quoted}
             </Text>
-          </View>
+          </Pressable>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Text variant="label" style={{ color: ON_ART_MUTED, flex: 1 }}>
               {verseLine}
@@ -119,7 +131,7 @@ export default function Today() {
               onPress={() =>
                 void Share.share({
                   message: t('today.shareMessage', {
-                    text: SAMPLE_VERSE.text,
+                    text: verse.text,
                     reference: verseLine,
                   }),
                 })

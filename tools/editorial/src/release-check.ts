@@ -29,6 +29,14 @@ if (journey.includesPending)
     'The Psalms journey includes drafts waiting for review: run pnpm content:build --production',
   );
 
+const verses = JSON.parse(readFileSync(join(ASSETS, 'content/daily-verses.json'), 'utf8')) as {
+  includesPending: boolean;
+};
+if (verses.includesPending)
+  problems.push(
+    'The verse of the day list is waiting for review: run pnpm content:build --production',
+  );
+
 const music = JSON.parse(readFileSync(join(ASSETS, 'content/music.json'), 'utf8')) as {
   includesDemo: boolean;
   includesUnverified: boolean;

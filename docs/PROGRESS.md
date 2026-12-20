@@ -196,3 +196,13 @@ Orden aprobado: 1) elección gratis diaria y plan anual; 2) letra sincronizada c
 - **4. Hecho (D-35)**: diario cifrado de extremo a extremo, opcional y gratis, con código de
   rescate. Migración `20261220110000_journal_encryption.sql` (pgTAP 176, 13 archivos);
   pantalla `/journal-security`. Aplicado y probado en la nube por la propietaria.
+
+## Terminar My faith (20/12/2026)
+
+Elegido por la propietaria: listas propias de canciones y versículos; «mi momento diario»
+(rutina + recordatorio local, sin rachas); versículo del día con lista elegida que revisa Paul.
+
+- **Versículo del día. Hecho (D-36)**: 366 referencias en `content/verses/verse-of-the-day.md`
+  (en revisión de Paul); `daily.ts` en core; `pnpm content:build` crea
+  `assets/content/daily-verses.json`; la tarjeta de Today usa el texto de la Biblia de la app en
+  la traducción del lector y abre el versículo al tocarlo.

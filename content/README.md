@@ -90,6 +90,13 @@ status: in_review
 Una introducción breve (uno o dos párrafos). Sin citas `>`: el lector abre el salmo entero.
 ```
 
+## Versículo del día (D-36)
+
+`content/verses/verse-of-the-day.md`: 366 líneas, una referencia por día del año (la línea 60
+es el 29 de febrero). Solo referencias, nunca el texto: la app lo toma de su Biblia. Paul la
+revisa como el resto (`status: published` + `reviewed_at`). Se admiten rangos de hasta 4
+versículos del mismo capítulo (`Philippians 4:6-7`).
+
 ## Comandos
 
 ```bash

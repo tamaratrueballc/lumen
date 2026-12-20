@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { buildBundle, collect } from './collect';
 import { buildJourney, collectJourney } from './journey';
+import { buildDailyVerses, collectDailyVerses } from './verses';
 import { buildMusicBundle, collectMusic, writeMusic } from './music';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -18,6 +19,7 @@ const CONTENT = join(ROOT, 'content');
 const APP = join(ROOT, 'apps/mobile');
 export const OUTPUT = join(APP, 'assets/content/editorial.json');
 const JOURNEY_OUTPUT = join(APP, 'assets/content/journey-psalms.json');
+const VERSES_OUTPUT = join(APP, 'assets/content/daily-verses.json');
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -27,6 +29,7 @@ const command = positionals[0];
 const results = collect(CONTENT, join(APP, 'assets/bible'));
 const music = collectMusic(CONTENT);
 const journey = collectJourney(CONTENT);
+const verses = collectDailyVerses(CONTENT, join(APP, 'assets/bible'));
 
 if (command === 'check') {
   let failed = 0;
@@ -61,8 +64,15 @@ if (command === 'check') {
     `✔ Psalms journey: ${journey.length} days (${byStatus('published')} published, ${byStatus('in_review')} in review, ${byStatus('draft')} drafts)`,
   );
   failed += journeyFailed;
+  if (verses) {
+    console.log(
+      `${verses.errors.length ? '✘' : '✔'} ${verses.path} (${verses.status ?? 'invalid'})`,
+    );
+    for (const e of verses.errors) console.log(`    ${e}`);
+    if (verses.errors.length) failed++;
+  }
   console.log(
-    `\n${results.length + music.length + journey.length} files, ${failed} with problems.`,
+    `\n${results.length + music.length + journey.length + (verses ? 1 : 0)} files, ${failed} with problems.`,
   );
   process.exit(failed ? 1 : 0);
 } else if (command === 'build') {
@@ -84,7 +94,17 @@ if (command === 'check') {
     console.error('\nNothing was built. Fix the files above (pnpm content:check).');
     process.exit(1);
   }
+  const builtVerses = buildDailyVerses(verses, { production: values.production });
+  if (!builtVerses.ok) {
+    for (const e of builtVerses.errors) console.error(e);
+    console.error('\nNothing was built. Fix the files above (pnpm content:check).');
+    process.exit(1);
+  }
   mkdirSync(dirname(OUTPUT), { recursive: true });
+  writeFileSync(VERSES_OUTPUT, `${JSON.stringify(builtVerses.bundle)}\n`);
+  console.log(
+    `${builtVerses.bundle.references.length} daily verses → apps/mobile/assets/content/daily-verses.json${builtVerses.bundle.includesPending ? '  (waiting for review: not for release)' : ''}`,
+  );
   writeFileSync(JOURNEY_OUTPUT, `${JSON.stringify(builtJourney.bundle)}\n`);
   const pendingDays = builtJourney.bundle.days.filter((d) => d.pending).length;
   console.log(

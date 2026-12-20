@@ -471,3 +471,16 @@ es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lu
   antes de activarlo y no deja continuar hasta marcar «I’ve written down my recovery code».
 - Aún no hay opción para desactivarlo; se puede cambiar la contraseña, recuperarla con el
   código y bloquear el diario en un dispositivo.
+
+## D-36 · Versículo del día: lista elegida, revisa Paul (20/12/2026, aprobado por la propietaria)
+
+- `content/verses/verse-of-the-day.md`: 366 referencias, una por línea (día 1 = 1 de enero; el
+  29 de febrero es el día 60 y en años no bisiestos se salta). **Solo referencias, ningún
+  texto**: las palabras salen de la Biblia de la app, sin modificar, en la traducción que lee el
+  usuario (BSB o WEB; KJV si la tiene en el móvil).
+- Borrador de Claude (`drafted_with: ai`, `status: in_review`, revisor Paul). `pnpm
+content:check` comprueba que cada versículo existe en BSB y WEB (máx. 4 versículos de un mismo
+  capítulo, sin repetir). Las compilaciones de tienda solo llevan la lista si está `published`;
+  si no, Today muestra el Salmo 119:105 de siempre. `release:check` lo vigila.
+- En la vista previa la tarjeta dice «DRAFT» mientras la lista espera revisión. Tocar el
+  versículo lo abre en la Biblia. Sin servidor ni SQL: va dentro de la app.
