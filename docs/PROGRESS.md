@@ -234,4 +234,4 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
   borrador; añadir, editar y borrar cada día en el calendario.
 - ✔ App: Today usa el versículo y el devocional subidos (y los incluidos si falta un día).
 - ✔ App: pantalla «Share the verse» con imagen verde o crema, post o reel/historia.
-- ⚠ Pendiente: aplicar la migración en la nube (SQL Editor).
+- ✔ Migración aplicada en la nube (SQL Editor, 20/12/2026).
