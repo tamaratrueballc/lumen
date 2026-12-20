@@ -597,3 +597,16 @@ content:check` comprueba que cada versículo existe en BSB y WEB (máx. 4 versí
   `react-native-view-shot`; se comparte con `expo-sharing` (ambas MIT, incluidas en Expo, sin
   servicios externos ni datos enviados). En la web solo se comparte como texto. Los botones de
   «imagen para redes» del boceto del panel no se construyen.
+
+## D-42 · Desde enero de 2027 solo cuentan los textos subidos (20/12/2026, petición de la propietaria)
+
+- La propietaria pide borrar lo que aparecía en enero y meses siguientes antes de subir enero.
+  Eso no estaba en la base de datos: eran los textos incluidos en la app (lista de 366
+  versículos y 7 devocionales que se repiten), que rellenaban el calendario.
+- `BUILT_IN_DAILY_UNTIL = '2026-12-31'` (`packages/core/src/daily/month.ts`): hasta esa fecha se
+  usan los textos incluidos; desde el 1/1/2027 solo lo subido desde el calendario. Un día sin
+  nada subido: el calendario lo marca en rojo, Today muestra «sin devocional» y el versículo de
+  reserva (Salmo 119:105). Los devocionales incluidos siguen en Study.
+- Primer mes preparado: `content/daily/2027-01.md` (31 versículos y 31 devocionales, redactados
+  por Claude; cada cita BSB, referencia y encabezado de salmo comprobados contra la Biblia de la
+  app; 0 errores con el mismo validador del panel).

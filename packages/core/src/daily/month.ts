@@ -1,6 +1,7 @@
 import type { BundledBook } from '../bible/bundle-format';
 import { parseReference, type BibleReference } from '../bible/reference';
 import { parseBody } from '../editorial/markdown';
+import { localDateKey } from '../editorial/select';
 import {
   checkQuotations,
   citedBooks,
@@ -256,4 +257,16 @@ export function verseFromColumns(row: {
     endChapter: row.verse_chapter,
     endVerse: row.verse_end ?? row.verse_start,
   };
+}
+
+/**
+ * The texts built into the app (the 366-verse list and the rotating devotionals) fill the days
+ * up to this date. From the next day on, only texts uploaded from the calendar count: a day
+ * with nothing uploaded has no devotional, and the verse falls back to Psalm 119:105 (D-42).
+ */
+export const BUILT_IN_DAILY_UNTIL = '2026-12-31';
+
+/** True when the built-in texts still apply on this local date. */
+export function builtInDailyApplies(date: Date): boolean {
+  return localDateKey(date) <= BUILT_IN_DAILY_UNTIL;
 }

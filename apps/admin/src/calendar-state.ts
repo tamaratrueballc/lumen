@@ -1,4 +1,5 @@
 import {
+  builtInDailyApplies,
   dailyVerseIndex,
   devotionalForDate,
   formatReference,
@@ -105,6 +106,9 @@ export function dayPlan(data: CalendarData, date: Date, row?: DayRow): DayPlan {
 
 /** The app's built-in texts for a day: the 366-verse list and the devotionals in rotation. */
 function fallbackPlan(data: CalendarData, date: Date, key: string): DayPlan {
+  // D-42: from 2027 only uploaded texts count.
+  if (!builtInDailyApplies(date))
+    return { date, key, devotional: { state: 'none' }, verse: { state: 'none' } };
   const published = data.devotionals
     .filter((d) => d.status === 'published')
     .map((d) => ({ ...d, kind: 'devotional' as const }));

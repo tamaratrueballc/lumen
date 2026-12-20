@@ -42,7 +42,21 @@ describe('calendar', () => {
     const a = dayPlan(data, new Date(2026, 11, 20, 12)).devotional.item!.id;
     const b = dayPlan(data, new Date(2026, 11, 21, 12)).devotional.item!.id;
     expect(new Set([a, b])).toEqual(new Set(['a', 'b']));
-    expect(dayPlan(data, new Date(2027, 0, 1, 12)).verse.item!.reference).toBe('R1');
+    expect(dayPlan(data, new Date(2026, 0, 1, 12)).verse.item!.reference).toBe('R1');
+  });
+
+  it('from 2027 shows only uploaded texts (D-42)', () => {
+    const data: CalendarData = {
+      devotionals: [dev('a', 'published')],
+      verses: {
+        status: 'published',
+        list: Array.from({ length: 366 }, (_, i) => ({ reference: `R${i + 1}`, text: 't' })),
+      },
+    };
+    expect(dayPlan(data, new Date(2026, 11, 31, 12)).verse.state).toBe('ready');
+    const jan = dayPlan(data, new Date(2027, 0, 1, 12));
+    expect(jan.devotional.state).toBe('none');
+    expect(jan.verse.state).toBe('none');
   });
 
   it('marks unpublished texts as pending and missing ones as none', () => {
@@ -96,7 +110,7 @@ describe('uploaded days', () => {
       status: 'draft',
     });
     expect(draft.verse.state).toBe('pending');
-    expect(draft.devotional).toMatchObject({ state: 'ready', item: { id: 'a' } });
+    expect(draft.devotional.state).toBe('none'); // D-42: no built-in texts in 2027
   });
 
   it('goes to the database and back unchanged', () => {

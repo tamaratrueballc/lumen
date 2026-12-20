@@ -235,3 +235,8 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
 - ✔ App: Today usa el versículo y el devocional subidos (y los incluidos si falta un día).
 - ✔ App: pantalla «Share the verse» con imagen verde o crema, post o reel/historia.
 - ✔ Migración aplicada en la nube (SQL Editor, 20/12/2026).
+
+## D-42 · Enero de 2027 (20/12/2026)
+
+- ✔ Desde 2027 el calendario y la app solo usan textos subidos.
+- ✔ `content/daily/2027-01.md` listo y validado (31 días). Pendiente: subirlo desde el panel.

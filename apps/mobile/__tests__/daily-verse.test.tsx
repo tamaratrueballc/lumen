@@ -15,7 +15,7 @@ jest.mock('expo-router', () => ({
 describe('verse of the day', () => {
   it('takes the words from the Bible in the app, unchanged', () => {
     expect(DAILY_VERSES.references).toHaveLength(366);
-    const day = new Date(2027, 0, 1);
+    const day = new Date(2026, 0, 1);
     const v = dailyVerse(DAILY_VERSES, 'BSB', day);
     const ref = DAILY_VERSES.references[0]!;
     expect(v.book).toBe(ref.book);
@@ -23,6 +23,11 @@ describe('verse of the day', () => {
       true,
     );
     expect(v.translation).toBe('BSB');
+  });
+
+  it('from 2027 the built-in list no longer applies (D-42)', () => {
+    const v = dailyVerse(DAILY_VERSES, 'BSB', new Date(2027, 0, 1));
+    expect(v.reference).toBe('Psalm 119:105');
   });
 
   it('falls back to Psalm 119:105 when no list is published', () => {

@@ -1,4 +1,5 @@
 import {
+  builtInDailyApplies,
   dailyVerseFor,
   formatReference,
   type BibleReference,
@@ -26,7 +27,8 @@ export interface DailyVerse {
 
 /**
  * Today's verse, in the reader's translation: the one uploaded for the date (D-41) if there
- * is one, otherwise the list's. Falls back to Psalm 119:105 (BSB).
+ * is one, otherwise the list's (only up to BUILT_IN_DAILY_UNTIL, D-42). Falls back to
+ * Psalm 119:105 (BSB).
  */
 export function dailyVerse(
   list: DailyVerseBundle,
@@ -35,7 +37,7 @@ export function dailyVerse(
   read: typeof verseText = verseText,
   uploaded: BibleReference | null = null,
 ): DailyVerse {
-  const ref = uploaded ?? dailyVerseFor(list, date);
+  const ref = uploaded ?? (builtInDailyApplies(date) ? dailyVerseFor(list, date) : null);
   if (ref?.startVerse) {
     const parts: string[] = [];
     for (let v = ref.startVerse; v <= (ref.endVerse ?? ref.startVerse); v++) {

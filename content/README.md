@@ -131,8 +131,9 @@ The devotional, in one or more paragraphs.
   errores para Claude».
 - «Publicar mes» o «Guardar como borrador» sustituyen los textos de ese mes. Cada día también se
   puede añadir, editar o borrar en el propio calendario.
-- Un día sin texto subido usa el contenido incluido en la app (lista de 366 versículos y
-  devocionales de `content/devotionals`).
+- Los archivos de cada mes se guardan en `content/daily/` (p. ej. `content/daily/2027-01.md`).
+- Hasta el 31/12/2026, un día sin texto subido usa el contenido incluido en la app. Desde el
+  1/1/2027 solo cuenta lo subido (D-42): un día vacío sale en rojo en el calendario.
 - La app lee los días publicados de `content.daily_texts` y los guarda en el móvil (una semana
   atrás y cinco adelante), así que funciona sin conexión.
 

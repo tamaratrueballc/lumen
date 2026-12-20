@@ -2,7 +2,12 @@ import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { BookText, Headphones, Share2 } from 'lucide-react-native';
-import { devotionalForDate, formatReference, type EditorialItem } from '@lumen/core';
+import {
+  builtInDailyApplies,
+  devotionalForDate,
+  formatReference,
+  type EditorialItem,
+} from '@lumen/core';
 import { radii, spacing } from '@lumen/ui-tokens';
 import { Artwork, Card, IconButton, Screen, Text, Tile } from '@/components';
 import { useReaderStore } from '@/features/bible/reader-store';
@@ -79,7 +84,9 @@ export default function Today() {
   useSyncDailyTexts();
   const dailyRows = useDailyTextsStore((s) => s.rows);
   const now = new Date();
-  const devotional = dailyDevotional(dailyRows, now) ?? devotionalForDate(EDITORIAL.items, now);
+  const devotional =
+    dailyDevotional(dailyRows, now) ??
+    (builtInDailyApplies(now) ? devotionalForDate(EDITORIAL.items, now) : undefined);
   const date = now.toLocaleDateString(i18n.language, {
     weekday: 'long',
     month: 'long',
