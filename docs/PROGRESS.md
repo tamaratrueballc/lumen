@@ -212,3 +212,10 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
 - **Mi momento diario. Hecho (D-38)**: pantalla `/moment`, recordatorio local diario, sin rachas;
   solo en el móvil. Nueva dependencia `expo-notifications` (gratis). Con esto **My faith queda
   completa** (sin «Coming soon»).
+
+## Escritorio de revisión (20/12/2026)
+
+- **Hecho (D-39)**: sección «Revisar» en el panel con los 162 textos pendientes; aprobar o pedir
+  cambios; publicación automática cada hora con GitHub Actions. Migración
+  `20261220130000_content_reviews.sql` (pgTAP 195, 15 archivos). **Pendiente: aplicar la
+  migración en la nube y crear las dos variables del repositorio en GitHub.**

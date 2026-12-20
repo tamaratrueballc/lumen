@@ -97,6 +97,12 @@ es el 29 de febrero). Solo referencias, nunca el texto: la app lo toma de su Bib
 revisa como el resto (`status: published` + `reviewed_at`). Se admiten rangos de hasta 4
 versículos del mismo capítulo (`Philippians 4:6-7`).
 
+## Revisar desde el panel (D-39)
+
+Paul puede aprobar cualquier archivo `in_review` en la sección **Revisar** del panel. Cada hora
+una tarea de GitHub pone `status: published` y `reviewed_at` en los archivos aprobados, si su
+texto no ha cambiado desde la aprobación. Revisar a mano en el archivo sigue funcionando.
+
 ## Comandos
 
 ```bash

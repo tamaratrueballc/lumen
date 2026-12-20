@@ -6,6 +6,7 @@ import { spacing } from '@lumen/ui-tokens';
 import { isAdmin } from './api';
 import { i18n } from './i18n';
 import { Invitations } from './Invitations';
+import { Review } from './Review';
 import { SignIn } from './SignIn';
 import { SongEditor } from './SongEditor';
 import { SongList } from './SongList';
@@ -30,7 +31,7 @@ function Shell() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [checked, setChecked] = useState<{ userId: string; admin: boolean } | null>(null);
   const [open, setOpen] = useState<string | 'new' | null>(null);
-  const [section, setSection] = useState<'songs' | 'invitations'>('songs');
+  const [section, setSection] = useState<'review' | 'songs' | 'invitations'>('review');
 
   useEffect(() => {
     if (!supabase) return;
@@ -107,6 +108,14 @@ function Shell() {
         <>
           <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>
             <Button
+              label={t('admin.sectionReview')}
+              variant={section === 'review' ? 'primary' : 'secondary'}
+              onPress={() => {
+                setOpen(null);
+                setSection('review');
+              }}
+            />
+            <Button
               label={t('admin.sectionSongs')}
               variant={section === 'songs' ? 'primary' : 'secondary'}
               onPress={() => setSection('songs')}
@@ -120,7 +129,9 @@ function Shell() {
               }}
             />
           </View>
-          {section === 'invitations' ? (
+          {section === 'review' ? (
+            <Review />
+          ) : section === 'invitations' ? (
             <Invitations />
           ) : open ? (
             <SongEditor

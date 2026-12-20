@@ -1,0 +1,79 @@
+# Review desk (D-39): publishes the texts Paul approved in the admin panel.
+# Every hour it asks Supabase which files are approved (ops.approved_reviews(), public, no
+# comments). Only if one is still waiting in the repository does it install, rebuild the content
+# and push; Cloudflare then rebuilds the preview and the panel. Free: a check takes seconds.
+#
+# Needs two repository variables (Settings → Secrets and variables → Actions → Variables):
+#   SUPABASE_URL       https://<project>.supabase.co
+#   SUPABASE_ANON_KEY  the public (anon / publishable) key, the same one the app uses
+name: Publish approved texts
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-reviews
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ask which texts are approved
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::notice::SUPABASE_URL and SUPABASE_ANON_KEY repository variables are not set yet: nothing to do."
+            echo '[]' > "$RUNNER_TEMP/approved.json"
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST \
+            "$SUPABASE_URL/rest/v1/rpc/approved_reviews" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Content-Profile: ops" \
+            -H "Content-Type: application/json" \
+            -d '{}' > "$RUNNER_TEMP/approved.json"
+
+      - name: Anything to publish?
+        id: check
+        run: |
+          node tools/editorial/review-sync.mjs content "$RUNNER_TEMP/approved.json" --check | tee "$RUNNER_TEMP/check.txt"
+          grep -o 'to_publish=[0-9]*' "$RUNNER_TEMP/check.txt" >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@v4
+        if: steps.check.outputs.to_publish != '0'
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.to_publish != '0'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Publish and rebuild the content
+        if: steps.check.outputs.to_publish != '0'
+        run: |
+          pnpm install --frozen-lockfile
+          node tools/editorial/review-sync.mjs content "$RUNNER_TEMP/approved.json"
+          pnpm content:check
+          pnpm content:build
+
+      - name: Commit and push
+        if: steps.check.outputs.to_publish != '0'
+        run: |
+          git config user.name "lumen-review-desk"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content apps/mobile/assets/content apps/mobile/assets/music apps/admin/src/generated
+          git commit -m "Publish ${{ steps.check.outputs.to_publish }} text(s) approved by Paul in the review desk"
+          git pull --rebase origin main
+          git push origin HEAD:main

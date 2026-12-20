@@ -516,3 +516,25 @@ content:check` comprueba que cada versículo existe en BSB y WEB (máx. 4 versí
   Ajustes. Hora en pasos de 15 min con botones − / + (sin selector nativo extra). En la vista
   previa web no hay recordatorios y la pantalla lo dice.
 - My faith: la tarjeta «Coming soon» pasa a «Set up my daily moment» o «1 of 2 done today».
+
+## D-39 · Escritorio de revisión en el panel, con publicación automática (20/12/2026, aprobado por la propietaria)
+
+- El panel (`apps/admin`) tiene una sección **Revisar**, la primera: todo lo que está
+  `in_review` en `content/` (explicaciones, introducciones, devocionales, los 150 días de los
+  Salmos y la lista del versículo del día, esta con el texto BSB de cada referencia). Se lee
+  allí mismo y se **aprueba** o se **piden cambios** con un comentario.
+- La lista la genera `pnpm content:build` en `apps/admin/src/generated/review-items.json`, con
+  una **huella** (sha256) de cada archivo sin los campos de revisión. La decisión se guarda en
+  `ops.content_reviews` (una fila por archivo; solo administradores; RLS con pgTAP en
+  `015_content_reviews.test.sql`) junto a la huella del texto que se leyó: si el archivo cambia
+  después, la aprobación ya no vale y vuelve a «Por revisar».
+- Publicación automática: `.github/workflows/publish-reviews.yml` (GitHub Actions, plan
+  gratuito) cada hora llama a `ops.approved_reviews()` (pública: solo ruta, huella y fecha; sin
+  comentarios ni revisor). `tools/editorial/review-sync.mjs` (Node sin dependencias) decide si
+  hay algo que publicar; solo entonces instala, pone `status: published` + `reviewed_at`,
+  ejecuta `content:check` y `content:build` y hace push. Cloudflare recompila la vista previa y
+  el panel. Una comprobación sin trabajo tarda segundos (≈720 min/mes como máximo de 2.000).
+- Los comentarios de «pedir cambios» no salen del panel: el botón «Copiar los cambios para
+  Claude» los copia para pegarlos en el chat.
+- Necesita dos variables del repositorio en GitHub (no secretas): `SUPABASE_URL` y
+  `SUPABASE_ANON_KEY` (la clave pública, la misma que usa la app).

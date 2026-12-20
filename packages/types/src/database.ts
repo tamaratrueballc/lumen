@@ -662,6 +662,40 @@ export type Database = {
         };
         Relationships: [];
       };
+      content_reviews: {
+        Row: {
+          comment: string | null;
+          content_hash: string;
+          created_at: string;
+          decision: string;
+          id: string;
+          item_path: string;
+          reviewer_id: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          comment?: string | null;
+          content_hash: string;
+          created_at?: string;
+          decision: string;
+          id?: string;
+          item_path: string;
+          reviewer_id?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          comment?: string | null;
+          content_hash?: string;
+          created_at?: string;
+          decision?: string;
+          id?: string;
+          item_path?: string;
+          reviewer_id?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -670,6 +704,10 @@ export type Database = {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       can_play_song: { Args: { p_song_id: string }; Returns: boolean };
       my_access: { Args: Record<PropertyKey, never>; Returns: Json };
+      approved_reviews: {
+        Args: Record<PropertyKey, never>;
+        Returns: { item_path: string; content_hash: string; approved_on: string }[];
+      };
     };
     Enums: {
       [_ in never]: never;

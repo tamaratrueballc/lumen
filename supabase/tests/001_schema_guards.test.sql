@@ -33,10 +33,10 @@ select is(
      from information_schema.role_table_grants
     where grantee in ('anon', 'authenticated') and table_schema in ('content', 'ops')
       and privilege_type <> 'SELECT'
-      -- Admin-panel tables (D-28): authenticated may write, but every write policy requires ops.is_admin().
+      -- Admin-panel tables (D-28, D-39): authenticated may write, but every write policy requires ops.is_admin().
       and not (grantee = 'authenticated' and (
                (table_schema = 'content' and table_name in ('songs', 'song_passages', 'song_cues'))
-               or (table_schema = 'ops' and table_name = 'access_grants')))),
+               or (table_schema = 'ops' and table_name in ('access_grants', 'content_reviews'))))),
   null,
   'App roles can only read content and ops (writes are for the service role, or admins via RLS)'
 );

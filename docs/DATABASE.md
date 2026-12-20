@@ -346,6 +346,16 @@ erDiagram
     timestamptz created_at
     timestamptz updated_at
   }
+  ops__content_reviews {
+    uuid id PK
+    text item_path UK
+    text content_hash
+    text decision
+    text comment
+    uuid reviewer_id FK
+    timestamptz created_at
+    timestamptz updated_at
+  }
   content__content_licenses ||--o{ content__bible_translations : "license_id"
   content__bible_translations ||--o{ content__bible_books : "translation_id"
   content__canonical_books ||--o{ content__bible_books : "book_code"
@@ -380,6 +390,7 @@ erDiagram
   auth__users ||--o{ private__journey_progress : "user_id"
   auth__users ||--o{ private__journal_keys : "user_id"
   auth__users ||--o{ private__user_lists : "user_id"
+  auth__users ||--o{ ops__content_reviews : "reviewer_id"
 ```
 
 <!-- erd:end -->

@@ -16,3 +16,4 @@ apps/mobile/src/features/bible/bundled.ts
 apps/mobile/assets/content/
 # One reference per line: prettier would join them (D-36)
 content/verses/
+apps/admin/src/generated/
