@@ -239,4 +239,4 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
 ## D-42 · Enero de 2027 (20/12/2026)
 
 - ✔ Desde 2027 el calendario y la app solo usan textos subidos.
-- ✔ `content/daily/2027-01.md` listo y validado (31 días). Pendiente: subirlo desde el panel.
+- ✔ `content/daily/2027-01.md` listo, validado (31 días) y subido desde el panel (20/12/2026).
