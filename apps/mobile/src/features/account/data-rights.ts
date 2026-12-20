@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useNotesStore } from '@/features/bible/notes-store';
 import { useJournalStore } from '@/features/journal/journal-store';
+import { useJourneyStore } from '@/features/journey/journey-store';
 import { useAnnotationsStore } from '@/features/bible/annotations-store';
 import { supabase } from '@/lib/supabase';
 
@@ -28,6 +29,7 @@ export function useDeleteMyAccount() {
       useAnnotationsStore.getState().clearAll();
       useNotesStore.getState().clearAll();
       useJournalStore.getState().clearAll();
+      useJourneyStore.getState().clearAll();
     },
   });
 }

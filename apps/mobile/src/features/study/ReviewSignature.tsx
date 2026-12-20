@@ -10,7 +10,14 @@ import { useTheme } from '@/theme/ThemeProvider';
  * The line under each text saying who stands behind it. It only ever states what happened:
  * waiting for review, reviewed and approved, or edited and approved — with the date.
  */
-export function ReviewSignature({ item }: { item: EditorialItem }) {
+export function ReviewSignature({
+  item,
+}: {
+  item: Pick<
+    EditorialItem,
+    'reviewedAt' | 'pending' | 'reviewer' | 'review' | 'aiDrafted' | 'author'
+  >;
+}) {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const date = item.reviewedAt

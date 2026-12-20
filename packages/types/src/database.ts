@@ -881,6 +881,37 @@ export type Database = {
         };
         Relationships: [];
       };
+      journey_progress: {
+        Row: {
+          completed_on: string;
+          created_at: string;
+          day: number;
+          id: string;
+          journey: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          completed_on: string;
+          created_at?: string;
+          day: number;
+          id?: string;
+          journey?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          completed_on?: string;
+          created_at?: string;
+          day?: number;
+          id?: string;
+          journey?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           created_at: string;

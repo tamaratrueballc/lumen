@@ -10,12 +10,14 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { buildBundle, collect } from './collect';
+import { buildJourney, collectJourney } from './journey';
 import { buildMusicBundle, collectMusic, writeMusic } from './music';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const CONTENT = join(ROOT, 'content');
 const APP = join(ROOT, 'apps/mobile');
 export const OUTPUT = join(APP, 'assets/content/editorial.json');
+const JOURNEY_OUTPUT = join(APP, 'assets/content/journey-psalms.json');
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -24,6 +26,7 @@ const { positionals, values } = parseArgs({
 const command = positionals[0];
 const results = collect(CONTENT, join(APP, 'assets/bible'));
 const music = collectMusic(CONTENT);
+const journey = collectJourney(CONTENT);
 
 if (command === 'check') {
   let failed = 0;
@@ -47,7 +50,20 @@ if (command === 'check') {
     for (const e of r.errors) console.log(`    ${e}`);
     if (r.errors.length) failed++;
   }
-  console.log(`\n${results.length + music.length} files, ${failed} with problems.`);
+  let journeyFailed = 0;
+  for (const r of journey) if (r.errors.length) journeyFailed++;
+  for (const r of journey.filter((j) => j.errors.length)) {
+    console.log(`✘ ${r.path}`);
+    for (const e of r.errors) console.log(`    ${e}`);
+  }
+  const byStatus = (s: string) => journey.filter((j) => j.status === s).length;
+  console.log(
+    `✔ Psalms journey: ${journey.length} days (${byStatus('published')} published, ${byStatus('in_review')} in review, ${byStatus('draft')} drafts)`,
+  );
+  failed += journeyFailed;
+  console.log(
+    `\n${results.length + music.length + journey.length} files, ${failed} with problems.`,
+  );
   process.exit(failed ? 1 : 0);
 } else if (command === 'build') {
   const built = buildBundle(results, { production: values.production });
@@ -62,7 +78,18 @@ if (command === 'check') {
     console.error('\nNothing was built. Fix the files above (pnpm content:check).');
     process.exit(1);
   }
+  const builtJourney = buildJourney(journey, { production: values.production });
+  if (!builtJourney.ok) {
+    for (const e of builtJourney.errors) console.error(e);
+    console.error('\nNothing was built. Fix the files above (pnpm content:check).');
+    process.exit(1);
+  }
   mkdirSync(dirname(OUTPUT), { recursive: true });
+  writeFileSync(JOURNEY_OUTPUT, `${JSON.stringify(builtJourney.bundle)}\n`);
+  const pendingDays = builtJourney.bundle.days.filter((d) => d.pending).length;
+  console.log(
+    `${builtJourney.bundle.days.length} journey days → apps/mobile/assets/content/journey-psalms.json${pendingDays ? `  (includes ${pendingDays} drafts waiting for review: not for release)` : ''}`,
+  );
   writeMusic(APP, builtMusic.bundle, builtMusic.audio);
   const { tracks } = builtMusic.bundle;
   const musicNotes = [

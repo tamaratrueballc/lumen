@@ -415,3 +415,26 @@ es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lu
 - App: en el reproductor la línea que suena se resalta, se puede tocar una línea para ir a
   ese momento, y aparece «Now singing · Psalm 23:4» con un botón para leer ese versículo en
   la Biblia. Sin marcas, la letra se ve como antes. No se envía nada del usuario.
+
+## D-34 · Recorrido de los Salmos: 150 días (20/12/2026, aprobado por la propietaria)
+
+- **Un salmo al día, a su ritmo**: el día N es el Salmo N. Se sugiere el primer día sin
+  terminar, pero se puede abrir cualquier día y volver atrás.
+- **Acceso**: los días 1 a 7 son gratis para todos; del 8 al 150, con LUMEN Plus
+  (`canOpenJourneyDay`, `packages/core/src/journey/psalms.ts`). El salmo en sí siempre se puede
+  leer gratis en la pestaña Bible. Como los textos de Study, el bloqueo lo aplica la app (el
+  contenido va dentro de ella).
+- **Cada día**: botón «Read Psalm N», una introducción breve, las canciones enlazadas a ese
+  salmo (las de siempre: Plus o muestra gratis), una pregunta para el diario («Write in my
+  journal» abre una entrada nueva con la pregunta a la vista y un título sugerido) y «Mark this
+  day as done».
+- **Textos**: `content/journeys/psalms/psalm-001.md` … `psalm-150.md`. Los 150 son borradores
+  de Claude (`drafted_with: ai`, `status: in_review`, revisor Paul), como en D-25: en la vista
+  previa se ven con el aviso de borrador; en las tiendas solo entran los que Paul publique. Un
+  día sin texto publicado sigue funcionando: muestra el salmo, sus canciones y una pregunta
+  general. Las introducciones no citan la Biblia (sin bloques `>`): se lee el salmo entero.
+- **Progreso**: en el móvil (`lumen.journey`) y, con cuenta, en `private.journey_progress`
+  (migración `20261220100000_journey_progress.sql`: solo día y fecha; filas propias; RLS con
+  pgTAP en `012_journey_progress.test.sql`). Entra en la exportación y se borra con la cuenta.
+  Lo que se escribe va al diario, como siempre. La política de privacidad (borrador
+  2026-12-19) lo menciona.

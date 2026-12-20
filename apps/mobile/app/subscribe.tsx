@@ -101,7 +101,7 @@ export default function SubscribeScreen() {
 
       <Benefits
         title={t('plus.includedTitle')}
-        lines={[t('plus.included1'), t('plus.included2'), t('plus.included3')]}
+        lines={[t('plus.included1'), t('plus.included2'), t('plus.included3'), t('plus.included4')]}
       />
       <Text variant="body" tone="secondary">
         {t('plus.trial')}

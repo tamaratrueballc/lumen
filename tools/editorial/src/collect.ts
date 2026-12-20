@@ -44,7 +44,7 @@ function markdownFiles(dir: string): string[] {
  */
 export function collect(contentDir: string, bibleDir: string): FileResult[] {
   const isMusic = (rel: string[]) =>
-    rel[0] === 'music' || (rel[0] === 'demo' && rel[1] === 'music');
+    rel[0] === 'music' || rel[0] === 'journeys' || (rel[0] === 'demo' && rel[1] === 'music');
   const files = markdownFiles(contentDir).filter(
     (path) => !isMusic(relative(contentDir, path).split(sep)),
   );

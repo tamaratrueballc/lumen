@@ -316,6 +316,15 @@ erDiagram
     timestamptz created_at
     timestamptz updated_at
   }
+  private__journey_progress {
+    uuid id PK
+    uuid user_id FK
+    text journey
+    smallint day
+    date completed_on
+    timestamptz created_at
+    timestamptz updated_at
+  }
   content__content_licenses ||--o{ content__bible_translations : "license_id"
   content__bible_translations ||--o{ content__bible_books : "translation_id"
   content__canonical_books ||--o{ content__bible_books : "book_code"
@@ -347,6 +356,7 @@ erDiagram
   auth__users ||--o{ private__daily_unlocks : "user_id"
   content__songs ||--o{ content__song_cues : "song_id"
   content__canonical_books ||--o{ content__song_cues : "book_code"
+  auth__users ||--o{ private__journey_progress : "user_id"
 ```
 
 <!-- erd:end -->

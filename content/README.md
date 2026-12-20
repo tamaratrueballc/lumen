@@ -70,6 +70,26 @@ Reglas que comprueba la herramienta:
 - Un borrador con `drafted_with: ai` debe nombrar desde el principio a quien lo revisará.
 - Un devocional con `date` se muestra ese día; los que no tienen fecha se turnan, uno por día.
 
+## Recorrido de los Salmos (D-34)
+
+`content/journeys/psalms/psalm-001.md` … `psalm-150.md`: un archivo por día (el día N es el
+Salmo N). Se revisan igual que el resto: `status: in_review` → `published` con `reviewed_at`.
+
+```markdown
+---
+journey: psalms
+day: 23
+title: The Lord is my shepherd
+prompt: Which part of the shepherd’s care do you most need today?
+author: Claude (AI)
+drafted_with: ai
+reviewer: Paul
+status: in_review
+---
+
+Una introducción breve (uno o dos párrafos). Sin citas `>`: el lector abre el salmo entero.
+```
+
 ## Comandos
 
 ```bash

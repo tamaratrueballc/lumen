@@ -9,6 +9,7 @@ import { SAMPLE_VERSE, SAMPLE_VERSE_REFERENCE } from '@/features/bible/sample-ve
 import { useReaderStore } from '@/features/bible/reader-store';
 import { TranslationNotice } from '@/features/bible/TranslationNotice';
 import { articleHref, EDITORIAL } from '@/features/study/content';
+import { JourneyCard } from '@/features/journey/JourneyCard';
 
 const ON_ART = '#FFFFFF';
 const ON_ART_MUTED = 'rgba(255, 255, 255, 0.88)';
@@ -129,6 +130,7 @@ export default function Today() {
       </Artwork>
 
       <DevotionalCard devotional={devotional} />
+      <JourneyCard />
 
       <View style={{ gap: spacing.sm }}>
         <Text variant="heading">{t('today.exploreTitle')}</Text>

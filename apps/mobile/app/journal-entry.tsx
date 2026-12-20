@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { FileQuestion, Lock } from 'lucide-react-native';
 import { spacing } from '@lumen/ui-tokens';
-import { Button, EmptyState, Screen, StackHeader, Text, TextField } from '@/components';
+import { Button, Card, EmptyState, Screen, StackHeader, Text, TextField } from '@/components';
 import { useSession } from '@/features/account/auth';
 import {
   JOURNAL_BODY_MAX,
@@ -17,12 +17,21 @@ import { useTheme } from '@/theme/ThemeProvider';
 export default function JournalEntryScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  // From the Psalms journey (D-34): a suggested title and the day’s question, for a new entry.
+  const {
+    id,
+    title: suggested,
+    prompt,
+  } = useLocalSearchParams<{
+    id?: string;
+    title?: string;
+    prompt?: string;
+  }>();
   const existing = useJournalStore((s) => (id ? s.entries[id] : undefined));
   const saveEntry = useJournalStore((s) => s.saveEntry);
   const deleteEntry = useJournalStore((s) => s.deleteEntry);
   const { session } = useSession();
-  const [title, setTitle] = useState(existing?.title ?? '');
+  const [title, setTitle] = useState(existing?.title ?? (!id && suggested ? suggested : ''));
   const [body, setBody] = useState(existing?.body ?? '');
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -55,6 +64,14 @@ export default function JournalEntryScreen() {
   return (
     <Screen edges={[]}>
       <StackHeader title={existing ? t('journal.editTitle') : t('journal.newEntry')} />
+      {!id && prompt ? (
+        <Card tone="secondary" style={{ gap: spacing.xxs }}>
+          <Text variant="eyebrow" tone="secondary">
+            {t('journey.promptTitle')}
+          </Text>
+          <Text variant="bodyStrong">{prompt}</Text>
+        </Card>
+      ) : null}
       <TextField
         label={t('journal.titleLabel')}
         value={title}

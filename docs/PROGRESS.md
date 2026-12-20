@@ -188,5 +188,8 @@ Orden aprobado: 1) elección gratis diaria y plan anual; 2) letra sincronizada c
 - **2. Hecho (D-33)**: letra sincronizada. Migración `20261219130000_song_cues.sql` (pgTAP
   158, 11 archivos); `cues.ts` en core; reproductor con línea resaltada, tocar para saltar y
   «Read Psalm 23:4»; herramienta «Letra sincronizada» en el panel; `song-audio` deja a los
-  admins escuchar borradores. Pendiente: que la propietaria aplique el SQL y despliegue
-  `song-audio`.
+  admins escuchar borradores. Aplicado en la nube por la propietaria.
+- **3. Hecho (D-34)**: recorrido de los Salmos. 150 borradores en `content/journeys/psalms/`
+  (pendientes de la revisión de Paul); pantallas `/journey` y `/journey/[day]`; tarjeta en
+  Today y en Study; progreso en el móvil y en `private.journey_progress` (pgTAP 166, 12
+  archivos). Pendiente: que la propietaria aplique el SQL.

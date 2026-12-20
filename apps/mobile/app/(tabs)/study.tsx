@@ -7,6 +7,7 @@ import { radii, spacing } from '@lumen/ui-tokens';
 import { Artwork, EmptyState, Screen, Text, type ArtworkVariant } from '@/components';
 import { EDITORIAL, itemsOfKind } from '@/features/study/content';
 import { EditorialList } from '@/features/study/EditorialList';
+import { JourneyCard } from '@/features/journey/JourneyCard';
 
 const THEME_ART: Record<EditorialTheme, ArtworkVariant> = {
   peace: 'sage',
@@ -39,6 +40,10 @@ export default function Study() {
       <Text variant="body" tone="secondary">
         {t('study.intro')}
       </Text>
+
+      <Section title={t('journey.title')}>
+        <JourneyCard />
+      </Section>
 
       {items.length === 0 ? (
         <EmptyState icon={Library} title={t('study.emptyTitle')} body={t('study.emptyBody')} />

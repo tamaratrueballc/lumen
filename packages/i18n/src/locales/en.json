@@ -633,6 +633,37 @@
     "perMonth": "Just {{price}} a month",
     "save": "Save {{percent}}%",
     "pricesNote": "Prices in euros; the App Store or Google Play show the price in your country.",
-    "free4": "With a free account, one song or study text of your choice each day"
+    "free4": "With a free account, one song or study text of your choice each day",
+    "included4": "The whole Psalms journey: 150 days (the first 7 are free)"
+  },
+  "journey": {
+    "title": "Psalms journey",
+    "eyebrow": "Psalms journey",
+    "intro": "One psalm a day for 150 days: read it, take in a short introduction, listen to its song when there is one, and answer a question in your journal. Go at your own pace.",
+    "freeDays": "The first {{count}} days are free for everyone. The rest come with LUMEN Plus.",
+    "dayOf": "Day {{day}} · Psalm {{psalm}}",
+    "dayShort": "Day {{day}}",
+    "psalm": "Psalm {{psalm}}",
+    "progress": "{{done}} of {{total}} days done",
+    "startHint": "Start with Psalm 1, one psalm a day.",
+    "finishedTitle": "You’ve walked through all 150 psalms",
+    "cardHint": "Opens the Psalms journey.",
+    "start": "Start with day 1",
+    "continue": "Continue with day {{day}}",
+    "allDays": "All 150 days",
+    "stateDone": "done",
+    "stateOpen": "not done yet",
+    "stateLocked": "comes with LUMEN Plus",
+    "notFound": "This day isn’t part of the journey.",
+    "readPsalm": "Read Psalm {{psalm}}",
+    "promptTitle": "For your journal",
+    "defaultPrompt": "Which verse of this psalm stays with you today, and why?",
+    "write": "Write in my journal",
+    "markDone": "Mark this day as done",
+    "markedDone": "Done · tap to undo",
+    "lockedTitle": "Continue the journey with LUMEN Plus",
+    "lockedBody": "The first {{count}} days are free for everyone. You can still read every psalm in the Bible tab.",
+    "previous": "Previous day",
+    "next": "Next day"
   }
 }
