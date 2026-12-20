@@ -226,3 +226,12 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
 - ✔ Todo publicado; validador sin revisor obligatorio; sin avisos de IA ni de revisión humana.
 - ✔ Panel: sección «Calendario» (en lugar de «Revisar»); tarea horaria de GitHub retirada.
 - ⚠ Pendiente del abogado: art. 50 del Reglamento europeo de IA.
+
+## D-41 · Textos de cada día y versículo para compartir (20/12/2026)
+
+- ✔ Tabla `content.daily_texts` + función `replace_daily_month` (pgTAP 207, 16 archivos).
+- ✔ Panel: «Subir mes» con comprobación completa (citas BSB incluidas), vista previa, publicar o
+  borrador; añadir, editar y borrar cada día en el calendario.
+- ✔ App: Today usa el versículo y el devocional subidos (y los incluidos si falta un día).
+- ✔ App: pantalla «Share the verse» con imagen verde o crema, post o reel/historia.
+- ⚠ Pendiente: aplicar la migración en la nube (SQL Editor).

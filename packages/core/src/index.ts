@@ -11,6 +11,8 @@ export * from './bible/highlights';
 export * from './editorial/format';
 export * from './editorial/markdown';
 export * from './editorial/select';
+export * from './editorial/quotes';
+export * from './daily/month';
 export * from './music/track';
 export * from './music/passages';
 export * from './access/access';

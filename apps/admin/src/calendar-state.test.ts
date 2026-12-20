@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { dayPlan, monthGrid, monthStats, type CalendarData } from './calendar-state';
+import {
+  dayFromStored,
+  dayPlan,
+  monthGrid,
+  monthStats,
+  storedFromDay,
+  type CalendarData,
+} from './calendar-state';
 
 const dev = (id: string, status: 'published' | 'in_review', date?: string) => ({
   id,
@@ -55,5 +62,44 @@ describe('calendar', () => {
       missing: 1,
     });
     expect(dayPlan({ devotionals: [], verses: null }, new Date()).verse.state).toBe('none');
+  });
+});
+
+describe('uploaded days', () => {
+  const data: CalendarData = {
+    devotionals: [dev('a', 'published')],
+    verses: { status: 'published', list: verses },
+  };
+  const row = {
+    day: '2027-02-01',
+    verse: { book: 'PSA', startChapter: 46, startVerse: 1, endChapter: 46, endVerse: 1 },
+    devotional: {
+      title: 'Help',
+      passage: 'Psalm 46:1-3',
+      body: 'God is our refuge.\n\nAnd strength.',
+    },
+    status: 'published' as const,
+  };
+
+  it('an uploaded day replaces the built-in texts', () => {
+    const p = dayPlan(data, new Date(2027, 1, 1, 12), row);
+    expect(p.devotional).toMatchObject({ state: 'ready', uploaded: true, item: { title: 'Help' } });
+    expect(p.devotional.item!.paragraphs).toEqual(['God is our refuge.', 'And strength.']);
+    expect(p.verse).toMatchObject({
+      state: 'ready',
+      uploaded: true,
+      item: { reference: 'Psalm 46:1' },
+    });
+    const draft = dayPlan(data, new Date(2027, 1, 1, 12), {
+      ...row,
+      devotional: null,
+      status: 'draft',
+    });
+    expect(draft.verse.state).toBe('pending');
+    expect(draft.devotional).toMatchObject({ state: 'ready', item: { id: 'a' } });
+  });
+
+  it('goes to the database and back unchanged', () => {
+    expect(dayFromStored(storedFromDay(row))).toEqual(row);
   });
 });

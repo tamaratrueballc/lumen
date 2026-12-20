@@ -1,7 +1,13 @@
-import { dailyVerseFor, formatReference, type DailyVerseBundle } from '@lumen/core';
+import {
+  dailyVerseFor,
+  formatReference,
+  type BibleReference,
+  type DailyVerseBundle,
+} from '@lumen/core';
 import bundle from '../../../assets/content/daily-verses.json';
 import { SAMPLE_VERSE } from '../bible/sample-verse';
 import { useReaderTranslation, verseText } from '../bible/text';
+import { dailyVerseRef, useDailyTextsStore } from '../daily/daily-texts';
 
 /** The verse-of-the-day list, built from `content/verses/` by `pnpm content:build` (D-36). */
 export const DAILY_VERSES = bundle as unknown as DailyVerseBundle;
@@ -14,18 +20,22 @@ export interface DailyVerse {
   /** The words exactly as the translation has them; verses of a range joined by a space. */
   text: string;
   translation: string;
-  /** The list is still waiting for Paul's review (preview builds only). */
+  /** The list is not published yet (preview builds only). */
   pending: boolean;
 }
 
-/** Today's verse, in the reader's translation. Falls back to Psalm 119:105 (BSB). */
+/**
+ * Today's verse, in the reader's translation: the one uploaded for the date (D-41) if there
+ * is one, otherwise the list's. Falls back to Psalm 119:105 (BSB).
+ */
 export function dailyVerse(
   list: DailyVerseBundle,
   code: string,
   date: Date,
   read: typeof verseText = verseText,
+  uploaded: BibleReference | null = null,
 ): DailyVerse {
-  const ref = dailyVerseFor(list, date);
+  const ref = uploaded ?? dailyVerseFor(list, date);
   if (ref?.startVerse) {
     const parts: string[] = [];
     for (let v = ref.startVerse; v <= (ref.endVerse ?? ref.startVerse); v++) {
@@ -40,7 +50,7 @@ export function dailyVerse(
         reference: formatReference(ref),
         text: parts.join(' '),
         translation: code,
-        pending: list.includesPending,
+        pending: uploaded ? false : list.includesPending,
       };
   }
   return {
@@ -62,5 +72,6 @@ export function dailyVerse(
 
 export function useDailyVerse(date: Date): DailyVerse {
   const { code } = useReaderTranslation();
-  return dailyVerse(DAILY_VERSES, code, date);
+  const rows = useDailyTextsStore((s) => s.rows);
+  return dailyVerse(DAILY_VERSES, code, date, verseText, dailyVerseRef(rows, date));
 }

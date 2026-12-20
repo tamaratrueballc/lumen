@@ -206,3 +206,47 @@ export async function saveCues(songId: string, rows: SongCueRow[]): Promise<void
     .insert(rows.map((r) => ({ ...r, song_id: songId })));
   if (error) throw error;
 }
+
+/** Daily texts (D-41): the verse and devotional uploaded for each date. Admins see drafts too. */
+export type DailyTextRow = Database['content']['Tables']['daily_texts']['Row'];
+export type DailyTextInput = Omit<
+  Database['content']['Tables']['daily_texts']['Insert'],
+  'id' | 'created_at' | 'updated_at' | 'published_at'
+> & { status: 'draft' | 'published' };
+
+export async function listDailyTexts(from: string, to: string): Promise<DailyTextRow[]> {
+  const { data, error } = await db()
+    .schema('content')
+    .from('daily_texts')
+    .select('*')
+    .gte('day', from)
+    .lte('day', to)
+    .order('day');
+  if (error) throw error;
+  return data;
+}
+
+/** Replaces the whole month in one step (nothing changes if anything fails). */
+export async function replaceMonth(month: string, rows: DailyTextInput[]): Promise<number> {
+  const { data, error } = await db()
+    .schema('content')
+    .rpc('replace_daily_month', { p_month: `${month}-01`, p_rows: rows });
+  if (error) throw error;
+  return data;
+}
+
+export async function saveDay(row: DailyTextInput): Promise<void> {
+  const { error } = await db()
+    .schema('content')
+    .from('daily_texts')
+    .upsert(
+      { ...row, published_at: row.status === 'published' ? new Date().toISOString() : null },
+      { onConflict: 'day' },
+    );
+  if (error) throw error;
+}
+
+export async function deleteDay(day: string): Promise<void> {
+  const { error } = await db().schema('content').from('daily_texts').delete().eq('day', day);
+  if (error) throw error;
+}

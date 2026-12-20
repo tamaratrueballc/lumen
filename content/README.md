@@ -103,6 +103,39 @@ enseña (verde: publicado; ámbar: sin publicar; rojo: falta texto). Los datos l
 `pnpm content:build` en `apps/admin/src/generated/calendar.json`. El escritorio de revisión de
 D-39 se retiró.
 
+## Textos de cada día: un archivo por mes (D-41)
+
+Cada día la app publica **un versículo del día y un devocional**. Se suben desde el panel
+(Calendario → «Subir mes») con **un archivo Markdown por mes**, preparado con Claude a primeros
+del mes anterior (p. ej. `2027-02.md` a primeros de enero):
+
+```markdown
+# 2027-02
+
+## 2027-02-01
+
+verse: Psalm 46:1
+title: A very present help
+passage: Psalm 46:1-3
+
+> God is our refuge and strength, an ever-present help in times of trouble.
+> — Psalm 46:1, BSB
+
+The devotional, in one or more paragraphs.
+```
+
+- Un apartado `## AAAA-MM-DD` por cada día del mes, sin huecos ni repeticiones.
+- `verse:` hasta 4 versículos seguidos; `title:` y `passage:` obligatorios si hay devocional.
+- El panel comprueba el archivo antes de guardar: días, referencias que existen en la Biblia y
+  **cada cita BSB palabra por palabra**. Si hay errores no guarda nada y ofrece «Copiar los
+  errores para Claude».
+- «Publicar mes» o «Guardar como borrador» sustituyen los textos de ese mes. Cada día también se
+  puede añadir, editar o borrar en el propio calendario.
+- Un día sin texto subido usa el contenido incluido en la app (lista de 366 versículos y
+  devocionales de `content/devotionals`).
+- La app lee los días publicados de `content.daily_texts` y los guarda en el móvil (una semana
+  atrás y cinco adelante), así que funciona sin conexión.
+
 ## Comandos
 
 ```bash

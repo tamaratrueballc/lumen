@@ -394,6 +394,63 @@ export type Database = {
         };
         Relationships: [];
       };
+      daily_texts: {
+        Row: {
+          created_at: string;
+          day: string;
+          devotional_body: string | null;
+          devotional_passage: string | null;
+          devotional_title: string | null;
+          id: string;
+          published_at: string | null;
+          status: string;
+          updated_at: string;
+          verse_book: string | null;
+          verse_chapter: number | null;
+          verse_end: number | null;
+          verse_start: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          devotional_body?: string | null;
+          devotional_passage?: string | null;
+          devotional_title?: string | null;
+          id?: string;
+          published_at?: string | null;
+          status?: string;
+          updated_at?: string;
+          verse_book?: string | null;
+          verse_chapter?: number | null;
+          verse_end?: number | null;
+          verse_start?: number | null;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          devotional_body?: string | null;
+          devotional_passage?: string | null;
+          devotional_title?: string | null;
+          id?: string;
+          published_at?: string | null;
+          status?: string;
+          updated_at?: string;
+          verse_book?: string | null;
+          verse_chapter?: number | null;
+          verse_end?: number | null;
+          verse_start?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'daily_texts_verse_book_fkey';
+            columns: ['verse_book'];
+            isOneToOne: false;
+            referencedRelation: 'canonical_books';
+            referencedColumns: ['book_code'];
+          },
+        ];
+      };
       song_cues: {
         Row: {
           book_code: string | null;
@@ -568,6 +625,7 @@ export type Database = {
     };
     Functions: {
       assert_license_verified: { Args: { p_license_id: string }; Returns: undefined };
+      replace_daily_month: { Args: { p_month: string; p_rows: Json }; Returns: number };
     };
     Enums: {
       license_status: 'pending' | 'verified';

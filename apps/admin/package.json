@@ -26,8 +26,8 @@
     "vitest": "^5.1.2"
   },
   "scripts": {
-    "start": "expo start --web",
-    "build": "expo export --platform web --output-dir dist",
+    "start": "node scripts/copy-bible.mjs && expo start --web",
+    "build": "node scripts/copy-bible.mjs && expo export --platform web --output-dir dist",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run"

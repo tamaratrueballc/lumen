@@ -6,6 +6,7 @@ import { canOpenEditorial, formatReference } from '@lumen/core';
 import { spacing } from '@lumen/ui-tokens';
 import { Banner, Button, EmptyState, Screen, StackHeader, Text } from '@/components';
 import { useReaderStore } from '@/features/bible/reader-store';
+import { useDailyItem } from '@/features/daily/daily-texts';
 import { EDITORIAL, getEditorialItem } from '@/features/study/content';
 import { EditorialBody } from '@/features/study/EditorialBody';
 import { useItemSubtitle } from '@/features/study/EditorialList';
@@ -21,7 +22,8 @@ export default function ArticleScreen() {
   const goTo = useReaderStore((s) => s.goTo);
   const subtitle = useItemSubtitle();
   const access = useAccess();
-  const item = id ? getEditorialItem(id) : undefined;
+  const daily = useDailyItem(id);
+  const item = (id ? getEditorialItem(id) : undefined) ?? daily;
 
   if (!item) {
     return (
@@ -38,7 +40,8 @@ export default function ArticleScreen() {
   }
 
   const passage = formatReference(item.passage);
-  const open = canOpenEditorial(item, access, new Date(), EDITORIAL.items);
+  // An uploaded devotional (D-41) is free on its own day, like the built-in one.
+  const open = canOpenEditorial(item, access, new Date(), daily ? [daily] : EDITORIAL.items);
   const readPassage = () => {
     goTo({ book: item.passage.book, chapter: item.passage.startChapter }, item.passage.startVerse);
     router.navigate('/bible');

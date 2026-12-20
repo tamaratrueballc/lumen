@@ -356,6 +356,21 @@ erDiagram
     timestamptz created_at
     timestamptz updated_at
   }
+  content__daily_texts {
+    uuid id PK
+    date day UK
+    text verse_book FK
+    smallint verse_chapter
+    smallint verse_start
+    smallint verse_end
+    text devotional_title
+    text devotional_passage
+    text devotional_body
+    text status
+    timestamptz published_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
   content__content_licenses ||--o{ content__bible_translations : "license_id"
   content__bible_translations ||--o{ content__bible_books : "translation_id"
   content__canonical_books ||--o{ content__bible_books : "book_code"
@@ -391,6 +406,7 @@ erDiagram
   auth__users ||--o{ private__journal_keys : "user_id"
   auth__users ||--o{ private__user_lists : "user_id"
   auth__users ||--o{ ops__content_reviews : "reviewer_id"
+  content__canonical_books ||--o{ content__daily_texts : "verse_book"
 ```
 
 <!-- erd:end -->

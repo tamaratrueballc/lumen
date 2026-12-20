@@ -23,3 +23,5 @@ supabase/.temp
 tools/import-bible/sources/
 tools/import-bible/out/
 .DS_Store
+# Admin panel: Bible text copied at build time (apps/admin/scripts/copy-bible.mjs)
+apps/admin/public/bible/

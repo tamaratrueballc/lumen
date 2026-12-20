@@ -1,4 +1,13 @@
-import { dailyVerseIndex, devotionalForDate, localDateKey } from '@lumen/core';
+import {
+  dailyVerseIndex,
+  devotionalForDate,
+  formatReference,
+  localDateKey,
+  parseBody,
+  verseColumns,
+  verseFromColumns,
+  type BibleReference,
+} from '@lumen/core';
 
 /** Built from content/ by `pnpm content:build` (tools/editorial/src/calendar.ts). */
 export type ContentStatus = 'draft' | 'in_review' | 'published';
@@ -22,11 +31,35 @@ export interface CalendarData {
 /** ready: the app shows it that day · pending: written but not published · none: nothing. */
 export type SlotState = 'ready' | 'pending' | 'none';
 
+/** A day uploaded from the panel (content.daily_texts), or one previewed before saving. */
+export interface DayRow {
+  day: string;
+  verse: BibleReference | null;
+  devotional: { title: string; passage: string; body: string } | null;
+  status: 'draft' | 'published';
+}
+
 export interface DayPlan {
   date: Date;
   key: string;
-  devotional: { state: SlotState; item?: CalendarDevotional };
-  verse: { state: SlotState; item?: CalendarVerse };
+  /** The uploaded day, when there is one (it can be edited or deleted). */
+  row?: DayRow;
+  devotional: { state: SlotState; item?: CalendarDevotional; uploaded?: boolean };
+  verse: { state: SlotState; item?: CalendarVerse; ref?: BibleReference; uploaded?: boolean };
+}
+
+/** A devotional body as plain paragraphs, to read it in the panel. */
+export function bodyParagraphs(body: string): string[] {
+  const plain = (runs: { t: string }[]) => runs.map((r) => r.t).join('');
+  return parseBody(body).blocks.flatMap((b) =>
+    b.type === 'heading'
+      ? [b.text]
+      : b.type === 'quote'
+        ? [`“${plain(b.runs)}”${b.cite ? ` — ${b.cite}` : ''}`]
+        : b.type === 'list'
+          ? b.items.map((i) => `• ${plain(i)}`)
+          : [plain(b.runs)],
+  );
 }
 
 /**
@@ -34,8 +67,44 @@ export interface DayPlan {
  * date wins, otherwise the undated ones take turns; the verse is the line for that calendar
  * day. Only published texts count as ready; a text not yet published is “pending”.
  */
-export function dayPlan(data: CalendarData, date: Date): DayPlan {
+export function dayPlan(data: CalendarData, date: Date, row?: DayRow): DayPlan {
   const key = localDateKey(date);
+  const plan = fallbackPlan(data, date, key);
+  if (!row) return plan;
+  const state: SlotState = row.status === 'published' ? 'ready' : 'pending';
+  return {
+    ...plan,
+    row,
+    ...(row.devotional
+      ? {
+          devotional: {
+            state,
+            uploaded: true,
+            item: {
+              id: `day-${key}`,
+              title: row.devotional.title,
+              passage: row.devotional.passage,
+              status: row.status,
+              paragraphs: bodyParagraphs(row.devotional.body),
+            },
+          },
+        }
+      : {}),
+    ...(row.verse
+      ? {
+          verse: {
+            state,
+            uploaded: true,
+            ref: row.verse,
+            item: { reference: formatReference(row.verse), text: '' },
+          },
+        }
+      : {}),
+  };
+}
+
+/** The app's built-in texts for a day: the 366-verse list and the devotionals in rotation. */
+function fallbackPlan(data: CalendarData, date: Date, key: string): DayPlan {
   const published = data.devotionals
     .filter((d) => d.status === 'published')
     .map((d) => ({ ...d, kind: 'devotional' as const }));
@@ -91,4 +160,45 @@ export function monthStats(plans: readonly DayPlan[]): MonthStats {
     if (p.devotional.state === 'none' || p.verse.state === 'none') s.missing++;
   }
   return s;
+}
+
+interface StoredDay {
+  day: string;
+  verse_book: string | null;
+  verse_chapter: number | null;
+  verse_start: number | null;
+  verse_end: number | null;
+  devotional_title: string | null;
+  devotional_passage: string | null;
+  devotional_body: string | null;
+  status: string;
+}
+
+/** A database row → a calendar day. */
+export function dayFromStored(row: StoredDay): DayRow {
+  return {
+    day: row.day,
+    verse: verseFromColumns(row),
+    devotional:
+      row.devotional_title && row.devotional_passage && row.devotional_body
+        ? {
+            title: row.devotional_title,
+            passage: row.devotional_passage,
+            body: row.devotional_body,
+          }
+        : null,
+    status: row.status === 'published' ? 'published' : 'draft',
+  };
+}
+
+/** A calendar day → what the database stores. */
+export function storedFromDay(day: DayRow): StoredDay & { status: 'draft' | 'published' } {
+  return {
+    day: day.day,
+    ...verseColumns(day.verse ?? undefined),
+    devotional_title: day.devotional?.title ?? null,
+    devotional_passage: day.devotional?.passage ?? null,
+    devotional_body: day.devotional?.body ?? null,
+    status: day.status,
+  };
 }

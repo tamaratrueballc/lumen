@@ -109,3 +109,12 @@ jest.mock('expo-notifications', () => {
     }),
   };
 });
+
+// Capturing a view and the share sheet are native; tests check what was asked of them.
+jest.mock('react-native-view-shot', () => ({
+  captureRef: jest.fn(() => Promise.resolve('file:///tmp/verse.png')),
+}));
+jest.mock('expo-sharing', () => ({
+  isAvailableAsync: jest.fn(() => Promise.resolve(true)),
+  shareAsync: jest.fn(() => Promise.resolve()),
+}));

@@ -1,4 +1,4 @@
-import { Pressable, Share, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { BookText, Headphones, Share2 } from 'lucide-react-native';
@@ -9,6 +9,11 @@ import { useReaderStore } from '@/features/bible/reader-store';
 import { TranslationNotice } from '@/features/bible/TranslationNotice';
 import { articleHref, EDITORIAL } from '@/features/study/content';
 import { JourneyCard } from '@/features/journey/JourneyCard';
+import {
+  dailyDevotional,
+  useDailyTextsStore,
+  useSyncDailyTexts,
+} from '@/features/daily/daily-texts';
 import { useDailyVerse } from '@/features/verses/daily-verse';
 
 const ON_ART = '#FFFFFF';
@@ -71,8 +76,10 @@ export default function Today() {
     startChapter: position.chapter,
     endChapter: position.chapter,
   });
+  useSyncDailyTexts();
+  const dailyRows = useDailyTextsStore((s) => s.rows);
   const now = new Date();
-  const devotional = devotionalForDate(EDITORIAL.items, now);
+  const devotional = dailyDevotional(dailyRows, now) ?? devotionalForDate(EDITORIAL.items, now);
   const date = now.toLocaleDateString(i18n.language, {
     weekday: 'long',
     month: 'long',
@@ -128,14 +135,8 @@ export default function Today() {
               icon={Share2}
               tone="onDark"
               accessibilityLabel={t('today.shareVerse')}
-              onPress={() =>
-                void Share.share({
-                  message: t('today.shareMessage', {
-                    text: verse.text,
-                    reference: verseLine,
-                  }),
-                })
-              }
+              accessibilityHint={t('today.shareVerseHint')}
+              onPress={() => router.push('/share-verse')}
             />
           </View>
         </View>

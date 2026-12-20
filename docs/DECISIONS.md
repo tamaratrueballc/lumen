@@ -572,3 +572,28 @@ content:check` comprueba que cada versículo existe en BSB y WEB (máx. 4 versí
   listo lo publicado. `pnpm content:build` genera `apps/admin/src/generated/calendar.json`
   (devocionales en texto plano y los 366 versículos con su texto BSB). El recorrido de los
   Salmos no va por fechas y el calendario lo explica.
+
+## D-41 · Textos de cada día desde el calendario + imagen del versículo para compartir (20/12/2026)
+
+- Cada día se publican **un versículo del día y un devocional**. La propietaria los sube **un mes
+  de una vez** desde el calendario del panel y puede crear, editar y borrar cada día allí mismo.
+- Tabla `content.daily_texts` (migración `20261221100000_daily_texts.sql`): un registro por
+  fecha (`day` único), versículo por columnas (libro, capítulo, versículo inicial y final, máx. 4),
+  devocional (título, pasaje, cuerpo Markdown), `status` draft/published. RLS: cualquiera lee lo
+  publicado; solo administradores escriben. Función `content.replace_daily_month` sustituye un
+  mes entero en una transacción (security invoker; comprueba `is_admin`). pgTAP: 016 (207 en 16
+  archivos).
+- Formato: un Markdown por mes (`# AAAA-MM`, `## AAAA-MM-DD`, `verse:`, `title:`, `passage:`,
+  cuerpo). El analizador vive en `packages/core` (`daily/month.ts`) y comparte la comprobación de
+  citas con `pnpm content:check` (`editorial/quotes.ts`). El panel la ejecuta en el navegador con
+  la Biblia de la app (copiada a `apps/admin/public/bible` al compilar, no se versiona). Ningún
+  archivo con errores se guarda.
+- Un día sin texto subido usa lo incluido en la app (D-36 y devocionales), así nunca queda vacío.
+- La app guarda en el móvil los días publicados (una semana atrás, cinco adelante): sin conexión
+  sigue funcionando. Los devocionales subidos se abren como artículo (`day-AAAA-MM-DD`), sin firma.
+- **Imagen para redes, desde la app** (petición de la propietaria): el usuario comparte el
+  versículo del día como imagen, en verde o crema, para publicación (4:5, 1080×1350) o reel/
+  historia (9:16, 1080×1920). Se dibuja en el móvil con react-native-svg y se captura con
+  `react-native-view-shot`; se comparte con `expo-sharing` (ambas MIT, incluidas en Expo, sin
+  servicios externos ni datos enviados). En la web solo se comparte como texto. Los botones de
+  «imagen para redes» del boceto del panel no se construyen.

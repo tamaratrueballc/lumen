@@ -34,9 +34,10 @@ export function ReviewSignature({
     item.reviewer && date
       ? t(`article.signature.${item.review}`, { reviewer: item.reviewer, date })
       : null;
-  const writtenBy = item.aiDrafted
-    ? null
-    : t('article.signature.writtenBy', { author: item.author });
+  const writtenBy =
+    item.aiDrafted || !item.author.trim()
+      ? null
+      : t('article.signature.writtenBy', { author: item.author });
   if (!reviewed && !writtenBy) return null;
 
   return (

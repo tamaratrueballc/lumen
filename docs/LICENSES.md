@@ -78,12 +78,14 @@ archivos de fuente con otra app o web, conservar el aviso OFL.
 - **Lucide** (`lucide-react-native`): licencia ISC (los iconos derivados de Feather, MIT).
 - Iconos de app y splash en `apps/mobile/assets/`: **los genéricos de la plantilla de Expo**
   (MIT). Son provisionales y deben sustituirse por la identidad de LUMEN antes de publicar.
-- No hay fotografías ni ilustraciones en la Fase 1.
+- No hay fotografías ni ilustraciones en la Fase 1. La imagen del versículo para compartir (D-41)
+  se dibuja con código: degradados, el texto BSB (dominio público) y las fuentes Newsreader e
+  Inter (OFL).
 
 ## Software (principales dependencias)
 
 Todas con licencias permisivas: Expo 58 y React Native 0.88 (MIT), React (MIT), Expo Router
 (MIT), Reanimated / Gesture Handler (MIT), TanStack Query (MIT), Zustand (MIT), i18next y
 react-i18next (MIT), expo-audio (MIT), supabase-js (MIT), zod (MIT), fflate (MIT), pg (MIT), Turborepo (MIT),
-Vitest / Jest (MIT), ESLint (MIT), Prettier (MIT), Supabase CLI (MIT), @noble/ciphers y @noble/hashes (MIT; cifrado del diario, D-35), expo-crypto (MIT), expo-notifications (MIT; solo recordatorios locales, D-38).
+Vitest / Jest (MIT), ESLint (MIT), Prettier (MIT), Supabase CLI (MIT), @noble/ciphers y @noble/hashes (MIT; cifrado del diario, D-35), expo-crypto (MIT), expo-notifications (MIT; solo recordatorios locales, D-38), react-native-view-shot y expo-sharing (MIT; imagen del versículo para compartir, D-41).
 Ningún SDK de IA ni de analítica está instalado.
