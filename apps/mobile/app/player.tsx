@@ -2,7 +2,16 @@ import { useState } from 'react';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { BookOpenText, Music, Pause, Play, RotateCcw, RotateCw } from 'lucide-react-native';
+import {
+  BookOpenText,
+  ListPlus,
+  Music,
+  Pause,
+  Play,
+  RotateCcw,
+  RotateCw,
+  SkipForward,
+} from 'lucide-react-native';
 import { formatDuration, formatReference } from '@lumen/core';
 import { radii, spacing, touchTarget } from '@lumen/ui-tokens';
 import {
@@ -18,10 +27,13 @@ import {
 import { useReaderStore } from '@/features/bible/reader-store';
 import {
   SKIP_SECONDS,
+  playNextInQueue,
   playTrack,
   seekTo,
   togglePlay,
+  useNextInQueue,
   useNowPlaying,
+  usePlayerStore,
 } from '@/features/listen/player';
 import { SyncedLyrics } from '@/features/listen/SyncedLyrics';
 import { useServerSongsStore, useSyncServerSongs } from '@/features/listen/server-songs';
@@ -41,6 +53,8 @@ export default function PlayerScreen() {
     track ? s.tracks.find((x) => x.id === track.id) : undefined,
   );
   const [barWidth, setBarWidth] = useState(0);
+  const next = useNextInQueue();
+  const queueName = usePlayerStore((s) => s.queue?.name ?? '');
 
   if (!track) {
     return (
@@ -210,11 +224,36 @@ export default function PlayerScreen() {
         />
       </View>
 
+      {next ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+          <View style={{ flex: 1 }}>
+            <Text variant="caption" tone="secondary">
+              {t('lists.playingList', { name: queueName })}
+            </Text>
+            <Text variant="body">{t('lists.next', { title: next.title })}</Text>
+          </View>
+          <IconButton
+            icon={SkipForward}
+            accessibilityLabel={t('lists.skipNext')}
+            onPress={() => playNextInQueue()}
+          />
+        </View>
+      ) : null}
+
       <Button
         label={t('player.readPsalm', { reference })}
         variant="secondary"
         icon={BookOpenText}
         onPress={readPsalm}
+      />
+
+      <Button
+        label={t('player.addToList')}
+        variant="secondary"
+        icon={ListPlus}
+        onPress={() =>
+          router.push({ pathname: '/add-to-list', params: { kind: 'song', id: track.id } })
+        }
       />
 
       <SyncedLyrics

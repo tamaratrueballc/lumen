@@ -6,6 +6,7 @@ import {
   Bookmark,
   BookmarkCheck,
   Check,
+  ListPlus,
   NotebookPen,
   PenLine,
   Share2,
@@ -139,6 +140,17 @@ export function VerseActionsSheet({
             }
           />
         ) : null}
+        <ListItem
+          icon={ListPlus}
+          title={t('bible.addToList')}
+          onPress={() => {
+            onClose();
+            router.push({
+              pathname: '/add-to-list',
+              params: { kind: 'verse', book, chapter: String(chapter), verse: String(verse) },
+            });
+          }}
+        />
         <ListItem
           icon={note ? NotebookPen : PenLine}
           title={note ? t('notes.edit') : t('notes.add')}

@@ -27,7 +27,7 @@ Account: your email address and a password (we store only a secure hash of it). 
 
 Settings: your chosen Bible translation, reading text size, theme and language. Purpose: to keep the app as you like it on all your devices. Legal basis: contract (art. 6(1)(b)).
 
-Your Bible activity and journal: bookmarks, highlights, notes, journal entries, reading progress and the days you have finished in the Psalms journey. Bible activity is stored as Bible references (book, chapter and verse); notes and journal entries also contain the text you write. Purpose: to keep them for you and sync them between your devices. Legal basis: your explicit consent (art. 9(2)(a)), because this information may reveal your religious beliefs (see below), together with our contract with you (art. 6(1)(b)).
+Your Bible activity and journal: bookmarks, highlights, notes, journal entries, reading progress, the days you have finished in the Psalms journey and your lists of songs and verses. Bible activity is stored as Bible references (book, chapter and verse), and lists as Bible references and song identifiers with the name you give each list; notes and journal entries also contain the text you write. Purpose: to keep them for you and sync them between your devices. Legal basis: your explicit consent (art. 9(2)(a)), because this information may reveal your religious beliefs (see below), together with our contract with you (art. 6(1)(b)).
 
 Consent records: which version of these documents you accepted and when. Purpose: to be able to prove your consent. Legal basis: legal obligation (art. 6(1)(c) and art. 7(1)).
 
@@ -65,7 +65,7 @@ Your data is stored in the European Union. Some of our providers are based in th
 
 ## How long we keep your data
 
-We keep your account data until you delete your account. When you delete it, your account and everything linked to it (settings, bookmarks, highlights, notes, journal, reading progress, Psalms journey progress, LUMEN Plus records and consent records) is erased from our database at once. Copies in our provider's backups are overwritten within [BACKUP RETENTION, e.g. 30] days.
+We keep your account data until you delete your account. When you delete it, your account and everything linked to it (settings, bookmarks, highlights, notes, journal, reading progress, Psalms journey progress, lists, LUMEN Plus records and consent records) is erased from our database at once. Copies in our provider's backups are overwritten within [BACKUP RETENTION, e.g. 30] days.
 
 Invitations are kept until we remove them or you ask us to; we remove ended invitations regularly.
 

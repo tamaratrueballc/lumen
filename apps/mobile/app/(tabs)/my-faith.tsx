@@ -27,6 +27,7 @@ import { signOut, useSession } from '@/features/account/auth';
 import { activeEntries, useAnnotationsStore } from '@/features/bible/annotations-store';
 import { useNotesStore } from '@/features/bible/notes-store';
 import { journalList, useJournalStore } from '@/features/journal/journal-store';
+import { activeLists, useListsStore } from '@/features/lists/lists-store';
 import { useAccess } from '@/features/paywall/access';
 import { isBackendConfigured } from '@/lib/env';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -43,6 +44,7 @@ export default function MyFaith() {
   const noteCount = useNotesStore((s) => activeEntries(s.notes).length);
   const entryCount = useJournalStore((s) => journalList(s.entries).length);
   const plus = useAccess().premium;
+  const listCount = useListsStore((s) => activeLists(s.lists).length);
 
   return (
     <Screen>
@@ -125,7 +127,12 @@ export default function MyFaith() {
             subtitle={t('myFaith.noteCount', { count: noteCount })}
             onPress={() => router.push('/notes')}
           />
-          <Tile icon={Music} title={t('myFaith.lists')} subtitle={soon} />
+          <Tile
+            icon={Music}
+            title={t('myFaith.lists')}
+            subtitle={t('myFaith.listCount', { count: listCount })}
+            onPress={() => router.push('/lists')}
+          />
         </View>
       </View>
 

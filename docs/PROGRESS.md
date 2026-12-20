@@ -206,3 +206,6 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
   (en revisión de Paul); `daily.ts` en core; `pnpm content:build` crea
   `assets/content/daily-verses.json`; la tarjeta de Today usa el texto de la Biblia de la app en
   la traducción del lector y abre el versículo al tocarlo.
+- **Mis listas. Hecho (D-37)**: canciones y versículos, reproducción en orden, sincronizadas
+  con `private.user_lists` (pgTAP 186, 14 archivos). Pantallas `/lists`, `/lists/[id]` y
+  `/add-to-list`. **Pendiente: aplicar la migración en la nube.**

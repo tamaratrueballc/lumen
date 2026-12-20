@@ -338,6 +338,14 @@ erDiagram
     timestamptz created_at
     timestamptz updated_at
   }
+  private__user_lists {
+    uuid id PK
+    uuid user_id FK
+    text name
+    jsonb items
+    timestamptz created_at
+    timestamptz updated_at
+  }
   content__content_licenses ||--o{ content__bible_translations : "license_id"
   content__bible_translations ||--o{ content__bible_books : "translation_id"
   content__canonical_books ||--o{ content__bible_books : "book_code"
@@ -371,6 +379,7 @@ erDiagram
   content__canonical_books ||--o{ content__song_cues : "book_code"
   auth__users ||--o{ private__journey_progress : "user_id"
   auth__users ||--o{ private__journal_keys : "user_id"
+  auth__users ||--o{ private__user_lists : "user_id"
 ```
 
 <!-- erd:end -->

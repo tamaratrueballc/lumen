@@ -484,3 +484,20 @@ content:check` comprueba que cada versículo existe en BSB y WEB (máx. 4 versí
   si no, Today muestra el Salmo 119:105 de siempre. `release:check` lo vigila.
 - En la vista previa la tarjeta dice «DRAFT» mientras la lista espera revisión. Tocar el
   versículo lo abre en la Biblia. Sin servidor ni SQL: va dentro de la app.
+
+## D-37 · Mis listas: canciones y versículos (20/12/2026, aprobado por la propietaria)
+
+- Listas propias que mezclan canciones y versículos, en el orden que elige la persona. Gratis
+  (las canciones de LUMEN Plus siguen necesitando Plus para sonar). Máx. 50 listas de 200
+  elementos; nombre de 1–60 caracteres.
+- Un versículo se guarda **por referencia** (libro, capítulo, versículo), nunca el texto; una
+  canción, por su id. Validación con zod en `packages/core/src/lists/lists.ts`.
+- En el móvil (`lumen.lists`) y, con cuenta, en `private.user_lists` (migración
+  `20261220120000_user_lists.sql`: una fila por lista con `items` jsonb; filas propias; RLS con
+  pgTAP en `014_user_lists.test.sql`; límite de 50 por trigger). Se envía la lista entera y gana
+  el último cambio. Entra en la exportación y se borra con la cuenta.
+- «Reproducir en orden»: cola en el reproductor; al terminar una canción empieza la siguiente
+  (salta las que ya no existen). Elegir otra canción a mano termina la cola. El reproductor
+  muestra «Next: …» y un botón para saltar.
+- Se añade desde el reproductor («Add to a list») y desde el menú de un versículo en la Biblia.
+  Borrar una lista pide confirmación en la propia pantalla (sin `Alert`, que no funciona en web).

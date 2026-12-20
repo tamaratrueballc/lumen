@@ -22,14 +22,29 @@ let shared: AudioPlayer | null = null;
 let modeSet = false;
 
 export function getPlayer(): AudioPlayer {
-  shared ??= createAudioPlayer(null, { updateInterval: 500 });
+  if (!shared) {
+    shared = createAudioPlayer(null, { updateInterval: 500 });
+    // One listener for the whole app: the next song of a list starts when one ends.
+    shared.addListener?.('playbackStatusUpdate', (status) => {
+      if (status.didJustFinish) playNextInQueue();
+    });
+  }
   return shared;
+}
+
+/** Songs playing one after another, as a list has them (D-37). */
+export interface PlayerQueue {
+  /** The list's name, shown on the player. */
+  name: string;
+  ids: string[];
+  index: number;
 }
 
 interface PlayerState {
   trackId: string | null;
   /** Why a song from the server could not start (no connection and no kept copy, …). */
   sourceError: SongSourceError | null;
+  queue: PlayerQueue | null;
   setTrackId: (id: string | null) => void;
 }
 
@@ -37,7 +52,14 @@ interface PlayerState {
 export const usePlayerStore = create<PlayerState>()((set) => ({
   trackId: null,
   sourceError: null,
-  setTrackId: (trackId) => set({ trackId, sourceError: null }),
+  queue: null,
+  setTrackId: (trackId) =>
+    set((s) => ({
+      trackId,
+      sourceError: null,
+      // Choosing a song that is not the queue's current one ends the queue.
+      queue: s.queue && s.queue.ids[s.queue.index] === trackId ? s.queue : null,
+    })),
 }));
 
 /** A bundled song, or one from the server list kept on the device. */
@@ -107,6 +129,46 @@ export function playTrack(track: MusicTrack): Promise<void> | void {
   player.play();
 }
 
+/** Plays songs in order, starting with the first (only songs this person can play). */
+export function playQueue(name: string, tracks: readonly MusicTrack[], start = 0) {
+  const first = tracks[start];
+  if (!first) return;
+  usePlayerStore.setState({ queue: { name, ids: tracks.map((t) => t.id), index: start } });
+  if (usePlayerStore.getState().trackId === first.id) {
+    void getPlayer().seekTo(0);
+    getPlayer().play();
+    return;
+  }
+  return playTrack(first);
+}
+
+/** Moves to the next song of the queue that is still on the device or server; false at the end. */
+export function playNextInQueue(): boolean {
+  const { queue } = usePlayerStore.getState();
+  if (!queue) return false;
+  for (let i = queue.index + 1; i < queue.ids.length; i++) {
+    const track = findTrack(queue.ids[i]);
+    if (!track) continue;
+    usePlayerStore.setState({ queue: { ...queue, index: i } });
+    void playTrack(track);
+    return true;
+  }
+  usePlayerStore.setState({ queue: null });
+  return false;
+}
+
+/** The next song of the queue, to show on the player. */
+export function useNextInQueue(): MusicTrack | undefined {
+  const queue = usePlayerStore((s) => s.queue);
+  const serverTracks = useServerSongsStore((s) => s.tracks);
+  if (!queue) return undefined;
+  for (const id of queue.ids.slice(queue.index + 1)) {
+    const track = getTrack(id) ?? serverTracks.find((t) => t.id === id);
+    if (track) return track;
+  }
+  return undefined;
+}
+
 export function togglePlay(playing: boolean): void {
   const player = getPlayer();
   if (playing) player.pause();
@@ -126,9 +188,9 @@ export function useNowPlaying() {
   const sourceError = usePlayerStore((s) => s.sourceError);
   const serverTracks = useServerSongsStore((s) => s.tracks);
   const track = getTrack(trackId) ?? serverTracks.find((t) => t.id === trackId);
-  // A finished song goes back to the start, ready to play again.
+  // A finished song goes back to the start, ready to play again (unless a list goes on).
   useEffect(() => {
-    if (status.didJustFinish) void player.seekTo(0);
+    if (status.didJustFinish && !usePlayerStore.getState().queue) void player.seekTo(0);
   }, [status.didJustFinish, player]);
   return {
     track,

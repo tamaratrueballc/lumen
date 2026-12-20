@@ -21,6 +21,7 @@ import { useAnnotationsSync } from '@/features/bible/annotations-sync';
 import { useNotesSync } from '@/features/bible/notes-sync';
 import { useJournalSync } from '@/features/journal/journal-sync';
 import { useJourneySync } from '@/features/journey/journey-sync';
+import { useListsSync } from '@/features/lists/lists-sync';
 import { useAccessSync } from '@/features/paywall/access';
 import { initI18n } from '@/lib/i18n';
 import { queryClient } from '@/lib/query-client';
@@ -39,6 +40,7 @@ function AppShell() {
   useNotesSync(session?.user.id ?? null);
   useJournalSync(session?.user.id ?? null);
   useJourneySync(session?.user.id ?? null);
+  useListsSync(session?.user.id ?? null);
   useAccessSync(sessionLoading ? undefined : (session?.user.id ?? null));
   useEnforceTranslationCountryRule(hydrated);
   return (

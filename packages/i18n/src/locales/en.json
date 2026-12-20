@@ -193,7 +193,8 @@
       "BSB": "Berean Standard Bible (BSB). Public domain.",
       "WEB": "World English Bible (WEB). Public domain. “World English Bible” is a trademark of eBible.org."
     },
-    "verseWithNoteA11y": "Verse {{verse}}, has your note: {{text}}"
+    "verseWithNoteA11y": "Verse {{verse}}, has your note: {{text}}",
+    "addToList": "Add to a list"
   },
   "study": {
     "title": "Study",
@@ -259,7 +260,9 @@
     "noteCount_one": "{{count}} note",
     "noteCount_other": "{{count}} notes",
     "entryCount_one": "{{count}} entry",
-    "entryCount_other": "{{count}} entries"
+    "entryCount_other": "{{count}} entries",
+    "listCount_one": "{{count}} list",
+    "listCount_other": "{{count}} lists"
   },
   "account": {
     "guestTitle": "You're using LUMEN without an account",
@@ -462,7 +465,8 @@
     "nowSinging": "Now singing · {{reference}}",
     "readVerse": "Read {{reference}}",
     "syncedHint": "Tap a line to hear it.",
-    "jumpToLineHint": "Plays the song from this line."
+    "jumpToLineHint": "Plays the song from this line.",
+    "addToList": "Add to a list"
   },
   "admin": {
     "title": "LUMEN · Admin",
@@ -718,5 +722,47 @@
     "privacyEncrypted": "End-to-end encrypted: only you can read your journal.",
     "lockedBannerTitle": "Your journal is locked",
     "lockedBannerBody": "Unlock it to see the entries from your account and keep them in sync."
+  },
+  "lists": {
+    "title": "My lists",
+    "intro": "Songs and verses in the order you choose. Play the songs one after another.",
+    "newName": "New list",
+    "newNameHint": "For example: Morning prayer",
+    "create": "Create list",
+    "tooMany": "You have the most lists LUMEN keeps (50). Delete one to make another.",
+    "emptyTitle": "No lists yet",
+    "emptyBody": "Give your first list a name above. Then add songs from the player and verses from the Bible.",
+    "summary": "{{songs}} · {{verses}}",
+    "songs_one": "{{count}} song",
+    "songs_other": "{{count}} songs",
+    "verses_one": "{{count}} verse",
+    "verses_other": "{{count}} verses",
+    "openHint": "Opens this list",
+    "notFoundTitle": "This list is not here any more",
+    "backToLists": "Back to my lists",
+    "name": "List name",
+    "playSongs": "Play the songs in order",
+    "noPlayableSongs": "None of these songs can be played with your plan.",
+    "itemsEmptyTitle": "This list is empty",
+    "itemsEmptyBody": "Add a song from the player, or a verse from the Bible: tap a verse, then “Add to a list”.",
+    "songGone": "Song no longer available",
+    "verseHint": "Opens this verse in the Bible",
+    "songHint": "Plays the songs from here, in order",
+    "moveUp": "Move up: {{item}}",
+    "moveDown": "Move down: {{item}}",
+    "remove": "Remove from the list: {{item}}",
+    "deleteList": "Delete this list",
+    "deleteConfirm": "Delete “{{name}}”? The songs and verses stay in LUMEN; only the list goes.",
+    "deleteYes": "Delete list",
+    "cancel": "Cancel",
+    "addTitle": "Add to a list",
+    "addHint": "Tap a list to add or take it out.",
+    "inList": "In this list",
+    "notInList": "Not in this list",
+    "createAndAdd": "Create and add",
+    "full": "This list is full (200 items).",
+    "playingList": "Playing your list “{{name}}”",
+    "next": "Next: {{title}}",
+    "skipNext": "Play the next song"
   }
 }
