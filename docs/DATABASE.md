@@ -239,6 +239,7 @@ erDiagram
     date entry_date
     timestamptz created_at
     timestamptz updated_at
+    text sealed
   }
   ops__admins {
     uuid user_id PK,FK
@@ -325,6 +326,18 @@ erDiagram
     timestamptz created_at
     timestamptz updated_at
   }
+  private__journal_keys {
+    uuid id PK
+    uuid user_id FK,UK
+    smallint version
+    integer kdf_n
+    text pass_salt
+    text pass_wrapped
+    text recovery_salt
+    text recovery_wrapped
+    timestamptz created_at
+    timestamptz updated_at
+  }
   content__content_licenses ||--o{ content__bible_translations : "license_id"
   content__bible_translations ||--o{ content__bible_books : "translation_id"
   content__canonical_books ||--o{ content__bible_books : "book_code"
@@ -357,6 +370,7 @@ erDiagram
   content__songs ||--o{ content__song_cues : "song_id"
   content__canonical_books ||--o{ content__song_cues : "book_code"
   auth__users ||--o{ private__journey_progress : "user_id"
+  auth__users ||--o{ private__journal_keys : "user_id"
 ```
 
 <!-- erd:end -->

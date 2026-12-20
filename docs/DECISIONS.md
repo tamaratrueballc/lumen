@@ -438,3 +438,36 @@ es una web aparte; Supabase en la organización «Lumen» (proyecto gratuito `lu
   pgTAP en `012_journey_progress.test.sql`). Entra en la exportación y se borra con la cuenta.
   Lo que se escribe va al diario, como siempre. La política de privacidad (borrador
   2026-12-19) lo menciona.
+
+## D-35 · Diario cifrado de extremo a extremo (20/12/2026, aprobado por la propietaria)
+
+- **Opcional y gratis**, con **clave de rescate**. Se activa en Journal → «Journal
+  encryption» y pide tener cuenta (protege la copia de la cuenta; sin cuenta el diario solo
+  está en el móvil).
+- **Cómo funciona** (`packages/core/src/journal/crypto.ts`): una clave del diario aleatoria
+  de 32 bytes cifra cada entrada con XChaCha20-Poly1305 (nonce nuevo de 24 bytes por entrada;
+  título y texto juntos). Esa clave se guarda en el servidor dos veces, envuelta con una clave
+  derivada por scrypt (N = 2^15, r = 8, p = 1, sal de 16 bytes): una con la contraseña y otra
+  con el **código de rescate** (32 caracteres en base32 de Crockford, 160 bits, en 8 grupos de
+  4; se usa en lugar de 24 palabras para no añadir otra librería). El servidor nunca recibe la
+  contraseña, el código ni la clave.
+- **Librerías**: `@noble/ciphers` y `@noble/hashes` (JavaScript puro, auditadas, MIT) y
+  `expo-crypto` para el azar seguro del sistema. Autorizado por la propietaria.
+- **Base de datos** (migración `20261220110000_journal_encryption.sql`): tabla
+  `private.journal_keys` (filas propias) y columna `journal_entries.sealed`; una entrada es o
+  legible (`title`, `body`) o sellada (`sealed`), nunca las dos. pgTAP en
+  `013_journal_encryption.test.sql`. La exportación incluye la clave envuelta; en el móvil
+  desbloqueado añade las entradas abiertas.
+- **En el móvil**: la clave se guarda en el Keychain / Keystore (`expo-secure-store`), así la
+  contraseña se pide una vez por dispositivo; en la web solo en memoria (se pide en cada
+  visita). Las entradas en el propio móvil siguen en su almacenamiento local, como antes: el
+  cifrado protege la copia del servidor; el móvil lo protege su bloqueo.
+- **Sincronización** (`journal-sync.ts`): antes de subir nada se comprueba si el diario está
+  cifrado; si lo está y este dispositivo no tiene la clave, no se sube ni se baja nada hasta
+  desbloquearlo. Al activarlo, todas las entradas se vuelven a subir selladas y sustituyen a
+  las legibles. Las copias de seguridad del proveedor pueden conservar la versión anterior
+  hasta que caduquen (plazo de la política de privacidad).
+- **Si se pierden la contraseña y el código, nadie puede recuperar el diario.** La app lo dice
+  antes de activarlo y no deja continuar hasta marcar «I’ve written down my recovery code».
+- Aún no hay opción para desactivarlo; se puede cambiar la contraseña, recuperarla con el
+  código y bloquear el diario en un dispositivo.

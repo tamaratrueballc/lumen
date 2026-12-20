@@ -19,6 +19,7 @@ We collect as little as possible and only to provide LUMEN to you.
 - We do not use analytics that include anything you write.
 - The app has no artificial intelligence features. Some explanations and devotionals are first drafted with the help of AI while we write them; a person always reviews them before publication, and the app says so on each one. Your notes and journal are never used for this or read by anyone.
 - Your journal and notes are private by default.
+- You can turn on end-to-end encryption for your journal. Then your entries are encrypted on your device with a key only you hold (your passphrase or recovery code): we store them but cannot read them, and we cannot recover them if you lose both.
 
 ## What we collect and why
 

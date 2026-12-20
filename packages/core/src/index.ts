@@ -17,3 +17,4 @@ export * from './access/access';
 export * from './access/plans';
 export * from './music/cues';
 export * from './journey/psalms';
+export * from './journal/crypto';

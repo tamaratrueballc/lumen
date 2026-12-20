@@ -74,3 +74,18 @@ jest.mock('expo-file-system', () => {
   }
   return { __kept: kept, Directory, File, Paths: { document: 'file:///documents' } };
 });
+
+// expo-crypto is native; tests use Node's secure random source.
+jest.mock('expo-crypto', () => ({
+  getRandomBytes: (n) => new Uint8Array(require('node:crypto').randomBytes(n)),
+}));
+// expo-secure-store is native (Keychain / Keystore); tests keep values in memory.
+jest.mock('expo-secure-store', () => {
+  const values = new Map();
+  return {
+    __values: values,
+    getItemAsync: jest.fn(async (k) => (values.has(k) ? values.get(k) : null)),
+    setItemAsync: jest.fn(async (k, v) => void values.set(k, v)),
+    deleteItemAsync: jest.fn(async (k) => void values.delete(k)),
+  };
+});

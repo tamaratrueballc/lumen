@@ -849,35 +849,78 @@ export type Database = {
       };
       journal_entries: {
         Row: {
-          body: string;
+          body: string | null;
           client_id: string;
           created_at: string;
           entry_date: string;
           id: string;
+          sealed: string | null;
           title: string | null;
           updated_at: string;
           user_id: string;
         };
         ComputedFields: never;
         Insert: {
-          body: string;
+          body?: string | null;
           client_id: string;
           created_at?: string;
           entry_date?: string;
           id?: string;
+          sealed?: string | null;
           title?: string | null;
           updated_at?: string;
           user_id: string;
         };
         Update: {
-          body?: string;
+          body?: string | null;
           client_id?: string;
           created_at?: string;
           entry_date?: string;
           id?: string;
+          sealed?: string | null;
           title?: string | null;
           updated_at?: string;
           user_id?: string;
+        };
+        Relationships: [];
+      };
+      journal_keys: {
+        Row: {
+          created_at: string;
+          id: string;
+          kdf_n: number;
+          pass_salt: string;
+          pass_wrapped: string;
+          recovery_salt: string;
+          recovery_wrapped: string;
+          updated_at: string;
+          user_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          kdf_n: number;
+          pass_salt: string;
+          pass_wrapped: string;
+          recovery_salt: string;
+          recovery_wrapped: string;
+          updated_at?: string;
+          user_id: string;
+          version?: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          kdf_n?: number;
+          pass_salt?: string;
+          pass_wrapped?: string;
+          recovery_salt?: string;
+          recovery_wrapped?: string;
+          updated_at?: string;
+          user_id?: string;
+          version?: number;
         };
         Relationships: [];
       };
