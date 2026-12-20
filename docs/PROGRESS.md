@@ -195,4 +195,4 @@ Orden aprobado: 1) elección gratis diaria y plan anual; 2) letra sincronizada c
   archivos). Aplicado y probado en la nube por la propietaria.
 - **4. Hecho (D-35)**: diario cifrado de extremo a extremo, opcional y gratis, con código de
   rescate. Migración `20261220110000_journal_encryption.sql` (pgTAP 176, 13 archivos);
-  pantalla `/journal-security`. Pendiente: que la propietaria aplique el SQL.
+  pantalla `/journal-security`. Aplicado y probado en la nube por la propietaria.
