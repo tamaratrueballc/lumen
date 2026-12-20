@@ -209,3 +209,6 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
 - **Mis listas. Hecho (D-37)**: canciones y versículos, reproducción en orden, sincronizadas
   con `private.user_lists` (pgTAP 186, 14 archivos). Pantallas `/lists`, `/lists/[id]` y
   `/add-to-list`. **Pendiente: aplicar la migración en la nube.**
+- **Mi momento diario. Hecho (D-38)**: pantalla `/moment`, recordatorio local diario, sin rachas;
+  solo en el móvil. Nueva dependencia `expo-notifications` (gratis). Con esto **My faith queda
+  completa** (sin «Coming soon»).

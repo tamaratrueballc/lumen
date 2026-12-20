@@ -85,5 +85,5 @@ archivos de fuente con otra app o web, conservar el aviso OFL.
 Todas con licencias permisivas: Expo 58 y React Native 0.88 (MIT), React (MIT), Expo Router
 (MIT), Reanimated / Gesture Handler (MIT), TanStack Query (MIT), Zustand (MIT), i18next y
 react-i18next (MIT), expo-audio (MIT), supabase-js (MIT), zod (MIT), fflate (MIT), pg (MIT), Turborepo (MIT),
-Vitest / Jest (MIT), ESLint (MIT), Prettier (MIT), Supabase CLI (MIT), @noble/ciphers y @noble/hashes (MIT; cifrado del diario, D-35), expo-crypto (MIT).
+Vitest / Jest (MIT), ESLint (MIT), Prettier (MIT), Supabase CLI (MIT), @noble/ciphers y @noble/hashes (MIT; cifrado del diario, D-35), expo-crypto (MIT), expo-notifications (MIT; solo recordatorios locales, D-38).
 Ningún SDK de IA ni de analítica está instalado.

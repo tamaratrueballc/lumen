@@ -501,3 +501,18 @@ content:check` comprueba que cada versículo existe en BSB y WEB (máx. 4 versí
   muestra «Next: …» y un botón para saltar.
 - Se añade desde el reproductor («Add to a list») y desde el menú de un versículo en la Biblia.
   Borrar una lista pide confirmación en la propia pantalla (sin `Alert`, que no funciona en web).
+
+## D-38 · Mi momento diario: rutina + recordatorio local, sin rachas (20/12/2026, aprobado por la propietaria)
+
+- La persona elige de 1 a 4 actividades (leer la Biblia, escuchar una canción, orar, escribir en
+  el diario) y marca lo que ha hecho **hoy**. Solo se guarda el día de hoy: **sin historial, sin
+  rachas**, cada día empieza de cero. Reglas en `packages/core/src/moment/daily-moment.ts`.
+- **Solo en el móvil** (`lumen.moment`); no hay tabla ni sincronización: datos mínimos.
+- Recordatorio diario con `expo-notifications` (~58.1.11, MIT, gratis; versión de
+  `bundledNativeModules` del SDK 58): notificación **local** programada por el propio teléfono
+  (trigger diario con id fijo `lumen-daily-moment`, así una hora nueva sustituye a la anterior).
+  Sin servicio push, sin token, nada sale del móvil. El texto es de la app, nunca del usuario.
+  Pide permiso solo al activar el recordatorio; si está denegado, explica cómo activarlo en
+  Ajustes. Hora en pasos de 15 min con botones − / + (sin selector nativo extra). En la vista
+  previa web no hay recordatorios y la pantalla lo dice.
+- My faith: la tarjeta «Coming soon» pasa a «Set up my daily moment» o «1 of 2 done today».

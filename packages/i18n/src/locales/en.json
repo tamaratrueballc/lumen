@@ -262,7 +262,11 @@
     "entryCount_one": "{{count}} entry",
     "entryCount_other": "{{count}} entries",
     "listCount_one": "{{count}} list",
-    "listCount_other": "{{count}} lists"
+    "listCount_other": "{{count}} lists",
+    "dailyMomentSetUp": "Set up my daily moment",
+    "dailyMomentProgress": "{{done}} of {{total}} done today",
+    "dailyMomentAllDone": "All done today. Well done.",
+    "dailyMomentOpenHint": "Opens your daily moment"
   },
   "account": {
     "guestTitle": "You're using LUMEN without an account",
@@ -764,5 +768,44 @@
     "playingList": "Playing your list “{{name}}”",
     "next": "Next: {{title}}",
     "skipNext": "Play the next song"
+  },
+  "moment": {
+    "title": "My daily moment",
+    "intro": "Choose one to four small things to do each day. No streaks and no pressure: each day starts fresh.",
+    "todayTitle": "Today",
+    "chooseTitle": "What would you like to do each day?",
+    "chooseHint": "Choose at least one.",
+    "activities": {
+      "read": "Read the Bible",
+      "listen": "Listen to a song",
+      "pray": "Pray",
+      "write": "Write in my journal"
+    },
+    "hints": {
+      "read": "A chapter, or just a few verses.",
+      "listen": "A song from the Psalms.",
+      "pray": "A quiet minute with God, in your own words.",
+      "write": "A line or two about your day."
+    },
+    "doneA11y": "{{activity}}: done today",
+    "notDoneA11y": "{{activity}}: not done yet",
+    "markHint": "Marks it as done or not done today",
+    "go": "Go",
+    "goA11y": "Open: {{activity}}",
+    "noneChosen": "Choose something to do each day below.",
+    "reminderTitle": "Daily reminder",
+    "reminderToggle": "Remind me each day",
+    "reminderDescription": "A gentle notification on this phone. Nothing is sent to us.",
+    "time": "Time",
+    "earlier": "15 minutes earlier",
+    "later": "15 minutes later",
+    "timeValue": "Reminder at {{time}}",
+    "reminderDenied": "Notifications are off for LUMEN. You can turn them on in your phone’s settings.",
+    "openSettings": "Open settings",
+    "reminderUnsupported": "Reminders work in the app on your phone, not in the web preview.",
+    "notificationTitle": "Your daily moment",
+    "notificationBody": "A few quiet minutes with God, whenever you are ready.",
+    "channelName": "Daily moment",
+    "privacyNote": "Your daily moment stays on this phone only."
   }
 }

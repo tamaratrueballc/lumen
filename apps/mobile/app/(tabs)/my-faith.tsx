@@ -10,8 +10,10 @@ import {
   Settings,
   ShieldCheck,
   Sparkles,
+  Sun,
   UserRound,
 } from 'lucide-react-native';
+import { doneOn, localDateKey } from '@lumen/core';
 import { spacing } from '@lumen/ui-tokens';
 import {
   Button,
@@ -28,6 +30,7 @@ import { activeEntries, useAnnotationsStore } from '@/features/bible/annotations
 import { useNotesStore } from '@/features/bible/notes-store';
 import { journalList, useJournalStore } from '@/features/journal/journal-store';
 import { activeLists, useListsStore } from '@/features/lists/lists-store';
+import { useMomentStore } from '@/features/moment/moment-store';
 import { useAccess } from '@/features/paywall/access';
 import { isBackendConfigured } from '@/lib/env';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -37,7 +40,6 @@ export default function MyFaith() {
   const { colors } = useTheme();
   const { session, loading } = useSession();
   const email = session?.user.email ?? '';
-  const soon = t('common.comingSoon');
   const savedCount = useAnnotationsStore(
     (s) => activeEntries(s.favorites).length + activeEntries(s.highlights).length,
   );
@@ -45,6 +47,10 @@ export default function MyFaith() {
   const entryCount = useJournalStore((s) => journalList(s.entries).length);
   const plus = useAccess().premium;
   const listCount = useListsStore((s) => activeLists(s.lists).length);
+  const momentTotal = useMomentStore((s) => s.activities.length);
+  const momentDone = useMomentStore(
+    (s) => doneOn(s.today, localDateKey(new Date()), s.activities).length,
+  );
 
   return (
     <Screen>
@@ -143,12 +149,27 @@ export default function MyFaith() {
             {t('myFaith.dailyMomentSubtitle')}
           </Text>
         </View>
-        <Card>
-          <Text variant="eyebrow" tone="secondary">
-            {soon}
-          </Text>
-          <Text variant="body">{t('myFaith.dailyMomentBody')}</Text>
-        </Card>
+        {momentTotal === 0 ? (
+          <Card>
+            <Text variant="body">{t('myFaith.dailyMomentBody')}</Text>
+            <Button
+              label={t('myFaith.dailyMomentSetUp')}
+              variant="secondary"
+              onPress={() => router.push('/moment')}
+            />
+          </Card>
+        ) : (
+          <ListItem
+            icon={Sun}
+            title={
+              momentDone === momentTotal
+                ? t('myFaith.dailyMomentAllDone')
+                : t('myFaith.dailyMomentProgress', { done: momentDone, total: momentTotal })
+            }
+            accessibilityHint={t('myFaith.dailyMomentOpenHint')}
+            onPress={() => router.push('/moment')}
+          />
+        )}
       </View>
 
       <ListItem

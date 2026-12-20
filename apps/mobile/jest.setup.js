@@ -89,3 +89,23 @@ jest.mock('expo-secure-store', () => {
     deleteItemAsync: jest.fn(async (k) => void values.delete(k)),
   };
 });
+
+// expo-notifications is native; tests see what was scheduled.
+jest.mock('expo-notifications', () => {
+  const scheduled = new Map();
+  const permission = { granted: true, canAskAgain: true };
+  return {
+    __scheduled: scheduled,
+    __permission: permission,
+    AndroidImportance: { DEFAULT: 3 },
+    SchedulableTriggerInputTypes: { DAILY: 'daily' },
+    getPermissionsAsync: jest.fn(async () => ({ ...permission })),
+    requestPermissionsAsync: jest.fn(async () => ({ ...permission })),
+    setNotificationChannelAsync: jest.fn(async () => null),
+    cancelScheduledNotificationAsync: jest.fn(async (id) => void scheduled.delete(id)),
+    scheduleNotificationAsync: jest.fn(async (request) => {
+      scheduled.set(request.identifier, request);
+      return request.identifier;
+    }),
+  };
+});
