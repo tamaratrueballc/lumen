@@ -244,4 +244,4 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
 ## D-43 · Ilustraciones en acuarela (21/12/2026)
 
 - ✔ 8 acuarelas originales en la app; carátula de cada canción elegible en el panel.
-- ⚠ Pendiente: aplicar la migración `20261221120000_song_illustration.sql` en la nube.
+- ✅ Migración `20261221120000_song_illustration.sql` aplicada en la nube (21/12/2026).
