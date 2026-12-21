@@ -43,10 +43,12 @@ function markdownFiles(dir: string): string[] {
  * and a devotional date is used once.
  */
 export function collect(contentDir: string, bibleDir: string): FileResult[] {
+  // Read by their own builders, or (daily: month files, D-41) uploaded in the admin panel.
   const isMusic = (rel: string[]) =>
     rel[0] === 'music' ||
     rel[0] === 'journeys' ||
     rel[0] === 'verses' ||
+    rel[0] === 'daily' ||
     (rel[0] === 'demo' && rel[1] === 'music');
   const files = markdownFiles(contentDir).filter(
     (path) => !isMusic(relative(contentDir, path).split(sep)),

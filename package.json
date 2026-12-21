@@ -19,7 +19,8 @@
     "bible:bundle": "pnpm --filter @lumen/import-bible run import bundle",
     "content:check": "pnpm --filter @lumen/editorial run editorial check",
     "content:build": "pnpm --filter @lumen/editorial run editorial build",
-    "release:check": "pnpm --filter @lumen/editorial run release-check"
+    "release:check": "pnpm --filter @lumen/editorial run release-check",
+    "release:prepare": "pnpm content:build --production && pnpm release:check"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

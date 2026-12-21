@@ -79,7 +79,7 @@ pnpm db:erd                                # regenera el diagrama de docs/DATABA
 pnpm bible:import import --translation all
 pnpm bible:bundle [--allow-unverified]     # texto bíblico dentro de la app (BSB, WEB)
 pnpm content:check && pnpm content:build   # contenido de estudio (content/README.md)
-pnpm release:check                         # antes de una versión de tienda: sin DEMO ni licencias sin verificar
+pnpm release:prepare                       # antes de una versión de tienda: quita DEMO y comprueba (release:check)
 pnpm --filter @lumen/mobile start          # Expo
 ```
 

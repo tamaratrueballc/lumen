@@ -245,3 +245,8 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
 
 - ✔ 8 acuarelas originales en la app; carátula de cada canción elegible en el panel.
 - ✅ Migración `20261221120000_song_illustration.sql` aplicada en la nube (21/12/2026).
+
+## D-44 · Bloqueos de tienda (21/12/2026)
+
+- ✔ `content:check`/`content:build` vuelven a funcionar (ignoran `content/daily/`).
+- ✔ `pnpm release:prepare` deja la app sin DEMO; `release:check` pasa ✔.

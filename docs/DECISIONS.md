@@ -628,3 +628,17 @@ content:check` comprueba que cada versículo existe en BSB y WEB (máx. 4 versí
   según el salmo (`songIllustration` en `packages/core`), o una fija según el id.
 - El versículo del día cambia de acuarela cada día; cada devocional tiene siempre la misma.
 - El componente `Artwork` sigue en el código, pero las pantallas ya no lo usan.
+
+## D-44 · Preparar una versión de tienda con un solo comando (21/12/2026)
+
+- **Qué bloqueaba:** `pnpm release:check` fallaba solo por lo que va **dentro** de la app. El
+  repositorio guarda la versión de desarrollo, que incluye el tono de prueba `DEMO · Test tone`
+  (licencia `unverified`). Las canciones de verdad llegan del servidor, y la base de datos ya
+  impide publicar una canción sin licencia `verified` (D-27). Las licencias de las Biblias
+  (BSB, WEB) están `verified`.
+- **Decisión:** `pnpm release:prepare` = `content:build --production` + `release:check`. Se
+  ejecuta justo antes de cada versión de tienda. El repositorio sigue con la versión de
+  desarrollo (el tono de prueba sirve para tests y la vista previa). Después, `pnpm content:build`
+  la restaura.
+- **Arreglo:** `content:check`/`content:build` fallaban desde D-42 porque leían
+  `content/daily/` (archivos de mes que se suben en el panel). Ahora se ignoran, y hay un test.

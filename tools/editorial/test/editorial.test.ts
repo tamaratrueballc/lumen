@@ -104,6 +104,17 @@ describe('collecting content', () => {
     expect(by['demo/devotionals/d2.md']).toMatch(/date 2026-12-25 is also used/);
     expect(by['introductions/dup.md']).toMatch(/also used by/);
   });
+
+  it('leaves month files in content/daily to the admin panel (D-41)', () => {
+    const results = collect(
+      tree({
+        'explanations/john-3.md': doc(base, quote(JOHN_3_16, 'John 3:16, BSB')),
+        'daily/2027-01.md': '# January 2027\n\n## 2027-01-01\n',
+      }),
+      BIBLE,
+    );
+    expect(results.map((r) => r.path)).toEqual(['explanations/john-3.md']);
+  });
 });
 
 describe('building', () => {

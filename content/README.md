@@ -143,7 +143,7 @@ The devotional, in one or more paragraphs.
 pnpm content:check                # revisa todos los archivos y dice qué falla y en qué línea
 pnpm content:build                # construye lo publicado en la app (con las muestras DEMO)
 pnpm content:build --production   # lo mismo sin DEMO: para las versiones de las tiendas
-pnpm release:check                # falla si la app lleva DEMO o licencias sin verificar
+pnpm release:prepare              # versión de tienda: construye sin DEMO y ejecuta release:check
 ```
 
 ## Música (`content/music/`)
