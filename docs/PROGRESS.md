@@ -250,3 +250,5 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
 
 - ✔ `content:check`/`content:build` vuelven a funcionar (ignoran `content/daily/`).
 - ✔ `pnpm release:prepare` deja la app sin DEMO; `release:check` pasa ✔.
+- ✔ Nube revisada (21/12/2026): 1 canción publicada con licencia `verified`, ninguna DEMO;
+  licencias BSB, WEB y KJV `verified`; sin datos DEMO en `ops.app_configuration`.
