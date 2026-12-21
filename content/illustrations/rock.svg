@@ -1,0 +1,19 @@
+<!-- LUMEN · My rock and my salvation (Psalm 62). Original watercolour-style illustration drawn for LUMEN (D-43). -->
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>
+ <filter id="wc8" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="19"/>
+  <feDisplacementMap in="SourceGraphic" scale="14"/><feGaussianBlur stdDeviation="1.6"/></filter>
+ <filter id="wcl8" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="19"/>
+  <feDisplacementMap in="SourceGraphic" scale="4"/><feGaussianBlur stdDeviation=".7"/></filter>
+ <filter id="soft8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="paper8"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/>
+  <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 0.08 0"/></filter>
+</defs><rect width="300" height="300" fill="#F5E6D3"/><g filter="url(#wc8)">
+  <rect width="300" height="300" fill="#F0DCC4"/>
+  <circle cx="70" cy="112" r="40" fill="#F0B98A" opacity=".55"/>
+  <path d="M-10 196 C80 186 200 194 310 186 V310 H-10Z" fill="#9EB8C0" opacity=".85"/>
+  <path d="M130 200 L150 120 L176 96 L214 104 L240 140 L262 200Z" fill="#7B6E62" opacity=".95"/>
+  <path d="M150 120 L176 96 L190 140 L170 200 L130 200Z" fill="#94877A" opacity=".9"/>
+  <path d="M-10 240 C80 228 200 238 310 226 V310 H-10Z" fill="#7FA3AE" opacity=".9"/>
+  </g><g filter="url(#wcl8)"></g><g stroke="#F5F1E6" stroke-width="2" opacity=".7" stroke-linecap="round"><path d="M30 214 h40 M200 216 h50 M90 254 h60"/></g><rect width="300" height="300" filter="url(#paper8)"/></svg>

@@ -265,6 +265,7 @@ erDiagram
     timestamptz created_at
     timestamptz updated_at
     boolean free_sample
+    text illustration
   }
   content__song_passages {
     uuid id PK

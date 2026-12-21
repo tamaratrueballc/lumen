@@ -6,10 +6,12 @@ import {
   builtInDailyApplies,
   devotionalForDate,
   formatReference,
+  illustrationFor,
+  localDateKey,
   type EditorialItem,
 } from '@lumen/core';
 import { radii, spacing } from '@lumen/ui-tokens';
-import { Artwork, Card, IconButton, Screen, Text, Tile } from '@/components';
+import { Card, IconButton, Screen, Text, Tile, Watercolor } from '@/components';
 import { useReaderStore } from '@/features/bible/reader-store';
 import { TranslationNotice } from '@/features/bible/TranslationNotice';
 import { articleHref, EDITORIAL } from '@/features/study/content';
@@ -39,9 +41,8 @@ function DevotionalCard({ devotional }: { devotional: EditorialItem | undefined 
     : t('today.devotionalEyebrow');
   const card = (
     <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-      <Artwork
-        variant="sand"
-        hills={false}
+      <Watercolor
+        name={devotional ? illustrationFor(devotional.id) : 'tree'}
         radius={radii.control}
         style={{ width: 64, height: 64 }}
       />
@@ -114,7 +115,12 @@ export default function Today() {
 
       <TranslationNotice />
 
-      <Artwork variant="forest" radius={radii.card + 4} style={{ minHeight: 260 }}>
+      <Watercolor
+        name={illustrationFor(localDateKey(now))}
+        scrim="dark"
+        radius={radii.card + 4}
+        style={{ minHeight: 260 }}
+      >
         <View style={{ flex: 1, padding: spacing.lg, gap: spacing.lg }}>
           <Text variant="eyebrow" style={{ color: ON_ART_MUTED }}>
             {verseEyebrow}
@@ -147,7 +153,7 @@ export default function Today() {
             />
           </View>
         </View>
-      </Artwork>
+      </Watercolor>
 
       <DevotionalCard devotional={devotional} />
       <JourneyCard />

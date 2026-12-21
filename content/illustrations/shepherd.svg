@@ -1,0 +1,18 @@
+<!-- LUMEN · The shepherd (Psalm 23). Original watercolour-style illustration drawn for LUMEN (D-43). -->
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>
+ <filter id="wc1" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/>
+  <feDisplacementMap in="SourceGraphic" scale="14"/><feGaussianBlur stdDeviation="1.6"/></filter>
+ <filter id="wcl1" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/>
+  <feDisplacementMap in="SourceGraphic" scale="4"/><feGaussianBlur stdDeviation=".7"/></filter>
+ <filter id="soft1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="paper1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/>
+  <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 0.08 0"/></filter>
+</defs><rect width="300" height="300" fill="#FAF4E6"/><g filter="url(#wc1)">
+  <circle cx="196" cy="94" r="46" fill="#F2CF8C" opacity=".55"/><circle cx="196" cy="94" r="22" fill="#F7E2B0" opacity=".9"/>
+  <path d="M-10 170 C60 132 120 140 170 160 S260 130 310 146 V310 H-10Z" fill="#B9C8A1" opacity=".75"/>
+  <path d="M-10 200 C70 176 140 190 200 206 S280 186 310 196 V310 H-10Z" fill="#8DA77F" opacity=".75"/>
+  <path d="M-10 236 C70 222 170 234 310 224 V310 H-10Z" fill="#6A8A66" opacity=".8"/>
+  <path d="M-10 254 C80 240 180 258 310 246 L310 272 C200 280 90 266 -10 278Z" fill="#9EBFC0" opacity=".85"/>
+  </g><g filter="url(#wcl1)"></g><g fill="#FFFDF7" stroke="#4A5A48" stroke-width="1"><ellipse cx="86" cy="214" rx="13" ry="8"/><ellipse cx="128" cy="208" rx="11" ry="7"/><ellipse cx="164" cy="220" rx="13" ry="8"/></g><g fill="#4A5A48"><circle cx="98" cy="211" r="4.5"/><circle cx="138" cy="205" r="4"/><circle cx="152" cy="217" r="4.5"/></g><rect width="300" height="300" filter="url(#paper1)"/></svg>

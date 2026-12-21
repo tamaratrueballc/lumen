@@ -567,6 +567,7 @@ export type Database = {
           duration_seconds: number | null;
           free_sample: boolean;
           id: string;
+          illustration: string | null;
           licence: 'unverified' | 'verified';
           licence_source: string;
           licence_verified_at: string | null;
@@ -587,6 +588,7 @@ export type Database = {
           duration_seconds?: number | null;
           free_sample?: boolean;
           id?: string;
+          illustration?: string | null;
           licence?: 'unverified' | 'verified';
           licence_source: string;
           licence_verified_at?: string | null;
@@ -606,6 +608,7 @@ export type Database = {
           duration_seconds?: number | null;
           free_sample?: boolean;
           id?: string;
+          illustration?: string | null;
           licence?: 'unverified' | 'verified';
           licence_source?: string;
           licence_verified_at?: string | null;

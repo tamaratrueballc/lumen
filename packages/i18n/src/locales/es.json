@@ -201,7 +201,20 @@
     "calendarSaving": "Guardando…",
     "calendarFromList": "Texto de reserva: no se ha subido nada para este día.",
     "calendarUploaded": "Subido para este día.",
-    "calendarBullet": "• {{text}}"
+    "calendarBullet": "• {{text}}",
+    "coverTitle": "Carátula",
+    "coverHelp": "La imagen que acompaña a esta canción en la app. «Automática» elige una según el salmo que canta.",
+    "coverAuto": "Automática",
+    "cover": {
+      "shepherd": "Pastor",
+      "lamp": "Lámpara",
+      "tree": "Árbol",
+      "hills": "Montes",
+      "waters": "Aguas tranquilas",
+      "stars": "Cielo de noche",
+      "harp": "Arpa",
+      "rock": "Roca"
+    }
   },
   "plus": {
     "title": "LUMEN Plus",

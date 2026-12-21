@@ -166,6 +166,8 @@ licence: unverified
 # licence: verified
 # licence_verified_by: Paul …
 # licence_verified_at: 2026-12-20
+# carátula (opcional, D-43): shepherd, lamp, tree, hills, waters, stars, harp o rock
+# illustration: shepherd
 ---
 
 [Verse 1]
@@ -181,3 +183,17 @@ I shall not want.
 - `duration` se comprueba con el audio (si `ffprobe` está instalado).
 - Sin `licence: verified` la canción se ve en la vista previa («Licence not checked»), pero
   **nunca entra en la tienda** (`pnpm release:check`).
+
+## Ilustraciones (`content/illustrations/`, D-43)
+
+Ocho acuarelas originales dibujadas para LUMEN en SVG: `shepherd` (Salmo 23), `lamp` (Salmo
+119:105), `tree` (Salmo 1), `hills` (Salmo 121), `waters` (Salmo 23:2), `stars` (Salmo 8),
+`harp` (Salmo 150) y `rock` (Salmo 62). Los SVG son el original; la app lleva copias en JPEG
+(`apps/mobile/assets/illustrations/`). Si se cambia un SVG:
+
+```bash
+node tools/illustrations/render.mjs   # usa el Chromium de Playwright del entorno de desarrollo
+```
+
+La carátula de cada canción se elige en el panel; si no se elige, la app usa la del salmo que
+canta (o una fija según la canción).

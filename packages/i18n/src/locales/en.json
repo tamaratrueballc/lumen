@@ -689,7 +689,20 @@
     "calendarSaving": "Saving…",
     "calendarFromList": "Built-in text: nothing uploaded for this day.",
     "calendarUploaded": "Uploaded for this day.",
-    "calendarBullet": "• {{text}}"
+    "calendarBullet": "• {{text}}",
+    "coverTitle": "Cover",
+    "coverHelp": "The picture shown with this song in the app. “Automatic” chooses one from the psalm the song sings.",
+    "coverAuto": "Automatic",
+    "cover": {
+      "shepherd": "Shepherd",
+      "lamp": "Lamp",
+      "tree": "Tree",
+      "hills": "Hills",
+      "waters": "Quiet waters",
+      "stars": "Night sky",
+      "harp": "Harp",
+      "rock": "Rock"
+    }
   },
   "plus": {
     "title": "LUMEN Plus",

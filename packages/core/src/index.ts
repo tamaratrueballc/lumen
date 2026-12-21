@@ -23,3 +23,4 @@ export * from './journal/crypto';
 export * from './verses/daily';
 export * from './lists/lists';
 export * from './moment/daily-moment';
+export * from './music/illustrations';

@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { JOURNEY_DAYS, journeyDaysDone, suggestedJourneyDay } from '@lumen/core';
 import { radii, spacing } from '@lumen/ui-tokens';
-import { Artwork, Card, Text } from '@/components';
+import { Card, Text, Watercolor } from '@/components';
 import { journeyDay, journeyHref } from './content';
 import { useJourneyProgress } from './journey-store';
 
@@ -30,7 +30,7 @@ export function JourneyCard() {
       onPress={() => router.push(finished ? '/journey' : journeyHref(next))}
     >
       <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <Artwork variant="night" hills radius={radii.control} style={{ width: 64, height: 64 }} />
+        <Watercolor name="hills" radius={radii.control} style={{ width: 64, height: 64 }} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text variant="eyebrow" tone="secondary">
             {eyebrow}

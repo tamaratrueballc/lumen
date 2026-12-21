@@ -1,9 +1,9 @@
 import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Music } from 'lucide-react-native';
-import { formatDuration, formatReference, type MusicTrack } from '@lumen/core';
+import { formatDuration, formatReference, songIllustration, type MusicTrack } from '@lumen/core';
 import { radii, spacing, touchTarget } from '@lumen/ui-tokens';
-import { Artwork, Banner, EmptyState, Screen, Text } from '@/components';
+import { Banner, EmptyState, Screen, Text, Watercolor } from '@/components';
 import { MUSIC } from '@/features/listen/music';
 import { useAllTracks } from '@/features/listen/server-songs';
 import { usePlayerStore } from '@/features/listen/player';
@@ -13,18 +13,22 @@ import { useTheme } from '@/theme/ThemeProvider';
 /** Songs bundled with the app, then the ones uploaded from the admin panel (D-28). */
 export default function Listen() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const { includesDemo, includesUnverified } = MUSIC;
   const tracks = useAllTracks();
 
   return (
     <Screen title={t('listen.title')}>
-      <Artwork variant="night" hills={false} radius={radii.card + 4} style={{ minHeight: 160 }}>
+      <Watercolor
+        name="harp"
+        scrim={{ fade: colors.background }}
+        radius={radii.card + 4}
+        style={{ minHeight: 180 }}
+      >
         <View style={{ flex: 1, justifyContent: 'flex-end', padding: spacing.lg }}>
-          <Text variant="body" style={{ color: 'rgba(255, 255, 255, 0.92)' }}>
-            {t('listen.intro')}
-          </Text>
+          <Text variant="body">{t('listen.intro')}</Text>
         </View>
-      </Artwork>
+      </Watercolor>
 
       {includesDemo || includesUnverified ? (
         <Banner
@@ -84,9 +88,8 @@ function TrackRow({ track, first }: { track: MusicTrack; first: boolean }) {
         opacity: pressed ? 0.7 : 1,
       })}
     >
-      <Artwork
-        variant="dawn"
-        hills={false}
+      <Watercolor
+        name={songIllustration(track)}
         radius={radii.control}
         style={{ width: 56, height: 56 }}
       />

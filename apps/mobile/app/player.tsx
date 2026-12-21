@@ -12,16 +12,16 @@ import {
   RotateCw,
   SkipForward,
 } from 'lucide-react-native';
-import { formatDuration, formatReference } from '@lumen/core';
+import { formatDuration, formatReference, songIllustration } from '@lumen/core';
 import { radii, spacing, touchTarget } from '@lumen/ui-tokens';
 import {
-  Artwork,
   Banner,
   Button,
   EmptyState,
   IconButton,
   Screen,
   StackHeader,
+  Watercolor,
   Text,
 } from '@/components';
 import { useReaderStore } from '@/features/bible/reader-store';
@@ -112,7 +112,11 @@ export default function PlayerScreen() {
         />
       ) : null}
 
-      <Artwork variant="dawn" radius={radii.card + 4} style={{ aspectRatio: 1.4 }} />
+      <Watercolor
+        name={songIllustration(track)}
+        radius={radii.card + 4}
+        style={{ width: '100%', maxWidth: 360, aspectRatio: 1, alignSelf: 'center' }}
+      />
 
       <View style={{ gap: spacing.xxs }}>
         <Text variant="title" accessibilityRole="header">

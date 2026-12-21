@@ -610,3 +610,21 @@ content:check` comprueba que cada versículo existe en BSB y WEB (máx. 4 versí
 - Primer mes preparado: `content/daily/2027-01.md` (31 versículos y 31 devocionales, redactados
   por Claude; cada cita BSB, referencia y encabezado de salmo comprobados contra la Biblia de la
   app; 0 errores con el mismo validador del panel).
+
+## D-43 · Ilustraciones en acuarela (21/12/2026, elegidas por la propietaria)
+
+- Donde había degradados de relleno (Today, Study, Listen, reproductor, mini‑reproductor,
+  recorrido de los Salmos, bienvenida, crear cuenta y LUMEN Plus) ahora hay acuarelas.
+  La propietaria eligió el estilo B «Acuarela» entre cuatro (grabado, acuarela, vidriera,
+  minimalista) y aprobó las capturas.
+- Son 8 escenas originales dibujadas por Claude en SVG (`content/illustrations/`): sin
+  licencias de terceros, sin coste y sin servicios de generación de imágenes. La app lleva JPEG
+  de 720 px (unos 110 KB en total) creados con `tools/illustrations/render.mjs`.
+- Componente `Watercolor`: decorativo (oculto a lectores de pantalla), un poco más oscuro en
+  modo oscuro. Con texto encima: o bien se funde con el color de la pantalla y el texto usa el
+  color normal, o bien (versículo del día) se oscurece y el texto es claro, con contraste AA.
+- Canciones: columna `content.songs.illustration` (migración `20261221120000_song_illustration.sql`,
+  pgTAP 017; 212 en 17 archivos) y tarjeta «Carátula» en el panel. Vacía = automática:
+  según el salmo (`songIllustration` en `packages/core`), o una fija según el id.
+- El versículo del día cambia de acuarela cada día; cada devocional tiene siempre la misma.
+- El componente `Artwork` sigue en el código, pero las pantallas ya no lo usan.

@@ -1,0 +1,21 @@
+<!-- LUMEN · A tree by streams of water (Psalm 1). Original watercolour-style illustration drawn for LUMEN (D-43). -->
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>
+ <filter id="wc3" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="9"/>
+  <feDisplacementMap in="SourceGraphic" scale="14"/><feGaussianBlur stdDeviation="1.6"/></filter>
+ <filter id="wcl3" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9"/>
+  <feDisplacementMap in="SourceGraphic" scale="4"/><feGaussianBlur stdDeviation=".7"/></filter>
+ <filter id="soft3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="paper3"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/>
+  <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 0.08 0"/></filter>
+</defs><rect width="300" height="300" fill="#F3EEDF"/><g filter="url(#wc3)">
+  <rect width="300" height="300" fill="#E9E2CB"/>
+  <circle cx="80" cy="150" r="36" fill="#F2DDA4" opacity=".8"/>
+  <path d="M-10 190 C60 174 140 182 210 176 S280 168 310 172 V310 H-10Z" fill="#A7BB93" opacity=".8"/>
+  <path d="M-10 222 C90 206 200 216 310 206 V310 H-10Z" fill="#7C9A72" opacity=".85"/>
+  <path d="M160 310 C172 276 246 254 310 250 V284 C270 286 224 298 208 310Z" fill="#A9C8C4" opacity=".9"/>
+  <path d="M168 232 C170 206 168 180 172 156" stroke="#5B4632" stroke-width="7" fill="none"/>
+  <circle cx="172" cy="128" r="46" fill="#4E7356" opacity=".85"/><circle cx="138" cy="146" r="28" fill="#5F8463" opacity=".85"/>
+  <circle cx="206" cy="142" r="30" fill="#5F8463" opacity=".85"/><circle cx="160" cy="104" r="26" fill="#6E9270" opacity=".8"/>
+  </g><g filter="url(#wcl3)"></g><g fill="#D9A85A"><circle cx="152" cy="130" r="3.5"/><circle cx="186" cy="114" r="3.5"/><circle cx="200" cy="150" r="3.5"/><circle cx="168" cy="152" r="3.5"/><circle cx="134" cy="152" r="3.5"/></g><rect width="300" height="300" filter="url(#paper3)"/></svg>

@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheck } from 'lucide-react-native';
 import { radii, spacing } from '@lumen/ui-tokens';
-import { Artwork, Banner, Button, Screen, Text } from '@/components';
+import { Banner, Button, Screen, Text, Watercolor } from '@/components';
 import { isBackendConfigured } from '@/lib/env';
 import { useSettingsStore } from '@/lib/settings-store';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -20,7 +20,7 @@ export default function AccountChoice() {
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <Artwork variant="sand" hills={false} radius={radii.card + 4} style={{ height: 160 }} />
+      <Watercolor name="waters" radius={radii.card + 4} style={{ height: 160 }} />
       <View style={{ gap: spacing.sm }}>
         <Text variant="display">{t('onboarding.account.title')}</Text>
         <Text variant="body" tone="secondary">

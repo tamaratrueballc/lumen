@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import {
+  isIllustration,
   cueFromRow,
   parseLyrics,
   passageFromRow,
@@ -34,6 +35,8 @@ export interface SongRow {
   song_passages: SongPassageRow[];
   /** Synced lyrics (D-33). Older cached lists may not have them. */
   song_cues?: SongCueRow[];
+  /** Cover chosen in the panel (D-43). */
+  illustration?: string | null;
 }
 
 /** Published rows → tracks. Rows without audio or a passage are left out. */
@@ -57,6 +60,7 @@ export function tracksFromRows(rows: readonly SongRow[]): MusicTrack[] {
       ...(cues.length ? { cues } : {}),
       remote: true,
       ...(row.free_sample ? { freeSample: true as const } : {}),
+      ...(isIllustration(row.illustration) ? { illustration: row.illustration } : {}),
     });
   }
   return tracks;
@@ -68,7 +72,7 @@ async function fetchServerSongs(): Promise<MusicTrack[]> {
     .schema('content')
     .from('songs')
     .select(
-      'id, title, artist, lyrics, audio_key, duration_seconds, free_sample, song_passages (book_code, start_chapter, start_verse, end_chapter, end_verse), song_cues (line_index, line_text, starts_at_ms, book_code, chapter, verse)',
+      'id, title, artist, lyrics, audio_key, duration_seconds, free_sample, illustration, song_passages (book_code, start_chapter, start_verse, end_chapter, end_verse), song_cues (line_index, line_text, starts_at_ms, book_code, chapter, verse)',
     )
     .eq('status', 'published')
     .order('published_at', { ascending: false });

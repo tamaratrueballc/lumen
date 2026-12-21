@@ -78,7 +78,9 @@ archivos de fuente con otra app o web, conservar el aviso OFL.
 - **Lucide** (`lucide-react-native`): licencia ISC (los iconos derivados de Feather, MIT).
 - Iconos de app y splash en `apps/mobile/assets/`: **los genéricos de la plantilla de Expo**
   (MIT). Son provisionales y deben sustituirse por la identidad de LUMEN antes de publicar.
-- No hay fotografías ni ilustraciones en la Fase 1. La imagen del versículo para compartir (D-41)
+- No hay fotografías. Las ilustraciones (D-43) son ocho acuarelas **originales** dibujadas con
+  código para LUMEN (`content/illustrations/*.svg`, sin imágenes de terceros ni generadores de
+  imágenes): son propiedad del proyecto. La imagen del versículo para compartir (D-41)
   se dibuja con código: degradados, el texto BSB (dominio público) y las fuentes Newsreader e
   Inter (OFL).
 

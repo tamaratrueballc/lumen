@@ -1,0 +1,18 @@
+<!-- LUMEN · A lamp in the night (Psalm 119:105). Original watercolour-style illustration drawn for LUMEN (D-43). -->
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>
+ <filter id="wc2" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/>
+  <feDisplacementMap in="SourceGraphic" scale="14"/><feGaussianBlur stdDeviation="1.6"/></filter>
+ <filter id="wcl2" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7"/>
+  <feDisplacementMap in="SourceGraphic" scale="4"/><feGaussianBlur stdDeviation=".7"/></filter>
+ <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="paper2"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/>
+  <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 0.06 0"/></filter>
+</defs><rect width="300" height="300" fill="#1E312D"/><g filter="url(#wc2)">
+  <rect width="300" height="300" fill="#1E312D"/>
+  <circle cx="150" cy="150" r="110" fill="#3B5A4E" opacity=".7"/>
+  <circle cx="150" cy="140" r="70" fill="#C9A45E" opacity=".35"/>
+  <circle cx="150" cy="140" r="38" fill="#F1D18C" opacity=".45"/>
+  <path d="M132 300 L146 196 L154 196 L168 300Z" fill="#D9B46A" opacity=".35"/>
+  </g><g filter="url(#wcl2)"><path d="M100 168 C100 152 128 146 150 149 C178 146 204 152 204 166 C204 178 184 184 156 184 L126 184 C110 184 100 178 100 168Z" fill="#B88A52"/><path d="M104 170 C112 178 140 182 170 180 C188 178 198 174 202 168 C200 180 182 184 156 184 L126 184 C112 184 104 178 104 170Z" fill="#8E6A3E" opacity=".6"/><ellipse cx="164" cy="160" rx="12" ry="4" fill="#5C4326"/><path d="M200 164 c13 -3 20 5 14 12 c-4 4 -11 3 -14 0" fill="none" stroke="#8E6A3E" stroke-width="5" stroke-linecap="round"/></g><path d="M150 116 c-7 10 -8 19 0 26 c8 -7 7 -16 0 -26z" fill="#FFF1C9"/><path d="M150 123 c-3 7 -3 12 0 15 c3 -3 3 -8 0 -15z" fill="#F2B84B"/><g fill="#F7F4ED" opacity=".6"><circle cx="40" cy="44" r="1.3"/><circle cx="262" cy="36" r="1.5"/><circle cx="280" cy="98" r="1"/><circle cx="56" cy="110" r="1"/></g><rect width="300" height="300" filter="url(#paper2)"/></svg>

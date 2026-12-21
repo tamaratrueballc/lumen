@@ -1,3 +1,4 @@
+import { ILLUSTRATIONS, type IllustrationName } from './illustrations';
 import type { LyricCue } from './cues';
 import { z } from 'zod';
 import { parseReference, type BibleReference } from '../bible/reference';
@@ -48,6 +49,8 @@ export interface MusicTrack {
   freeSample?: true;
   /** When each lyric line starts and the verse it sings (D-33). */
   cues?: LyricCue[];
+  /** The cover chosen in the admin panel (D-43); see songIllustration. */
+  illustration?: IllustrationName;
 }
 
 export interface MusicBundle {
@@ -82,6 +85,7 @@ const metaSchema = z
     licence_verified_by: z.string().min(2).optional(),
     licence_verified_at: isoDate.optional(),
     demo: z.literal('true').optional(),
+    illustration: z.enum(ILLUSTRATIONS).optional(),
   })
   .strict();
 
@@ -163,6 +167,7 @@ export function parseMusicFile(id: string, source: string): ParsedTrack {
       lyrics: lyrics.sections,
       ...(meta.demo ? { demo: true as const } : {}),
       ...(meta.licence !== 'verified' ? { unverified: true as const } : {}),
+      ...(meta.illustration ? { illustration: meta.illustration } : {}),
     },
   };
 }

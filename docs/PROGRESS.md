@@ -240,3 +240,8 @@ Elegido por la propietaria: listas propias de canciones y versículos; «mi mome
 
 - ✔ Desde 2027 el calendario y la app solo usan textos subidos.
 - ✔ `content/daily/2027-01.md` listo, validado (31 días) y subido desde el panel (20/12/2026).
+
+## D-43 · Ilustraciones en acuarela (21/12/2026)
+
+- ✔ 8 acuarelas originales en la app; carátula de cada canción elegible en el panel.
+- ⚠ Pendiente: aplicar la migración `20261221120000_song_illustration.sql` en la nube.

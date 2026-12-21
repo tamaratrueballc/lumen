@@ -5,7 +5,7 @@ import { Check } from 'lucide-react-native';
 import { PLANS, formatPlanPrice, type Access } from '@lumen/core';
 import { icon as iconTokens, radii, spacing } from '@lumen/ui-tokens';
 import {
-  Artwork,
+  Watercolor,
   Banner,
   Button,
   Card,
@@ -29,6 +29,7 @@ import { useTheme } from '@/theme/ThemeProvider';
  */
 export default function SubscribeScreen() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const { song: songId } = useLocalSearchParams<{ song?: string }>();
   const song = findTrack(songId);
   const { session, loading } = useSession();
@@ -43,16 +44,17 @@ export default function SubscribeScreen() {
     <Screen edges={[]}>
       <StackHeader title={t('plus.title')} />
 
-      <Artwork variant="dawn" hills={false} radius={radii.card + 4} style={{ minHeight: 140 }}>
+      <Watercolor
+        name="harp"
+        scrim={{ fade: colors.background }}
+        radius={radii.card + 4}
+        style={{ minHeight: 200 }}
+      >
         <View style={{ flex: 1, justifyContent: 'flex-end', padding: spacing.lg }}>
-          <Text variant="title" style={{ color: 'rgba(255, 255, 255, 0.98)' }}>
-            {t('plus.title')}
-          </Text>
-          <Text variant="body" style={{ color: 'rgba(255, 255, 255, 0.92)' }}>
-            {t('plus.tagline')}
-          </Text>
+          <Text variant="title">{t('plus.title')}</Text>
+          <Text variant="body">{t('plus.tagline')}</Text>
         </View>
-      </Artwork>
+      </Watercolor>
 
       {offline && userId ? (
         <Banner tone="warning" title={t('plus.offlineTitle')} body={t('plus.offlineBody')} />

@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronLeft } from 'lucide-react-native';
 import { radii, spacing } from '@lumen/ui-tokens';
-import { Artwork, Button, IconButton, Text } from '@/components';
+import { Button, IconButton, Text, Watercolor } from '@/components';
 import { SAMPLE_VERSE, SAMPLE_VERSE_REFERENCE } from '@/features/bible/sample-verse';
 import { WELCOME_PAGES } from '@/features/onboarding/pages';
 import { isBackendConfigured } from '@/lib/env';
@@ -28,17 +28,16 @@ export default function Welcome() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <Artwork
-          variant={page.artwork}
-          hills={page.illustration === 'none'}
-          fadeTo={colors.background}
+        <Watercolor
+          name={page.artwork}
+          scrim={{ fade: colors.background }}
           style={{ height: artHeight, paddingTop: insets.top + spacing.xs }}
         >
           <View style={{ height: 48, paddingHorizontal: spacing.xs }}>
             {index > 0 ? (
               <IconButton
                 icon={ChevronLeft}
-                tone={page.artwork === 'forest' ? 'onDark' : 'default'}
+                tone={page.dark ? 'onDark' : 'default'}
                 accessibilityLabel={t('common.back')}
                 onPress={() => setIndex(index - 1)}
               />
@@ -47,7 +46,7 @@ export default function Welcome() {
           <View style={{ flex: 1, justifyContent: 'center', paddingHorizontal: spacing.xl }}>
             <Illustration kind={page.illustration} />
           </View>
-        </Artwork>
+        </Watercolor>
 
         <View style={{ gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
           <Text variant="eyebrow" tone="brand">

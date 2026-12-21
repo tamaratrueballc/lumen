@@ -2,18 +2,24 @@ import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Library } from 'lucide-react-native';
-import { EDITORIAL_THEMES, itemsForTheme, type EditorialTheme } from '@lumen/core';
+import {
+  EDITORIAL_THEMES,
+  itemsForTheme,
+  type EditorialTheme,
+  type IllustrationName,
+} from '@lumen/core';
 import { radii, spacing } from '@lumen/ui-tokens';
-import { Artwork, EmptyState, Screen, Text, type ArtworkVariant } from '@/components';
+import { EmptyState, Screen, Text, Watercolor } from '@/components';
 import { EDITORIAL, itemsOfKind } from '@/features/study/content';
 import { EditorialList } from '@/features/study/EditorialList';
 import { JourneyCard } from '@/features/journey/JourneyCard';
+import { useTheme } from '@/theme/ThemeProvider';
 
-const THEME_ART: Record<EditorialTheme, ArtworkVariant> = {
-  peace: 'sage',
-  trust: 'earth',
-  forgiveness: 'forest',
-  rest: 'night',
+const THEME_ART: Record<EditorialTheme, IllustrationName> = {
+  peace: 'waters',
+  trust: 'rock',
+  forgiveness: 'tree',
+  rest: 'shepherd',
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -29,6 +35,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function Study() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const items = EDITORIAL.items;
   const themes = EDITORIAL_THEMES.filter((theme) => itemsForTheme(items, theme).length > 0);
   const introductions = itemsOfKind('introduction');
@@ -61,18 +68,16 @@ export default function Study() {
                 onPress={() => router.push(`/theme/${key}`)}
                 style={{ flexBasis: '47%', flexGrow: 1 }}
               >
-                <Artwork
-                  variant={THEME_ART[key]}
-                  hills={false}
+                <Watercolor
+                  name={THEME_ART[key]}
+                  scrim={{ fade: colors.background }}
                   radius={radii.card}
-                  style={{ minHeight: 110 }}
+                  style={{ minHeight: 120 }}
                 >
                   <View style={{ flex: 1, justifyContent: 'flex-end', padding: spacing.md }}>
-                    <Text variant="bodyStrong" style={{ color: '#FFFFFF' }}>
-                      {t(`study.themes.${key}`)}
-                    </Text>
+                    <Text variant="bodyStrong">{t(`study.themes.${key}`)}</Text>
                   </View>
-                </Artwork>
+                </Watercolor>
               </Pressable>
             ))}
           </View>

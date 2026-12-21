@@ -3,7 +3,8 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pause, Play } from 'lucide-react-native';
 import { radii, spacing, touchTarget } from '@lumen/ui-tokens';
-import { Artwork, IconButton, Text } from '@/components';
+import { songIllustration } from '@lumen/core';
+import { IconButton, Text, Watercolor } from '@/components';
 import { useTheme } from '@/theme/ThemeProvider';
 import { togglePlay, useNowPlaying } from './player';
 
@@ -38,9 +39,8 @@ export function MiniPlayer() {
         onPress={() => (track ? router.push('/player') : router.navigate('/listen'))}
         style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
       >
-        <Artwork
-          variant={track ? 'dawn' : 'sand'}
-          hills={false}
+        <Watercolor
+          name={track ? songIllustration(track) : 'harp'}
           radius={radii.control - 2}
           style={{ width: 44, height: 44 }}
         />

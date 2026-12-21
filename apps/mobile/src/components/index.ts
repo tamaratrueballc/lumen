@@ -19,3 +19,4 @@ export * from './Toggle';
 export * from './VerseText';
 export * from './StackHeader';
 export * from './Tile';
+export * from './Watercolor';
